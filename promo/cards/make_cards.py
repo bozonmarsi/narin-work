@@ -278,15 +278,39 @@ def stem(x0, y0, x1, y1, bend, w=3.2, col="#2A9A4B"):
             f'fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
 
 
+def cup_flower(x, y, s=1.0, tilt=0.0, petal="#FBEA8C", shade="#F2D65E", sepal="#B9D77C", dot="#4F46C8"):
+    """A buttercup seen from the side: three soft petals opening like a cup, a dot in the middle, a small sepal under it.
+    (x, y) = where the stem meets the flower."""
+    def petal_path(ang, L, w):
+        a = math.radians(ang - 90)
+        tx, ty = math.cos(a), math.sin(a)
+        nx, ny = -ty, tx
+        p0 = (x, y)
+        c1 = (x + tx * L * 0.35 + nx * w, y + ty * L * 0.35 + ny * w)
+        c2 = (x + tx * L * 1.05 + nx * w * 0.9, y + ty * L * 1.05 + ny * w * 0.9)
+        c3 = (x + tx * L * 1.05 - nx * w * 0.9, y + ty * L * 1.05 - ny * w * 0.9)
+        c4 = (x + tx * L * 0.35 - nx * w, y + ty * L * 0.35 - ny * w)
+        tip = (x + tx * L, y + ty * L)
+        return (f"M{p0[0]:.2f} {p0[1]:.2f} C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {tip[0]:.2f} {tip[1]:.2f} "
+                f"C{c3[0]:.2f} {c3[1]:.2f} {c4[0]:.2f} {c4[1]:.2f} {p0[0]:.2f} {p0[1]:.2f}Z")
+    L, w = 10 * s, 3.4 * s
+    g = f'<g transform="rotate({tilt:.1f} {x:.2f} {y:.2f})">'
+    g += f'<path d="{petal_path(0, L * 1.05, w * 0.95)}" fill="{shade}"/>'
+    g += f'<path d="{petal_path(-30, L, w)}" fill="{petal}"/>'
+    g += f'<path d="{petal_path(30, L, w)}" fill="{petal}"/>'
+    g += f'<circle cx="{x:.2f}" cy="{y - L * 0.5:.2f}" r="{1.1 * s:.2f}" fill="{dot}"/>'
+    g += (f'<path d="M{x - 3.6 * s:.2f} {y - 0.6 * s:.2f} Q{x:.2f} {y + 3.2 * s:.2f} {x + 3.6 * s:.2f} {y - 0.6 * s:.2f} '
+          f'Q{x:.2f} {y + 1.2 * s:.2f} {x - 3.6 * s:.2f} {y - 0.6 * s:.2f}Z" fill="{sepal}"/>')
+    return g + "</g>"
+
+
 def front_laska():
     """'Láska k sobě nepotřebuje důvod.' (для любви к себе не нужен повод): indigo card, buttercups on soft stems."""
     out = [f'<rect width="{W}" height="{H}" fill="{P_COBALT2}"/>']
     out.append(lines_c(["Láska k sobě", "nepotřebuje", "důvod."], B + 26, 10.5, "Fraunces-SoftItalic.ttf", 10, P_IVORY))
     for x, y, bend, col in ((14, 92, 8, "#9CCB8C"), (36, 110, -6, "#5DAA6A"), (58, 86, 10, "#9CCB8C"), (80, 116, -8, "#5DAA6A"), (98, 96, 6, "#9CCB8C")):
-        out.append(stem(B + x - bend * 0.5, H + 2, B + x, B + y + 4, bend, 3.4, col))
-        out.append(blob_flower(B + x, B + y - 1, 7.5, 5, "#FBEA8C", rot=-90, depth=0.5))
-        out.append(f'<path d="M{B + x - 6:.1f} {B + y + 1:.1f} Q{B + x:.1f} {B + y + 8:.1f} {B + x + 6:.1f} {B + y + 1:.1f}" fill="#B9D77C"/>')
-        out.append(f'<circle cx="{B + x:.1f}" cy="{B + y - 1:.1f}" r="1.6" fill="{P_COBALT2}"/>')
+        out.append(stem(B + x - bend * 0.5, H + 2, B + x, B + y + 1, bend, 2.6, col))
+        out.append(cup_flower(B + x, B + y, 1.25, tilt=bend * 1.2))
     out.append(small_brand(0, P_IVORY, x=B + 47))
     return "".join(out)
 
