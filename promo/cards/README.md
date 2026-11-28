@@ -21,4 +21,4 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
   26 Veselé Vánoce a šťastný nový rok · 27 PF 2027 · 28 Mami, děkuju za všechno · 29 Hodně lásky a štěstí do společného
   života (wedding) · 30 Vítej na světě! (baby) · 31 Jen tak. Pro radost. · 32 Všechno nejlepší k narozeninám!
 - Every front carries the NARIN tulip A (`amark()`, from `a_mark.svgfrag`, cut out of the shop logo), 12 mm tall,
-  in the same spot at the bottom centre (A body in the card's text colour, tulips in colour).
+  in the same spot at the bottom centre: brand blue (#336AD9) A on light cards, white A on dark cards, tulips as in the logo.

@@ -108,8 +108,19 @@ A_MARK = (HERE / "a_mark.svgfrag").read_text(encoding="utf-8")   # the logo's tu
 A_BOX = (528.5, 172.5, 690.0, 356.5)                              # its bounding box there (x0, y0, x1, y1)
 
 
+BRAND_BLUE = "#336AD9"   # the blue of the NARIN wordmark
+
+
+def _is_light(c):
+    c = c.lstrip("#")
+    r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.299 * r + 0.587 * g + 0.114 * b > 200
+
+
 def amark(cx, bottom, h, body):
-    """The NARIN tulip A: centred on cx, standing on `bottom`, h mm tall; the A body in `body`, tulips in colour."""
+    """The NARIN tulip A in the brand's two looks only: blue A on light cards, white A on dark cards
+    (`body` = the card's text colour: light text means a dark card). Tulips stay as in the logo."""
+    body = "#FFFFFF" if _is_light(body) else BRAND_BLUE
     x0, y0, x1, y1 = A_BOX
     k = h / (y1 - y0)
     tx, ty = cx - (x0 + x1) / 2 * k, bottom - y1 * k
