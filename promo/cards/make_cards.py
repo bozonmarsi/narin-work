@@ -225,18 +225,6 @@ def front_nejlepsi():
     return "".join(out)
 
 
-def front_zar():
-    """'Zář.' (сияй): sage card, big soft white word in an oval, a little four-point star."""
-    out = [f'<rect width="{W}" height="{H}" fill="{P_SAGE}"/>']
-    out.append(f'<ellipse cx="{W / 2:.1f}" cy="{B + 78:.1f}" rx="40" ry="34" fill="none" stroke="{P_IVORY}" stroke-width="1"/>')
-    t, _ = text("Zař.", "Fraunces-SoftBlack.ttf", 34, W / 2, B + 90, P_IVORY, "middle", -0.03)
-    out.append(t)
-    out.append(star(B + 82, B + 44, 6, 4, P_IVORY, inner=0.25))
-    out.append(star(B + 90, B + 38, 2.6, 4, P_IVORY, inner=0.3))
-    out.append(small_brand(B + TH - 8, P_IVORY))
-    return "".join(out)
-
-
 def front_usmev():
     """'Úsměv ti sluší.' (улыбайся — тебе так идёт): ivory card, sky-blue flowers tumbling from the top."""
     import random
@@ -497,202 +485,6 @@ def front_slunce():
     return "".join(out)
 
 
-# ---------------------------------------------------------------- occasions (thanks, congrats, sorry, holidays...)
-def card(bg, *parts):
-    return f'<rect width="{W}" height="{H}" fill="{bg}"/>' + "".join(parts)
-
-
-def leaf(x, y, L, ang, col):
-    w = L * 0.38
-    return (f'<path transform="translate({x:.1f} {y:.1f}) rotate({ang:.1f})" fill="{col}" '
-            f'd="M0 0 C{L * .25:.1f} {-w:.1f} {L * .8:.1f} {-w:.1f} {L:.1f} 0 C{L * .8:.1f} {w:.1f} {L * .25:.1f} {w:.1f} 0 0Z"/>')
-
-
-def bunch(cx, cy, s, cols, rnd_seed=3):
-    """A small hand-tied bunch: soft blob flowers on green stems with a ribbon."""
-    rnd = random.Random(rnd_seed)
-    out = []
-    heads = [(-12, -8, 9, 5), (0, -16, 10, 6), (12, -7, 9, 5), (-6, 2, 7, 8), (7, 3, 7, 5)]
-    for (dx, dy, r, n), c in zip(heads, cols):
-        out.append(f'<path d="M{cx:.1f} {cy + 34 * s:.1f} Q{cx + dx * 0.4 * s:.1f} {cy + 14 * s:.1f} {cx + dx * s:.1f} {cy + dy * s:.1f}" '
-                   f'fill="none" stroke="#5E9E6A" stroke-width="{1.4 * s:.2f}" stroke-linecap="round"/>')
-    for (dx, dy, r, n), c in zip(heads, cols):
-        out.append(blob_flower(cx + dx * s, cy + dy * s, r * s, n, c, rot=rnd.uniform(0, 60), depth=0.38))
-        out.append(f'<circle cx="{cx + dx * s:.2f}" cy="{cy + dy * s:.2f}" r="{r * s * 0.2:.2f}" fill="#FFF4C2"/>')
-    out.append(leaf(cx - 4 * s, cy + 14 * s, 13 * s, -150, "#7DB88A"))
-    out.append(leaf(cx + 4 * s, cy + 14 * s, 13 * s, -30, "#7DB88A"))
-    out.append(f'<path d="M{cx - 6 * s:.1f} {cy + 22 * s:.1f} Q{cx - 13 * s:.1f} {cy + 17 * s:.1f} {cx - 12 * s:.1f} {cy + 25 * s:.1f}Z '
-               f'M{cx + 6 * s:.1f} {cy + 22 * s:.1f} Q{cx + 13 * s:.1f} {cy + 17 * s:.1f} {cx + 12 * s:.1f} {cy + 25 * s:.1f}Z" fill="{P_ROSE}"/>')
-    out.append(f'<path d="M{cx - 6 * s:.1f} {cy + 22 * s:.1f} L{cx - 9 * s:.1f} {cy + 32 * s:.1f} M{cx + 6 * s:.1f} {cy + 22 * s:.1f} L{cx + 8 * s:.1f} {cy + 33 * s:.1f}" '
-               f'stroke="{P_ROSE}" stroke-width="{1.2 * s:.2f}" stroke-linecap="round"/>')
-    return "".join(out)
-
-
-def front_dekuju():
-    """'Děkuju.' (спасибо): butter card, a little bunch of flowers, big italic thanks."""
-    return card(P_BUTTER, bunch(W / 2, B + 44, 1.1, [P_ROSE, "#F4A26B", P_PINK, "#8DB6E8", "#FFFFFF"]),
-                lines_c(["Děkuju."], B + 104, 0, "Fraunces-SoftItalic.ttf", 19, "#B0436E"),
-                lines_c(["MOC."], B + 116, 0, "Fraunces-SoftRegular.ttf", 6, "#B0436E", tracking=0.3),
-                small_brand(B + TH - 8, "#B0436E"))
-
-
-def front_gratuluju():
-    """'Gratuluju!' (поздравляю): lilac card with confetti."""
-    rnd = random.Random(11)
-    conf = []
-    cols = [P_ROSE, "#F7D45A", "#7FB2EA", "#F4A26B", "#FFFFFF", P_SAGE]
-    for _ in range(70):
-        x, y = rnd.uniform(0, W), rnd.uniform(0, H)
-        if abs(y - (B + 76)) < 20:
-            continue
-        c = rnd.choice(cols)
-        if rnd.random() < 0.5:
-            conf.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{rnd.uniform(1.4, 2.4):.1f}" height="{rnd.uniform(3, 5):.1f}" rx="0.4" fill="{c}" '
-                        f'transform="rotate({rnd.uniform(0, 180):.0f} {x:.1f} {y:.1f})"/>')
-        else:
-            conf.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(0.9, 1.6):.1f}" fill="{c}"/>')
-    return card("#D9CCF5", *conf, lines_c(["Gratuluju!"], B + 82, 0, "Fraunces-SoftSemi.ttf", 17, "#4A2E8C"),
-                small_brand(B + TH - 8, "#4A2E8C"))
-
-
-def front_uzdrav():
-    """'Brzy se uzdrav.' (выздоравливай): pale sky card, a cup of tea with a steam heart."""
-    ink_c = "#2F4B7C"
-    mug = (f'<path d="M{W / 2 - 16:.1f} {B + 58:.1f} L{W / 2 + 16:.1f} {B + 58:.1f} L{W / 2 + 14:.1f} {B + 86:.1f} '
-           f'Q{W / 2:.1f} {B + 92:.1f} {W / 2 - 14:.1f} {B + 86:.1f}Z" fill="#FFFFFF" stroke="{ink_c}" stroke-width="0.8" stroke-linejoin="round"/>'
-           f'<path d="M{W / 2 + 15.5:.1f} {B + 64:.1f} q9 0 8 8 q-1 7 -9 7" fill="none" stroke="{ink_c}" stroke-width="0.8" stroke-linecap="round"/>'
-           f'<path d="M{W / 2 - 15:.1f} {B + 66:.1f} L{W / 2 + 15:.1f} {B + 66:.1f}" stroke="{P_PINK}" stroke-width="2.2"/>'
-           f'<ellipse cx="{W / 2:.1f}" cy="{B + 92:.1f}" rx="24" ry="3" fill="none" stroke="{ink_c}" stroke-width="0.8"/>')
-    steam = (f'<path d="M{W / 2 - 4:.1f} {B + 54:.1f} q-4 -6 0 -11 q4 -5 0 -10" fill="none" stroke="{ink_c}" stroke-width="0.7" stroke-linecap="round"/>'
-             f'<path d="M{W / 2 + 5:.1f} {B + 54:.1f} q4 -6 0 -11" fill="none" stroke="{ink_c}" stroke-width="0.7" stroke-linecap="round"/>'
-             f'<path d="{C.smooth(C.heart_pts(W / 2 + 2, B + 26, 6, 50))}" fill="{P_ROSE}"/>')
-    return card("#DCEBFA", steam, mug, lines_c(["Brzy se", "uzdrav."], B + 112, 12, "Fraunces-SoftSemi.ttf", 12, ink_c),
-                small_brand(B + TH - 8, ink_c))
-
-
-def front_myslim():
-    """'Myslím na tebe.' (думаю о тебе; also for sympathy): quiet grey-lilac card, one fine line flower."""
-    ink_c = "#5B5470"
-    rnd = random.Random(3)
-    fl = (f'<path d="M{W / 2:.1f} {B + 110:.1f} C{W / 2 - 3:.1f} {B + 96:.1f} {W / 2 + 3:.1f} {B + 76:.1f} {W / 2:.1f} {B + 56:.1f}" fill="none" stroke="{ink_c}" stroke-width="0.6"/>'
-          + blob_flower(W / 2, B + 46, 11, 6, None, rot=10, depth=0.35, stroke=ink_c, sw=0.6)
-          + f'<circle cx="{W / 2:.1f}" cy="{B + 46:.1f}" r="2.2" fill="none" stroke="{ink_c}" stroke-width="0.6"/>'
-          + C.ink([(W / 2, B + 92), (W / 2 + 7, B + 85), (W / 2 + 15, B + 84), (W / 2 + 8, B + 90)], ink_c, 0.6, True, rnd, 0.05, 1)
-          + C.ink([(W / 2, B + 100), (W / 2 - 7, B + 93), (W / 2 - 14, B + 93), (W / 2 - 8, B + 98)], ink_c, 0.6, True, rnd, 0.05, 1))
-    return card("#ECE8F1", fl, lines_c(["Myslím na tebe."], B + 124, 0, "Fraunces-SoftItalic.ttf", 10, ink_c),
-                small_brand(B + TH - 5, ink_c))
-
-
-def front_prominj():
-    """'Promiň. Už se nezlob.' (прости, не сердись): pink card, a heart with a plaster."""
-    red = "#C8324A"
-    hx, hy = W / 2, B + 58
-    h = (f'<path d="{C.smooth(C.heart_pts(hx, hy, 26, 90))}" fill="{P_ROSE}"/>'
-         f'<g transform="rotate(-30 {hx:.1f} {hy:.1f})"><rect x="{hx - 16:.1f}" y="{hy - 4.5:.1f}" width="32" height="9" rx="4.5" fill="#F6E3C8"/>'
-         f'<rect x="{hx - 5:.1f}" y="{hy - 4.5:.1f}" width="10" height="9" fill="#EDD1AE"/>'
-         + "".join(f'<circle cx="{hx - 12 + i * 3:.1f}" cy="{hy - 1.6 + (i % 2) * 3.2:.1f}" r="0.4" fill="#C9A47E"/>' for i in range(3))
-         + "".join(f'<circle cx="{hx + 6 + i * 3:.1f}" cy="{hy - 1.6 + (i % 2) * 3.2:.1f}" r="0.4" fill="#C9A47E"/>' for i in range(3))
-         + "</g>")
-    return card("#FBE3EA", h, lines_c(["Promiň."], B + 104, 0, "Fraunces-SoftSemi.ttf", 17, red),
-                lines_c(["Už se nezlob."], B + 117, 0, "Fraunces-SoftItalic.ttf", 9, red), small_brand(B + TH - 8, red))
-
-
-def fir_branch(x, y, L, ang, col, s=1.0):
-    a = math.radians(ang)
-    out = [f'<path d="M{x:.1f} {y:.1f} l{L * math.cos(a):.1f} {L * math.sin(a):.1f}" stroke="{col}" stroke-width="{0.7 * s:.2f}" stroke-linecap="round"/>']
-    for i in range(1, int(L / 2.2)):
-        px, py = x + i * 2.2 * math.cos(a), y + i * 2.2 * math.sin(a)
-        k = 4.5 * s * (1 - i * 2.2 / L * 0.5)
-        for side in (-1, 1):
-            b = a + side * math.radians(40)
-            out.append(f'<path d="M{px:.1f} {py:.1f} l{k * math.cos(b):.1f} {k * math.sin(b):.1f}" stroke="{col}" stroke-width="{0.55 * s:.2f}" stroke-linecap="round"/>')
-    return "".join(out)
-
-
-def front_vanoce():
-    """'Veselé Vánoce a šťastný nový rok' (с Рождеством и Новым годом): deep green, a fir sprig with red berries, little stars."""
-    g = "#1F4D3A"
-    cream, berry = "#F4EBD8", "#D2373E"
-    rnd = random.Random(8)
-    sprig = fir_branch(W / 2, B + 22, 48, 90, cream) + fir_branch(W / 2, B + 34, 22, 140, cream, 0.85) + fir_branch(W / 2, B + 44, 22, 40, cream, 0.85)
-    berries = "".join(f'<circle cx="{W / 2 + dx:.1f}" cy="{B + dy:.1f}" r="1.7" fill="{berry}"/>' for dx, dy in ((-4, 66), (-1, 69), (-5.5, 70.5)))
-    stars = "".join(star(rnd.uniform(B + 6, B + TW - 6), rnd.uniform(B + 6, B + 84), rnd.uniform(0.8, 1.8), 4, "#E9D38A", inner=0.3) for _ in range(16))
-    return card(g, stars, sprig, berries, lines_c(["Veselé Vánoce"], B + 98, 0, "Fraunces-SoftItalic.ttf", 13, cream),
-                lines_c(["A ŠŤASTNÝ NOVÝ ROK"], B + 110, 0, "Fraunces-SoftRegular.ttf", 5, cream, tracking=0.18),
-                small_brand(B + TH - 8, cream))
-
-
-def front_pf():
-    """'PF 2027' (новогодняя открытка по чешской традиции): navy, big PF, golden sparkles."""
-    navy, gold = "#1D2A55", "#E9C46A"
-    rnd = random.Random(27)
-    sp = "".join(star(rnd.uniform(B + 4, B + TW - 4), rnd.uniform(B + 4, B + TH - 30), rnd.uniform(0.7, 2.4), 4, gold, inner=0.25) for _ in range(26))
-    t1, w1 = text("PF", "Fraunces-SoftBlack.ttf", 46, W / 2, B + 76, gold, "middle", -0.02)
-    return card(navy, sp, t1, lines_c(["2027"], B + 94, 0, "Fraunces-SoftRegular.ttf", 12, "#F4EBD8", tracking=0.3),
-                lines_c(["Ať je ten nový rok laskavý."], B + 110, 0, "Fraunces-SoftItalic.ttf", 6.2, "#F4EBD8"),
-                small_brand(B + TH - 8, "#F4EBD8"))
-
-
-def front_mami():
-    """'Mami, děkuju za všechno.' (мама, спасибо за всё): blush card, a big bunch."""
-    rose = "#B0436E"
-    return card("#FBE7EC", bunch(W / 2, B + 42, 1.35, ["#F2A7C3", "#F4C27A", "#E06C93", "#B9D8F4", "#FFFFFF"], 7),
-                lines_c(["Mami,"], B + 108, 0, "Fraunces-SoftItalic.ttf", 14, rose),
-                lines_c(["děkuju za všechno."], B + 120, 0, "Fraunces-SoftRegular.ttf", 8, rose),
-                small_brand(B + TH - 8, rose))
-
-
-def front_svatba():
-    """'Hodně lásky a štěstí do společného života.' (свадьба): ivory card, two fine gold rings and tiny flowers."""
-    gold, ink_c = "#C9A257", "#6B5A3E"
-    rings = (f'<circle cx="{W / 2 - 7:.1f}" cy="{B + 52:.1f}" r="13" fill="none" stroke="{gold}" stroke-width="1.6"/>'
-             f'<circle cx="{W / 2 + 7:.1f}" cy="{B + 52:.1f}" r="13" fill="none" stroke="{gold}" stroke-width="1.6"/>'
-             f'<path d="M{W / 2 - 11:.1f} {B + 38.5:.1f} l4 -5 l4 5" fill="none" stroke="{gold}" stroke-width="0.8"/>')
-    flowers = "".join(blob_flower(W / 2 + dx, B + dy, r, 5, c, rot=dx * 7, depth=0.4) for dx, dy, r, c in
-                      ((-22, 36, 4, "#F2C6D2"), (-26, 44, 2.6, "#F6E3A6"), (24, 64, 4, "#F2C6D2"), (27, 56, 2.6, "#CFE0F5")))
-    return card("#FBF7EE", rings, flowers, lines_c(["Hodně lásky a štěstí", "do společného života."], B + 94, 10, "Fraunces-SoftItalic.ttf", 8.6, ink_c),
-                small_brand(B + TH - 8, ink_c))
-
-
-def front_miminko():
-    """'Vítej na světě!' (рождение ребёнка): pale yellow card, a sleepy moon, clouds and stars."""
-    ink_c = "#3F5A8A"
-    rnd = random.Random(4)
-    mx, my = W / 2, B + 52
-    moon = (f'<defs><mask id="cres"><rect width="{W}" height="{H}" fill="#FFFFFF"/><circle cx="{mx + 11:.1f}" cy="{my - 7:.1f}" r="19" fill="#000000"/></mask></defs>'
-            f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="22" fill="#F6D774" mask="url(#cres)"/>'
-            f'<path d="M{mx - 15:.1f} {my + 2:.1f} q2.5 2 5 0" fill="none" stroke="{ink_c}" stroke-width="0.6" stroke-linecap="round"/>'
-            f'<circle cx="{mx - 15:.1f}" cy="{my + 7:.1f}" r="1.6" fill="#F3A7A0" fill-opacity="0.7"/>')
-    cloud = lambda x, y, s: (f'<path d="M{x - 10 * s:.1f} {y:.1f} a5 5 0 0 1 4 -7 a7 7 0 0 1 12 -2 a5 5 0 0 1 8 5 a4 4 0 0 1 -1 4Z" fill="#FFFFFF"/>')
-    stars = "".join(star(rnd.uniform(B + 8, B + TW - 8), rnd.uniform(B + 8, B + 86), rnd.uniform(0.8, 1.8), 5, "#9DB8E3", inner=0.45) for _ in range(12))
-    return card("#FFF6D8", stars, moon, cloud(W / 2 - 18, B + 82, 1), cloud(W / 2 + 22, B + 70, 1),
-                lines_c(["Vítej na světě!"], B + 112, 0, "Fraunces-SoftSemi.ttf", 12.5, ink_c), small_brand(B + TH - 8, ink_c))
-
-
-def front_jen_tak():
-    """'Jen tak. Pro radost.' (просто так): lime card, one big NARIN label daisy."""
-    return card(P_LIME, daisy(W / 2, B + 56, 64, "#FFFFFF", 12),
-                lines_c(["Jen tak."], B + 112, 0, "Fraunces-SoftSemi.ttf", 15, "#3E6B2E"),
-                lines_c(["Pro radost."], B + 124, 0, "Fraunces-SoftItalic.ttf", 9, "#3E6B2E"),
-                small_brand(B + TH - 8, "#3E6B2E"))
-
-
-def front_dort():
-    """'Všechno nejlepší k narozeninám!' (с днём рождения): pink card, a simple cake with candles."""
-    ink_c, cream = "#8A2F55", "#FFF6EE"
-    cx, top = W / 2, B + 52
-    cake = (f'<rect x="{cx - 26:.1f}" y="{top + 14:.1f}" width="52" height="24" rx="3" fill="{cream}"/>'
-            f'<rect x="{cx - 20:.1f}" y="{top:.1f}" width="40" height="15" rx="3" fill="{cream}"/>'
-            f'<path d="M{cx - 26:.1f} {top + 20:.1f} q4.3 5 8.6 0 t8.6 0 t8.6 0 t8.6 0 t8.6 0 t8.6 0 V{top + 16:.1f} H{cx - 26:.1f}Z" fill="{P_ROSE}"/>'
-            f'<path d="M{cx - 20:.1f} {top + 5:.1f} q3.3 4 6.6 0 t6.6 0 t6.6 0 t6.6 0 t6.6 0 t6.6 0 V{top + 2:.1f} H{cx - 20:.1f}Z" fill="{P_PINK}"/>'
-            f'<rect x="{cx - 30:.1f}" y="{top + 37:.1f}" width="60" height="2.2" rx="1.1" fill="{ink_c}"/>')
-    candles = "".join(f'<rect x="{cx + dx - 1:.1f}" y="{top - 11:.1f}" width="2" height="11" fill="{c}"/>'
-                      f'<path d="M{cx + dx:.1f} {top - 17:.1f} q2.2 3 0 5 q-2.2 -2 0 -5Z" fill="#F7B733"/>'
-                      for dx, c in ((-10, "#8DB6E8"), (0, "#F7D45A"), (10, "#A9C79E")))
-    return card("#F9D5DE", cake, candles, lines_c(["Všechno nejlepší", "k narozeninám!"], B + 112, 11, "Fraunces-SoftSemi.ttf", 10.5, ink_c),
-                small_brand(B + TH - 7, ink_c))
-
-
 # ---------------------------------------------------------------- back (shared)
 def qr(x, y, size, url=QR_URL, color=NAVY):
     q = segno.make(url, error="m")
@@ -715,18 +507,28 @@ def back():
     return "".join(out)
 
 
-CARDS = {"01-krasa-jsi-ty": front_krasa, "02-svet-je-s-tebou-barevnejsi": front_svet,
-         "03-miluj-tvor-sni": front_miluj, "04-to-nejlepsi-teprve-prijde": front_nejlepsi, "05-dekuju": front_dekuju,
-         "06-usmev-ti-slusi": front_usmev, "07-vic-nez-jen-kvetiny": front_vic, "08-laska-k-sobe": front_laska,
-         "09-jsi-jedinecna": front_jedinecna, "10-tve-sny-se-splni": front_sny, "11-brzy-jaro-brzy-laska": front_jaro,
-         "12-vsechno-dobre-dopadne": front_dopadne,
-         "13-ty-to-zvladnes": front_zvladnes, "14-preju-ti-vsechno-fajn": front_fajn, "15-vsechno-nejlepsi": front_narozeniny,
-         "16-to-je-pro-tebe": front_pro_tebe, "17-jake-stesti-ze-te-mam": front_stesti,
-         "18-mam-s-tebou-velke-stesti": front_laska_big, "19-s-tebou-jsem-doma": front_doma,
-         "20-zlato-poslouchej-srdce": front_husa, "21-v-dusi-mi-sviti-slunce": front_slunce,
-         "22-gratuluju": front_gratuluju, "23-brzy-se-uzdrav": front_uzdrav, "24-myslim-na-tebe": front_myslim,
-         "25-prominj": front_prominj, "26-vesele-vanoce": front_vanoce, "27-pf-2027": front_pf, "28-mami-dekuju": front_mami,
-         "29-svatba": front_svatba, "30-vitej-na-svete": front_miminko, "31-jen-tak": front_jen_tak, "32-k-narozeninam": front_dort}
+CARDS = {
+    "01-krasa-jsi-ty": front_krasa,
+    "02-svet-je-s-tebou-barevnejsi": front_svet,
+    "03-miluj-tvor-sni": front_miluj,
+    "04-to-nejlepsi-teprve-prijde": front_nejlepsi,
+    "05-usmev-ti-slusi": front_usmev,
+    "06-vic-nez-jen-kvetiny": front_vic,
+    "07-laska-k-sobe": front_laska,
+    "08-jsi-jedinecna": front_jedinecna,
+    "09-tve-sny-se-splni": front_sny,
+    "10-brzy-jaro-brzy-laska": front_jaro,
+    "11-vsechno-dobre-dopadne": front_dopadne,
+    "12-ty-to-zvladnes": front_zvladnes,
+    "13-preju-ti-vsechno-fajn": front_fajn,
+    "14-vsechno-nejlepsi": front_narozeniny,
+    "15-to-je-pro-tebe": front_pro_tebe,
+    "16-jake-stesti-ze-te-mam": front_stesti,
+    "17-mam-s-tebou-velke-stesti": front_laska_big,
+    "18-s-tebou-jsem-doma": front_doma,
+    "19-zlato-poslouchej-srdce": front_husa,
+    "20-v-dusi-mi-sviti-slunce": front_slunce,
+}
 
 
 def main():
