@@ -485,6 +485,16 @@ def front_slunce():
     return "".join(out)
 
 
+def front_odpust():
+    """'Odpusť mi.' (прости меня): pink paper, a big green heart, a sorry dachshund puppy in dungarees."""
+    out = [f'<rect width="{W}" height="{H}" fill="#F8D3DC"/>',
+           f'<path d="{C.smooth(C.heart_pts(W / 2, B + 66, 58, 90))}" fill="#93C26F"/>']
+    out.append(hand_lines(["ODPUSŤ MI"], B + 24, 0, 14, "#E23E62", font_name="Caveat-SemiBold.ttf", tracking=0.06))
+    out.append(C.dachshund(W / 2, B + 60, 1.05))
+    out.append(small_brand(0, "#E23E62"))
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- back (shared)
 def qr(x, y, size, url=QR_URL, color=NAVY):
     q = segno.make(url, error="m")
@@ -528,6 +538,7 @@ CARDS = {
     "18-s-tebou-jsem-doma": front_doma,
     "19-zlato-poslouchej-srdce": front_husa,
     "20-v-dusi-mi-sviti-slunce": front_slunce,
+    "21-odpust-mi": front_odpust,
 }
 
 

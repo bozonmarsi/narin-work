@@ -616,3 +616,67 @@ def stamp_path(x0, y0, x1, y1, r=1.6, gap=4.4):
             d += f" L{p0[0]:.2f} {p0[1]:.2f} A{r} {r} 0 0 0 {p1[0]:.2f} {p1[1]:.2f}"
         return d + f" L{bx:.2f} {by:.2f}"
     return (f"M{x0:.2f} {y0:.2f}" + edge(x0, y0, x1, y0) + edge(x1, y0, x1, y1) + edge(x1, y1, x0, y1) + edge(x0, y1, x0, y0) + "Z")
+
+
+def dachshund(cx, cy, s=1.0):
+    """A sorry-looking dachshund puppy in denim dungarees with two leaf hair clips, front view, flat colours.
+    (cx, cy) = centre of the head."""
+    FUR, FUR_D, TAN, DEN, DEN_D = "#5B3423", "#43261A", "#B97B4E", "#4C86C9", "#3A6DAA"
+    P = lambda a, b: (cx + a * s, cy + b * s)
+    out = []
+    # shadow
+    out.append(f'<ellipse cx="{cx:.2f}" cy="{P(0, 62)[1]:.2f}" rx="{15 * s:.2f}" ry="{2.2 * s:.2f}" fill="#000000" fill-opacity="0.08"/>')
+    # body + legs
+    body = [P(-12, 18), P(-15, 30), P(-15, 44), P(-12, 54), P(12, 54), P(15, 44), P(15, 30), P(12, 18)]
+    out.append(f'<path d="{smooth(body)}" fill="{FUR}"/>')
+    for lx in (-7, 7):
+        out.append(f'<path d="{smooth([P(lx - 4, 52), P(lx - 4.5, 58), P(lx - 4, 61.5), P(lx + 4, 61.5), P(lx + 4.5, 58), P(lx + 4, 52)])}" fill="{FUR}"/>')
+        out.append(f'<ellipse cx="{P(lx, 60.6)[0]:.2f}" cy="{P(lx, 60.6)[1]:.2f}" rx="{4.4 * s:.2f}" ry="{1.9 * s:.2f}" fill="{TAN}"/>')
+    # arms hanging, tan paws (hands in pockets look)
+    for side in (-1, 1):
+        arm = [P(side * 13, 22), P(side * 17, 30), P(side * 17, 40), P(side * 14.5, 43), P(side * 12, 38), P(side * 12.5, 28)]
+        out.append(f'<path d="{smooth(arm)}" fill="{FUR_D}"/>')
+        out.append(f'<ellipse cx="{P(side * 15, 41.5)[0]:.2f}" cy="{P(side * 15, 41.5)[1]:.2f}" rx="{2.6 * s:.2f}" ry="{2.2 * s:.2f}" fill="{TAN}"/>')
+    # dungarees: bib + shorts
+    dung = [P(-9, 28), P(9, 28), P(10, 38), P(14, 41), P(15, 50), P(13, 54), P(2, 54), P(0, 51), P(-2, 54), P(-13, 54), P(-15, 50),
+            P(-14, 41), P(-10, 38)]
+    out.append(f'<path d="M' + " L".join(f"{x:.2f} {y:.2f}" for x, y in dung) + f'Z" fill="{DEN}" stroke="{DEN}" stroke-width="{1.2 * s:.2f}" stroke-linejoin="round"/>')
+    out.append(f'<path d="M{P(-6, 31)[0]:.2f} {P(-6, 31)[1]:.2f} h{12 * s:.2f} v{6 * s:.2f} q{-6 * s:.2f} {2 * s:.2f} {-12 * s:.2f} 0Z" fill="none" '
+               f'stroke="{DEN_D}" stroke-width="{0.4 * s:.2f}" stroke-dasharray="0.8 0.6"/>')
+    out.append(f'<path d="M{P(0, 42)[0]:.2f} {P(0, 42)[1]:.2f} V{P(0, 51)[1]:.2f}" stroke="{DEN_D}" stroke-width="{0.4 * s:.2f}" stroke-dasharray="0.8 0.6"/>')
+    for side in (-1, 1):
+        out.append(f'<path d="M{P(side * 8.5, 29)[0]:.2f} {P(side * 8.5, 29)[1]:.2f} L{P(side * 11, 18)[0]:.2f} {P(side * 11, 18)[1]:.2f}" '
+                   f'stroke="{DEN}" stroke-width="{2.6 * s:.2f}" stroke-linecap="round"/>')
+        out.append(f'<circle cx="{P(side * 7.6, 29.5)[0]:.2f}" cy="{P(side * 7.6, 29.5)[1]:.2f}" r="{1.3 * s:.2f}" fill="#C9B48A" stroke="#8C7650" stroke-width="{0.3 * s:.2f}"/>')
+        out.append(f'<path d="M{P(side * 13, 50.5)[0]:.2f} {P(side * 13, 50.5)[1]:.2f} L{P(side * 1.5, 50.5)[0]:.2f} {P(side * 1.5, 50.5)[1]:.2f}" '
+                   f'stroke="{DEN_D}" stroke-width="{0.5 * s:.2f}"/>')
+    # ears (behind head)
+    for side in (-1, 1):
+        ear = [P(side * 12, -10), P(side * 19, -8), P(side * 23, 2), P(side * 23, 14), P(side * 20, 21), P(side * 15.5, 18), P(side * 14, 6)]
+        out.append(f'<path d="{smooth(ear)}" fill="{FUR_D}"/>')
+    # head
+    head = [P(-15, 6), P(-15.5, -6), P(-11, -15), P(0, -18), P(11, -15), P(15.5, -6), P(15, 6), P(10, 15), P(0, 20), P(-10, 15)]
+    out.append(f'<path d="{smooth(head)}" fill="{FUR}"/>')
+    out.append(f'<path d="{smooth([P(-9, 8), P(-7, 3), P(0, 1), P(7, 3), P(9, 8), P(6, 15), P(0, 18), P(-6, 15)])}" fill="{TAN}"/>')
+    for ex in (-6.5, 6.5):          # tan eyebrow dots
+        X0, Y0 = P(ex * 0.95, -6)
+        out.append(f'<ellipse cx="{X0:.2f}" cy="{Y0:.2f}" rx="{1.8 * s:.2f}" ry="{1.0 * s:.2f}" fill="{TAN}" transform="rotate({-20 if ex < 0 else 20} {X0:.2f} {Y0:.2f})"/>')
+    for ex in (-6.5, 6.5):          # big pleading eyes looking up
+        X, Y = P(ex, 0)
+        out.append(f'<ellipse cx="{X:.2f}" cy="{Y + 0.6 * s:.2f}" rx="{4.4 * s:.2f}" ry="{4.2 * s:.2f}" fill="#E9D9CF"/>')
+        out.append(f'<ellipse cx="{X:.2f}" cy="{Y - 0.3 * s:.2f}" rx="{3.9 * s:.2f}" ry="{3.9 * s:.2f}" fill="#1B1210"/>')
+        out.append(f'<circle cx="{X + 1.2 * s:.2f}" cy="{Y - 1.7 * s:.2f}" r="{1.1 * s:.2f}" fill="#FFFFFF"/>')
+        out.append(f'<circle cx="{X - 1.3 * s:.2f}" cy="{Y + 1.2 * s:.2f}" r="{0.45 * s:.2f}" fill="#FFFFFF" fill-opacity="0.8"/>')
+    nx, ny = P(0, 11)
+    out.append(f'<ellipse cx="{nx:.2f}" cy="{ny:.2f}" rx="{3.4 * s:.2f}" ry="{2.5 * s:.2f}" fill="#5A2E2A"/>')
+    out.append(f'<ellipse cx="{nx - 0.8 * s:.2f}" cy="{ny - 0.9 * s:.2f}" rx="{1.1 * s:.2f}" ry="{0.6 * s:.2f}" fill="#C99A92"/>')
+    out.append(f'<path d="M{nx:.2f} {ny + 2.4 * s:.2f} v{1.4 * s:.2f} M{nx - 2 * s:.2f} {ny + 4.6 * s:.2f} q{2 * s:.2f} {-1 * s:.2f} {4 * s:.2f} 0" '
+               f'fill="none" stroke="#5A2E2A" stroke-width="{0.45 * s:.2f}" stroke-linecap="round"/>')
+    # two leaf hair clips
+    for side, ang in ((-1, -35), (1, 30)):
+        X, Y = P(side * 10.5, -12)
+        L, w = 7 * s, 2.6 * s
+        out.append(f'<path transform="translate({X:.2f} {Y:.2f}) rotate({ang + (180 if side < 0 else 0)})" fill="#7DC25B" '
+                   f'd="M0 0 C{L * .25:.2f} {-w:.2f} {L * .8:.2f} {-w:.2f} {L:.2f} 0 C{L * .8:.2f} {w:.2f} {L * .25:.2f} {w:.2f} 0 0Z"/>')
+        out.append(f'<circle cx="{X:.2f}" cy="{Y:.2f}" r="{0.7 * s:.2f}" fill="#D9D2B5"/>')
+    return "".join(out)
