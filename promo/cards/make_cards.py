@@ -552,6 +552,35 @@ def front_zar_tak():
     return "".join(out)
 
 
+def front_mooc():
+    """'Miluju tě mooooc!' (я тебя люблю вооот так сильно): grid paper, pink clouds, a very long dachshund whose
+    pink-sweater body is three bands carrying the stretched word."""
+    PINK, PINK2, ROSE = "#E58FB8", "#D9789F", "#9C3A66"
+    out = [f'<rect width="{W}" height="{H}" fill="#FFFDFD"/>']
+    for i in range(0, int(W) + 6, 6):
+        out.append(f'<path d="M{i} 0 V{H}" stroke="#F1D9E3" stroke-width="0.25"/>')
+    for j in range(0, int(H) + 6, 6):
+        out.append(f'<path d="M0 {j} H{W}" stroke="#F1D9E3" stroke-width="0.25"/>')
+    out.append(blob_flower(B + 4, B - 6, 26, 3, "#E7A3C3", rot=30, depth=0.35))
+    out.append(blob_flower(B + TW - 2, B + TH + 8, 28, 3, "#E7A3C3", rot=0, depth=0.35))
+    rows = [(B + 30, B + TW + 5, "MOOOOOOOO-", B + 26), (-2, W + 2, "OOOOOOOOOOOO-", None), (-2, B + 80, "OOOOOOOOC!", None)]
+    ys = [B + 56, B + 78, B + 100]
+    for (x0, x1, word, _), yc in zip(rows, ys):
+        out.append(f'<defs><linearGradient id="band{int(yc)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PINK2}"/>'
+                   f'<stop offset="1" stop-color="{PINK}"/></linearGradient></defs>')
+        out.append(f'<rect x="{x0:.1f}" y="{yc - 6:.1f}" width="{x1 - x0:.1f}" height="12" fill="url(#band{int(yc)})"/>')
+        t, wd = text(word, "Caveat-SemiBold.ttf", 12, 0, 0, "#FFFFFF", "start", 0.02)
+        avail = (x1 - x0) - 6
+        k = min(1.0, avail / wd)
+        out.append(f'<g transform="translate({x0 + 3 + (avail - wd * k) / 2:.2f} {yc + 3.8:.2f}) scale({k:.3f} 1)">{t}</g>')
+    out.append(C.long_dog_front(B + 30, ys[0], 1.0))
+    out.append(C.long_dog_back(B + 80, ys[2], 1.0))
+    out.append(hand_lines(["Miluju tě"], B + 44, 0, 9, ROSE, x=B + 64, font_name="Caveat-SemiBold.ttf"))
+    out.append(hand_lines(["a ještě víc!"], B + 120, 0, 9, ROSE, x=B + 52, font_name="Caveat-SemiBold.ttf"))
+    out.append(small_brand(0, ROSE, x=B + 18))
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- back (shared)
 def qr(x, y, size, url=QR_URL, color=NAVY):
     q = segno.make(url, error="m")
@@ -595,7 +624,7 @@ CARDS = {
     "18-s-tebou-jsem-doma": front_doma,
     "19-zlato-poslouchej-srdce": front_husa,
     "20-v-dusi-mi-sviti-slunce": front_slunce,
-    "21-odpust-mi": front_odpust,
+    "21-miluju-te-mooc": front_mooc,
     "22-zar-tak-jak-to-umis-jen-ty": front_zar_tak,
 }
 

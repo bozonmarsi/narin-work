@@ -680,3 +680,55 @@ def dachshund(cx, cy, s=1.0):
                    f'd="M0 0 C{L * .25:.2f} {-w:.2f} {L * .8:.2f} {-w:.2f} {L:.2f} 0 C{L * .8:.2f} {w:.2f} {L * .25:.2f} {w:.2f} 0 0Z"/>')
         out.append(f'<circle cx="{X:.2f}" cy="{Y:.2f}" r="{0.7 * s:.2f}" fill="#D9D2B5"/>')
     return "".join(out)
+
+
+def long_dog_front(x, y, s=1.0):
+    """Front end of a long dachshund in a pink turtleneck: head looking up, eyes shut happily, front paws.
+    (x, y) = where the body joins the sweater band (band runs to the right)."""
+    FUR, FUR_D, PINK, PINK_D = "#9A6A4B", "#7A5038", "#E58FB8", "#C9709C"
+    P = lambda a, b: (x + a * s, y + b * s)
+    out = []
+    # front paws hanging below the band
+    for dx in (-6, 2):
+        out.append(f'<path d="{smooth([P(dx - 2.5, 3), P(dx - 3, 10), P(dx - 1, 13), P(dx + 2.5, 12.5), P(dx + 2.5, 3)])}" fill="{PINK}"/>')
+        out.append(f'<ellipse cx="{P(dx, 12.5)[0]:.2f}" cy="{P(dx, 12.5)[1]:.2f}" rx="{2.6 * s:.2f}" ry="{1.4 * s:.2f}" fill="{PINK_D}"/>')
+        out.append(f'<ellipse cx="{P(dx - 0.5, 15)[0]:.2f}" cy="{P(dx - 0.5, 15)[1]:.2f}" rx="{2.4 * s:.2f}" ry="{1.7 * s:.2f}" fill="{FUR_D}"/>')
+    # sweater chest
+    out.append(f'<path d="{smooth([P(-10, -6), P(-12, 2), P(-8, 7), P(4, 7), P(6, -6)])}" fill="{PINK}"/>')
+    # neck + turtleneck roll
+    out.append(f'<path d="{smooth([P(-9, -6), P(-11, -14), P(-6, -18), P(1, -16), P(3, -7)])}" fill="{FUR}"/>')
+    out.append(f'<path d="{smooth([P(-11.5, -9), P(-10, -12), P(1, -11), P(4, -8), P(3, -5), P(-10, -5)])}" fill="{PINK_D}"/>')
+    for k in range(5):
+        xx = -10 + k * 2.8
+        out.append(f'<path d="M{P(xx, -10.5)[0]:.2f} {P(xx, -10.5)[1]:.2f} L{P(xx + 0.3, -6)[0]:.2f} {P(xx + 0.3, -6)[1]:.2f}" stroke="{PINK}" stroke-width="{0.5 * s:.2f}"/>')
+    # head looking up-left with a long snout
+    head = [P(-14, -20), P(-12, -27), P(-5, -29), P(2, -26), P(3, -19), P(-2, -15), P(-8, -15)]
+    out.append(f'<path d="{smooth(head)}" fill="{FUR}"/>')
+    snout = [P(-13, -24), P(-21, -30), P(-24, -29.5), P(-23, -27), P(-14, -19)]
+    out.append(f'<path d="{smooth(snout)}" fill="{FUR}"/>')
+    out.append(f'<ellipse cx="{P(-23.2, -29)[0]:.2f}" cy="{P(-23.2, -29)[1]:.2f}" rx="{1.4 * s:.2f}" ry="{1.1 * s:.2f}" fill="#3A2418"/>')
+    # floppy ear
+    out.append(f'<path d="{smooth([P(-2, -27), P(4, -25), P(6, -17), P(3, -11), P(0, -14), P(-1, -21)])}" fill="{FUR_D}"/>')
+    # happy closed eye + blush
+    ex, ey = P(-8, -23)
+    out.append(f'<path d="M{ex - 1.6 * s:.2f} {ey:.2f} Q{ex:.2f} {ey - 1.8 * s:.2f} {ex + 1.6 * s:.2f} {ey:.2f}" fill="none" stroke="#3A2418" stroke-width="{0.5 * s:.2f}" stroke-linecap="round"/>')
+    out.append(f'<ellipse cx="{P(-7, -19.5)[0]:.2f}" cy="{P(-7, -19.5)[1]:.2f}" rx="{1.7 * s:.2f}" ry="{1.0 * s:.2f}" fill="#F2A2B8" fill-opacity="0.8"/>')
+    return "".join(out)
+
+
+def long_dog_back(x, y, s=1.0):
+    """Back end: rolled pink cuff, then the brown hind body with legs and a little tail. (x, y) = band end, middle."""
+    FUR, FUR_D, PINK, PINK_D = "#9A6A4B", "#7A5038", "#E58FB8", "#C9709C"
+    P = lambda a, b: (x + a * s, y + b * s)
+    out = []
+    out.append(f'<path d="{smooth([P(2, -5), P(12, -6), P(19, -4), P(21, 0), P(18, 4), P(8, 5), P(2, 5)])}" fill="{FUR}"/>')
+    out.append(f'<path d="M{P(19, -3.5)[0]:.2f} {P(19, -3.5)[1]:.2f} Q{P(24, -6)[0]:.2f} {P(24, -6)[1]:.2f} {P(26, -5)[0]:.2f} {P(26, -5)[1]:.2f}" '
+               f'fill="none" stroke="{FUR}" stroke-width="{1.6 * s:.2f}" stroke-linecap="round"/>')
+    for dx in (8, 15):
+        out.append(f'<path d="{smooth([P(dx - 2.5, 3), P(dx - 2.8, 10), P(dx - 1, 13.5), P(dx + 2.2, 13), P(dx + 2.4, 3)])}" fill="{FUR}"/>')
+        out.append(f'<ellipse cx="{P(dx - 0.3, 13.6)[0]:.2f}" cy="{P(dx - 0.3, 13.6)[1]:.2f}" rx="{2.3 * s:.2f}" ry="{1.4 * s:.2f}" fill="{FUR_D}"/>')
+    out.append(f'<rect x="{P(-1, -7.5)[0]:.2f}" y="{P(-1, -7.5)[1]:.2f}" width="{5 * s:.2f}" height="{15 * s:.2f}" rx="{2 * s:.2f}" fill="{PINK}"/>')
+    for k in range(6):
+        yy = -6 + k * 2.4
+        out.append(f'<path d="M{P(-0.5, yy)[0]:.2f} {P(-0.5, yy)[1]:.2f} h{4 * s:.2f}" stroke="{PINK_D}" stroke-width="{0.4 * s:.2f}"/>')
+    return "".join(out)
