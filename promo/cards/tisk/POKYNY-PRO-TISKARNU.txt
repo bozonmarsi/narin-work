@@ -1,0 +1,13 @@
+NARIN – pohlednice A6, oboustranné
+==================================
+
+Soubor: NARIN-pohlednice-A6-oboustranne.pdf
+- 22 motivů, 44 stran: lichá strana = přední strana (motiv), sudá strana = zadní strana (stejná pro všechny).
+- Čistý formát: A6, 105 × 148 mm (na výšku).
+- Spadávka: 3 mm na každé straně, velikost strany v PDF = 111 × 154 mm. Ořezové značky nejsou, prosím ořezat na 105 × 148 mm.
+- Texty jsou převedené do křivek, písma nejsou potřeba.
+- Barvy: data jsou v RGB, prosím převést do CMYK podle vašeho standardního profilu.
+- Zadní strana je otočená stejně jako přední (hlava k hlavě), oboustranný tisk podle delší strany.
+
+Doporučení: matný křídový papír 300–350 g/m² (případně přírodní nenatíraný papír), oboustranně barevně (4/4).
+Náklad: [doplnit] ks od každého motivu.

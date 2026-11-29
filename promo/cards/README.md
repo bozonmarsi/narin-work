@@ -17,3 +17,9 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
 
 - Every front carries the NARIN tulip A (`amark()`, from `a_mark.svgfrag`, cut out of the shop logo), 12 mm tall,
   in the same spot at the bottom centre: brand blue (#336AD9) A on light cards, white A on dark cards, tulips as in the logo.
+
+## Print package: `tisk/`
+
+`NARIN-pohlednice-A6-oboustranne.pdf` — 44 pages (front 01, back, front 02, back, …), MediaBox 111 × 154 mm
+(3 mm bleed), TrimBox 105 × 148 mm, text in curves, RGB. `POKYNY-PRO-TISKARNU.txt` — instructions for the printer (CZ).
+Built with pypdf from `out/*.pdf`. The QR code on the back is still a placeholder (`QR_URL`).
