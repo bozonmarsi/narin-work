@@ -495,6 +495,63 @@ def front_odpust():
     return "".join(out)
 
 
+def front_sny_srdicka():
+    """'Ať se tvoje sny stanou skutečností!' (пусть твои мечты станут реальностью): white card, hand-drawn blue hearts, typewriter."""
+    rnd = random.Random(14)
+    blue = "#4F86C6"
+    out = [f'<rect width="{W}" height="{H}" fill="#FBFAF7"/>']
+    for r in range(8):
+        for c in range(4):
+            x = B + 13 + c * 27 + (13.5 if r % 2 else 0) + rnd.uniform(-2, 2)
+            y = B + 10 + r * 17.5 + rnd.uniform(-1.5, 1.5)
+            if abs(y - (B + 70)) < 15 and 20 < x < W - 20:
+                continue
+            if x > W - 6 or (abs(x - W / 2) < 12 and y > B + TH - 24):
+                continue
+            hd = C.smooth(C.wobble(C.heart_pts(x, y, 5.2, 40), 0.25, rnd))
+            out.append(C.crayon(f"h{r}{c}", hd, blue, ["#3E74B5", "#5E95D2", "#467DC0"], x - 6, y - 6, x + 6, y + 6,
+                                seed=r * 10 + c, w=0.55, n=40, angle=-60 + rnd.uniform(-15, 15)))
+    out.append(lines_c(["Ať se tvoje sny", "stanou skutečností!"], B + 68, 7.5, "CourierPrime-Regular.ttf", 6.4, "#222222"))
+    out.append(small_brand(0, "#222222"))
+    return "".join(out)
+
+
+def front_letadlo():
+    """'Když se ti zdá, že je celý svět proti tobě, pamatuj, že letadlo vzlétá proti větru.' (самолёт взлетает против ветра):
+    blue card with little clouds, the line in a hand-drawn white bubble."""
+    rnd = random.Random(21)
+    sky, ink_c = "#7E9FD6", "#1F2440"
+    out = [f'<rect width="{W}" height="{H}" fill="{sky}"/>']
+
+    def cloud(x, y, k):
+        d = (f"M{x - 8 * k:.1f} {y:.1f} a{3.2 * k:.1f} {3.2 * k:.1f} 0 0 1 {3 * k:.1f} {-4 * k:.1f} a{4.6 * k:.1f} {4.6 * k:.1f} 0 0 1 {8.4 * k:.1f} {-1.4 * k:.1f} "
+             f"a{3.4 * k:.1f} {3.4 * k:.1f} 0 0 1 {5.6 * k:.1f} {2.6 * k:.1f} a{2.8 * k:.1f} {2.8 * k:.1f} 0 0 1 {-0.6 * k:.1f} {2.8 * k:.1f}Z")
+        return (f'<path d="{d}" fill="#F4F1EC"/>'
+                f'<path d="M{x - 6 * k:.1f} {y - 0.8 * k:.1f} q{4 * k:.1f} {1.2 * k:.1f} {11 * k:.1f} 0" fill="none" stroke="#C9CFE6" stroke-width="{0.5 * k:.2f}" stroke-linecap="round"/>')
+    spots = [(20, 14, 1.0), (62, 22, 1.4), (100, 12, 0.8), (16, 40, 0.6), (88, 46, 0.9), (40, 32, 0.7), (8, 60, 1.1), (104, 62, 0.7),
+             (14, 106, 0.8), (96, 104, 1.1), (36, 118, 0.6), (70, 122, 0.9), (24, 140, 1.2), (100, 138, 0.8), (50, 8, 0.5)]
+    for x, y, k in spots:
+        out.append(cloud(B + x, B + y, k))
+    bub = C.wobble(C.ellipse_pts(W / 2, B + 80, 40, 23, 40), 0.35, rnd)
+    out.append(f'<path d="{C.smooth(bub)}" fill="#F4F1EC" stroke="{ink_c}" stroke-width="0.5"/>')
+    rows = ["KDYŽ SE TI ZDÁ, ŽE", "JE CELÝ SVĚT PROTI", "TOBĚ, PAMATUJ, ŽE", "LETADLO VZLÉTÁ", "PROTI VĚTRU."]
+    out.append(lines_c(rows, B + 69, 6.3, "Caveat-SemiBold.ttf", 6.4, ink_c, tracking=0.08))
+    out.append(small_brand(0, "#FFFFFF"))
+    return "".join(out)
+
+
+def front_zar_tak():
+    """'Zař tak, jak to umíš jen ty.' (сияй так, как умеешь только ты): red card, a big soft lighter flower, white words."""
+    red, red2 = "#D43A3F", "#DD4E52"
+    out = [f'<rect width="{W}" height="{H}" fill="{red}"/>',
+           blob_flower(W / 2 + 4, B + 76, 52, 4, red2, rot=28, depth=0.5)]
+    t, _ = text("Zař tak,", "Ubuntu-Medium.ttf", 13, W / 2, B + 76, "#FFFFFF", "middle", -0.02)
+    out.append(t)
+    out.append(lines_c(["jak to umíš", "jen ty."], B + 90, 11, "GreatVibes-Regular.ttf", 13, "#FFFFFF"))
+    out.append(small_brand(0, "#FFFFFF"))
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- back (shared)
 def qr(x, y, size, url=QR_URL, color=NAVY):
     q = segno.make(url, error="m")
@@ -523,11 +580,11 @@ CARDS = {
     "03-miluj-tvor-sni": front_miluj,
     "04-to-nejlepsi-teprve-prijde": front_nejlepsi,
     "05-usmev-ti-slusi": front_usmev,
-    "06-vic-nez-jen-kvetiny": front_vic,
+    "06-at-se-sny-stanou-skutecnosti": front_sny_srdicka,
     "07-laska-k-sobe": front_laska,
     "08-jsi-jedinecna": front_jedinecna,
     "09-tve-sny-se-splni": front_sny,
-    "10-brzy-jaro-brzy-laska": front_jaro,
+    "10-letadlo-vzleta-proti-vetru": front_letadlo,
     "11-vsechno-dobre-dopadne": front_dopadne,
     "12-ty-to-zvladnes": front_zvladnes,
     "13-preju-ti-vsechno-fajn": front_fajn,
@@ -539,6 +596,7 @@ CARDS = {
     "19-zlato-poslouchej-srdce": front_husa,
     "20-v-dusi-mi-sviti-slunce": front_slunce,
     "21-odpust-mi": front_odpust,
+    "22-zar-tak-jak-to-umis-jen-ty": front_zar_tak,
 }
 
 

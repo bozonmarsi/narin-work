@@ -7,12 +7,12 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
 - Style: soft pastel cards after the references (lime, blush, rose, sage, butter, ivory), soft flower silhouettes and outlines,
   Fraunces (soft) semibold, regular caps and italic; NARIN colours only on the back logo.
 - Fronts (20, all after the user's references): 01 Krása jsi ty · 02 Svět je s tebou barevnější · 03 Miluj. Tvoř. Sni. ·
-  04 To nejlepší teprve přijde · 05 Úsměv ti sluší · 06 Víc než jen květiny · 07 Láska k sobě nepotřebuje důvod ·
-  08 Jsi jedinečná · 09 Tvé sny se splní. Uvidíš. · 10 Brzy jaro, brzy láska. Fakt. · 11 Všechno dobře dopadne ·
+  04 To nejlepší teprve přijde · 05 Úsměv ti sluší · 06 Ať se tvoje sny stanou skutečností! (blue hearts, typewriter) · 07 Láska k sobě nepotřebuje důvod ·
+  08 Jsi jedinečná · 09 Tvé sny se splní. Uvidíš. · 10 Když se ti zdá, že je celý svět proti tobě… letadlo vzlétá proti větru (clouds) · 11 Všechno dobře dopadne ·
   12 Ty to zvládneš! · 13 Přeju ti všechno, co je fajn · 14 Všechno nejlepší! a zař ještě víc · 15 to je pro tebe ·
   16 Jaké štěstí, že tě mám! · 17 LÁSKA / Mám s tebou velké štěstí · 18 S tebou jsem doma · 19 Zlato, poslouchej svoje
   srdce · 20 S tebou mi v duši vždycky svítí slunce · 21 Odpusť mi (own drawing of a sorry dachshund; the reference
-  is a signed illustration, so it is not copied). (Own occasion cards and "Zař" were removed on request.)
+  is a signed illustration, so it is not copied) · 22 Zař tak, jak to umíš jen ty (red, soft flower). (Own occasion cards and "Zař" were removed on request.)
 - Back (shared): `zadni-strana` — upper part empty (for print or handwriting), logo + QR at the bottom (`QR_URL` placeholder).
 - `out/serie.png` — all fronts on one sheet. Needs: `pip install segno uharfbuzz fonttools`.
 
