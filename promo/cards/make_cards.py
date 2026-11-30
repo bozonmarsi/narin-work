@@ -599,31 +599,46 @@ def back():
     on the right, and a playful row of label daisies in all NARIN colours along the bottom edge."""
     blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    # a wave: daisies strung along a gentle sine curve across the bottom, bigger in the dips, smaller on the crests,
-    # each crest and dip crowned by a tiny daisy; spaced along the curve so none of them touch
+    # a wave: daisies strung evenly (by length along the curve) on a gentle sine across the bottom,
+    # big and small alternating, colours cycling; spacing keeps every daisy apart
     cols = [COBALT, YELLOW, RED, LILAC, GREEN, PURPLE]
-    base, amp, lam = B + TH - 13, 5.0, 52.0
-    wave = lambda x: base + amp * math.sin(2 * math.pi * (x - B) / lam)
-    size = lambda x: 7.5 + 3.0 * math.sin(2 * math.pi * (x - B) / lam)      # bigger where the curve is low
-    x, i, prev = B + 4.0, 0, None
-    while x < B + TW - 3:
-        d = size(x)
-        if prev is None or x - prev[0] >= (d + prev[1]) / 2 + 1.6:
-            out.append(daisy(x, wave(x), d, cols[i % len(cols)], (i * 17) % 72))
-            prev, i = (x, d), i + 1
-            x += d * 0.5
-        x += 0.25
-    k = 0
-    while True:
-        xc = B + lam / 4 + k * lam / 2                                       # crests and dips
-        if xc > B + TW - 3:
-            break
-        up = k % 2 == 0                                                     # first is a dip in screen space (sin > 0 = lower)
-        yy = wave(xc) + (-1 if up else 1) * (size(xc) / 2 + 4.0)
-        out.append(daisy(xc, yy, 3.4, cols[(k * 2 + 1) % len(cols)], 20))
-        k += 1
+    base, amp, lam = B + TH - 10, 4.5, 48.0
+    wave = lambda x: base - amp * math.sin(2 * math.pi * (x - B - 6) / lam)
+    pts, x = [], B + 1.0
+    while x <= B + TW - 1:
+        pts.append((x, wave(x)))
+        x += 0.2
+    sizes, i, acc, need = [9.5, 5.5], 0, 0.0, 0.0
+    placed = [pts[int(len(pts) * 0.0) + 15]]
+    out.append(daisy(*placed[0], sizes[0], cols[0], 0))
+    for (x0, y0), (x1, y1) in zip(pts[15:], pts[16:]):
+        acc += math.hypot(x1 - x0, y1 - y0)
+        need = (sizes[i % 2] + sizes[(i + 1) % 2]) / 2 + 2.6
+        if acc >= need and x1 > placed[-1][0]:
+            i += 1
+            d = sizes[i % 2]
+            if x1 + d / 2 > B + TW - 1:
+                break
+            out.append(daisy(x1, y1, d, cols[i % len(cols)], (i * 19) % 72))
+            placed.append((x1, y1))
+            acc = 0.0
+    # magic: a dotted trail along the wave, little sparkles and dots, two tiny daisies floating up
+    trail = [(x, wave(x) + 0.0) for x in [B + 1 + k * 1.6 for k in range(int((TW - 2) / 1.6))]]
+    for k, (tx, ty) in enumerate(trail):
+        if k % 2 == 0:
+            out.append(f'<circle cx="{tx:.2f}" cy="{ty:.2f}" r="0.35" fill="{BRAND_BLUE}" fill-opacity="0.35"/>')
+    rnd = random.Random(33)
+    sparkle_cols = ["#F2C14E", BRAND_BLUE, "#C9A7F5", RED]
+    for sx, sy, r in ((B + 22, B + TH - 27, 2.4), (B + 51, B + TH - 30, 1.6), (B + 64, B + TH - 22, 2.8), (B + 93, B + TH - 26, 1.8),
+                      (B + 38, B + TH - 21, 1.3), (B + 80, B + TH - 31, 1.2), (B + 7, B + TH - 22, 1.5), (B + 100, B + TH - 18, 1.4)):
+        out.append(star(sx, sy, r, 4, rnd.choice(sparkle_cols), inner=0.28))
+    for _ in range(14):
+        out.append(f'<circle cx="{rnd.uniform(B + 4, B + TW - 4):.2f}" cy="{rnd.uniform(B + TH - 33, B + TH - 17):.2f}" '
+                   f'r="{rnd.uniform(0.25, 0.5):.2f}" fill="{rnd.choice(sparkle_cols)}"/>')
+    out.append(daisy(B + 57, B + TH - 26, 3.2, LILAC, 20))
+    out.append(daisy(B + 46, B + TH - 33, 2.4, YELLOW, 50))
     # footer: logo left, QR right, on one line
-    fy = B + TH - 50
+    fy = B + TH - 44
     lw = 40
     out.append(logo(B + 10, fy + 3, lw, blue))
     t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, B + 10 + lw / 2, fy + 17.5, blue, "middle", 0.03)
