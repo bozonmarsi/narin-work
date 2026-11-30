@@ -13,7 +13,7 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
   16 Jaké štěstí, že tě mám! · 17 LÁSKA / Mám s tebou velké štěstí · 18 S tebou jsem doma · 19 Zlato, poslouchej svoje
   srdce · 20 S tebou mi v duši vždycky svítí slunce · 21 Miluju tě mooooc! (very long dachshund in a pink sweater) · 22 Zař tak, jak to umíš jen ty (red, soft flower). (Own occasion cards and "Zař" were removed on request.)
 - Back (shared): `zadni-strana` — plain ivory, middle free (for print or handwriting); label daisies in all NARIN colours
-  in a row along the bottom edge; logo left and QR right above them + 'Květiny · Dárky · Rostliny' (Hanken Grotesk, a free stand-in for PP Neue Montreal), QR → https://vezminarin.cz/tap.
+  in one neat row along the bottom (big and small alternate, no overlaps); logo left and QR right above them + 'Květiny · Dárky · Rostliny' (Hanken Grotesk, a free stand-in for PP Neue Montreal), QR → https://vezminarin.cz/tap.
 - `out/serie.png` — all fronts on one sheet. Needs: `pip install segno uharfbuzz fonttools`.
 
 - Every front carries the NARIN tulip A (`amark()`, from `a_mark.svgfrag`, cut out of the shop logo), 12 mm tall,

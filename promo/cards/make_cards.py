@@ -599,18 +599,23 @@ def back():
     on the right, and a playful row of label daisies in all NARIN colours along the bottom edge."""
     blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    # daisy border along the bottom, running into the bleed
-    rnd = random.Random(12)
+    # one neat row of daisies along the bottom: big and small alternate, nothing overlaps, all inside the trim
     cols = [COBALT, YELLOW, RED, LILAC, GREEN, PURPLE]
-    x, i = -3.0, 0
-    while x < W + 4:
-        d = rnd.choice((7, 9, 11, 13))
-        y = H - rnd.uniform(2.5, 6.5) - (d - 7) * 0.25
-        out.append(daisy(x, y, d, cols[i % len(cols)], rnd.uniform(0, 72)))
-        if rnd.random() < 0.45:
-            out.append(daisy(x + d * 0.55, y - d * 0.75, d * 0.42, cols[(i + 3) % len(cols)], rnd.uniform(0, 72)))
-        x += d * 0.8 + rnd.uniform(0.5, 2.5)
-        i += 1
+    sizes = [11, 6.5] * 10
+    gap = 2.2
+    row, total = [], 0.0
+    for d in sizes:
+        if total + d > TW - 10:
+            break
+        row.append(d)
+        total += d + gap
+    total -= gap
+    x = B + (TW - total) / 2
+    base = B + TH - 6
+    for i, d in enumerate(row):
+        cy = base - d / 2 - (2.2 if d < 10 else 0)
+        out.append(daisy(x + d / 2, cy, d, cols[i % len(cols)], (i * 23) % 72))
+        x += d + gap
     # footer: logo left, QR right, on one line
     fy = B + TH - 41
     lw = 40
