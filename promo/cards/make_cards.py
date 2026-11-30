@@ -127,9 +127,11 @@ def amark(cx, bottom, h, body):
     return f'<g transform="translate({tx:.3f} {ty:.3f}) scale({k:.5f})">{A_MARK.replace('fill="#FFFFFF"', f'fill="{body}"')}</g>'
 
 
-def small_brand(y, color, x=None, h=12):
-    """Brand on the front: the tulip A, always in the same place at the bottom (y kept for old calls, unused)."""
-    return amark(W / 2 if x is None else x, B + TH - 5, h, color)
+def small_brand(y, color, x=None, h=None, font_name="Fraunces-SoftSemi.ttf", size=3.6, tracking=0.28, base=None):
+    """Front signature: a small 'NARIN' wordmark in the card's own colour and type, always at the same height
+    (y and h are kept for old calls and ignored; the tulip logo lives on the back)."""
+    t, _ = text("NARIN", font_name, size, W / 2 if x is None else x, B + TH - 8 if base is None else base, color, "middle", tracking)
+    return t
 
 
 def front_krasa():
@@ -138,7 +140,7 @@ def front_krasa():
            blob_flower(B + 74, B + 100, 58, 5, P_IVORY, rot=-8, depth=0.34)]
     t1, _ = text("Krása", "Fraunces-SoftSemi.ttf", 13, B + 76, B + 96, P_ROSE, "middle", -0.01)
     t2, _ = text("jsi ty.", "Fraunces-SoftItalic.ttf", 13, B + 76, B + 110, P_ROSE, "middle", -0.01)
-    return "".join(out + [t1, t2, amark(B + 16, B + 26, 16, P_ROSE)])
+    return "".join(out + [t1, t2, small_brand(0, P_ROSE, x=B + 17, base=B + 14, size=4)])
 
 
 def front_svet():
@@ -368,7 +370,7 @@ def front_zvladnes():
            C.scribble_rect(B + 10, B + 14, B + TW - 10, B + 104, ["#F4A0C0", "#F07DAA", "#F8C0D4"], seed=5, w=1.6)]
     out.append(C.party_cat(B + 48, B + 82, 0.95))
     out.append(hand_lines(["Ty to zvládneš!"], B + 124, 0, 13, C.NAVY_INK))
-    out.append(small_brand(B + TH - 9, C.NAVY_INK))
+    out.append(small_brand(0, C.NAVY_INK, font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -378,7 +380,7 @@ def front_fajn():
     out.append(hand_lines(["PŘEJU TI VŠECHNO,", "CO JE FAJN.", "A NIC,", "CO FAJN NENÍ."], B + 20, 9.5, 9, C.BROWN_INK,
                           font_name="Caveat-Medium.ttf", tracking=0.06))
     out.append(C.sketch_cat2(B + 46, B + 88, 0.76))
-    out.append(small_brand(B + TH - 8, C.BROWN_INK, x=B + TW - 14))
+    out.append(small_brand(0, C.BROWN_INK, x=B + TW - 14, font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -389,7 +391,7 @@ def front_narozeniny():
     out.append(hand_lines(["Všechno", "nejlepší!"], B + 36, 12, 14, red))
     out.append(C.face_heart(W / 2, B + 76, 20, red))
     out.append(hand_lines(["a zař ještě víc"], B + 108, 0, 11.5, red))
-    out.append(amark(W / 2, B + 127, 11, red))
+    out.append(small_brand(0, red, base=B + 119, font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -401,7 +403,7 @@ def front_pro_tebe():
     out.append(hand_lines(["to je pro tebe"], hy + 2, 0, 11, "#3A2A2A", font_name="Caveat-Medium.ttf"))
     fr, hand = C.frog(B + 21, B + 117, 1.05, reach=(hx, hy + 1.0625 * hs - 1))
     out.append(fr)
-    out.append(small_brand(B + TH - 7, "#7A6A5A"))
+    out.append(small_brand(0, "#7A6A5A", font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -415,7 +417,7 @@ def front_stesti():
     out.append(hand_lines(["JAKÉ", "ŠTĚSTÍ,", "ŽE TĚ", "MÁM!"], hy - 8.5, 8.4, 8.2, "#FFFFFF", font_name="Caveat-Medium.ttf", x=hx - 5, tracking=0.06))
     out.append(body)
     out.append(arm)
-    out.append(small_brand(B + TH - 6, "#888888"))
+    out.append(small_brand(0, "#888888", font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -438,7 +440,7 @@ def front_laska_big():
     out.append(f'<path d="{C.smooth(C.heart_pts(hx, hy, hs, 90))}" fill="none" stroke="{pink}" stroke-width="7.5" stroke-linejoin="round"/>')
     t1, _ = text("Mám s tebou", "GreatVibes-Regular.ttf", 12.5, W / 2 + 2, B + 70, red, "middle")
     t2, _ = text("velké štěstí", "GreatVibes-Regular.ttf", 12.5, W / 2 + 6, B + 82, red, "middle")
-    out += [t1, t2, amark(W * 0.76, B + 133, 13, "#D7222E")]
+    out += [t1, t2, small_brand(0, "#D7222E", x=W * 0.76, base=B + 128, size=3.8)]
     return "".join(out)
 
 
@@ -462,7 +464,7 @@ def front_husa():
     rnd = random.Random(2)
     for (x, y, s) in ((B + 32, B + 64, 3.4), (B + 37, B + 80, 2.6), (B + 84, B + 56, 2.4), (B + 92, B + 72, 3.6)):
         out.append(C.outline_heart(x, y, s, "#F6EFE6", 0.35, rnd))
-    out.append(small_brand(B + TH - 8, "#F6EFE6", x=B + TW - 14))
+    out.append(small_brand(0, "#F6EFE6", x=B + TW - 14, font_name="Comfortaa-Regular.ttf", size=3.6, tracking=0.2))
     return "".join(out)
 
 
@@ -512,7 +514,7 @@ def front_sny_srdicka():
             out.append(C.crayon(f"h{r}{c}", hd, blue, ["#3E74B5", "#5E95D2", "#467DC0"], x - 6, y - 6, x + 6, y + 6,
                                 seed=r * 10 + c, w=0.55, n=40, angle=-60 + rnd.uniform(-15, 15)))
     out.append(lines_c(["Ať se tvoje sny", "stanou skutečností!"], B + 68, 7.5, "CourierPrime-Regular.ttf", 6.4, "#222222"))
-    out.append(small_brand(0, "#222222"))
+    out.append(small_brand(0, "#222222", font_name="CourierPrime-Regular.ttf", size=4, tracking=0.2))
     return "".join(out)
 
 
@@ -536,7 +538,7 @@ def front_letadlo():
     out.append(f'<path d="{C.smooth(bub)}" fill="#F4F1EC" stroke="{ink_c}" stroke-width="0.5"/>')
     rows = ["KDYŽ SE TI ZDÁ, ŽE", "JE CELÝ SVĚT PROTI", "TOBĚ, PAMATUJ, ŽE", "LETADLO VZLÉTÁ", "PROTI VĚTRU."]
     out.append(lines_c(rows, B + 69, 6.3, "Caveat-SemiBold.ttf", 6.4, ink_c, tracking=0.08))
-    out.append(small_brand(0, "#FFFFFF"))
+    out.append(small_brand(0, "#FFFFFF", font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
@@ -577,7 +579,7 @@ def front_mooc():
     out.append(C.long_dog_back(B + 80, ys[2], 1.0))
     out.append(hand_lines(["Miluju tě"], B + 44, 0, 9, ROSE, x=B + 64, font_name="Caveat-SemiBold.ttf"))
     out.append(hand_lines(["a ještě víc!"], B + 120, 0, 9, ROSE, x=B + 52, font_name="Caveat-SemiBold.ttf"))
-    out.append(small_brand(0, ROSE, x=B + 18))
+    out.append(small_brand(0, ROSE, x=B + 18, font_name="Caveat-SemiBold.ttf", size=5.2, tracking=0.12))
     return "".join(out)
 
 
