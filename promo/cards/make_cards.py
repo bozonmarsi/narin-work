@@ -596,8 +596,7 @@ def qr(x, y, size, url=QR_URL, color=NAVY):
 def back():
     """Back, calm and orderly: ivory, the whole middle free for a printed or handwritten message.
     A small composed cluster of three label daisies in each corner (mirror-symmetric, same margin everywhere),
-    and at the bottom the NARIN logo
-    with 'Květiny · Dárky · Rostliny' on the left and the QR code (vezminarin.cz/tap) on the right."""
+    and centred at the bottom edge the NARIN logo with 'Květiny · Dárky · Rostliny', the QR code (vezminarin.cz/tap) above it."""
     blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
     m = 7.0                                                   # margin from the trim edge to the cluster's big daisy centre
@@ -612,16 +611,19 @@ def back():
     out.append(cluster(B + TW - m, B + m, -1, 1, pair_b, 12))             # top right
     out.append(cluster(B + m, B + TH - m, 1, -1, pair_b, 24))             # bottom left
     out.append(cluster(B + TW - m, B + TH - m, -1, -1, pair_a, 36))       # bottom right
-    # footer: logo left, QR right, on the same margins as the corner clusters
-    fy = B + TH - 40
-    lw = 36
-    out.append(logo(B + m + 2, fy + 3, lw, blue))
-    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 2.8, B + m + 2 + lw / 2, fy + 16.5, blue, "middle", 0.03)
+    # footer, centred between the lower corner clusters: the logo on the bottom edge with the words under it,
+    # the QR code (with its caption) above the logo
+    lw = 34
+    lh = lw * 317 / 1181
+    tag_y = B + TH - 6
+    logo_top = tag_y - 4.2 - lh
+    out.append(logo(W / 2 - lw / 2, logo_top, lw, blue))
+    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 2.7, W / 2, tag_y, blue, "middle", 0.03)
     out.append(t)
     qs = 15
-    qx, qy = B + TW - m - 2 - qs, fy
+    qx, qy = W / 2 - qs / 2, logo_top - 9 - qs
     out.append(qr(qx, qy, qs, color=NAVY))
-    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.3, qx + qs / 2, qy + qs + 3.3, blue, "middle", 0.03)
+    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.3, W / 2, qy + qs + 3.4, blue, "middle", 0.03)
     out.append(c)
     return "".join(out)
 
