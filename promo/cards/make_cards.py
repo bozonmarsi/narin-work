@@ -622,23 +622,22 @@ def back():
             out.append(daisy(x1, y1, d, cols[i % len(cols)], (i * 19) % 72))
             placed.append((x1, y1))
             acc = 0.0
-    # magic: a dotted trail along the wave, little sparkles and dots, two tiny daisies floating up
-    trail = [(x, wave(x) + 0.0) for x in [B + 1 + k * 1.6 for k in range(int((TW - 2) / 1.6))]]
-    for k, (tx, ty) in enumerate(trail):
-        if k % 2 == 0:
-            out.append(f'<circle cx="{tx:.2f}" cy="{ty:.2f}" r="0.35" fill="{BRAND_BLUE}" fill-opacity="0.35"/>')
+    # magic: little sparkles, dots and two tiny daisies floating up from the wave, all in the free strip between the
+    # wave and the footer and never over the QR code
     rnd = random.Random(33)
     sparkle_cols = ["#F2C14E", BRAND_BLUE, "#C9A7F5", RED]
-    for sx, sy, r in ((B + 22, B + TH - 27, 2.4), (B + 51, B + TH - 30, 1.6), (B + 64, B + TH - 22, 2.8), (B + 93, B + TH - 26, 1.8),
-                      (B + 38, B + TH - 21, 1.3), (B + 80, B + TH - 31, 1.2), (B + 7, B + TH - 22, 1.5), (B + 100, B + TH - 18, 1.4)):
+    for sx, sy, r in ((B + 12, B + TH - 24, 2.2), (B + 27, B + TH - 27, 1.4), (B + 44, B + TH - 22, 2.6), (B + 58, B + TH - 29, 1.5),
+                      (B + 69, B + TH - 23, 2.0), (B + 34, B + TH - 30, 1.1), (B + 100, B + TH - 22, 1.6), (B + 4, B + TH - 30, 1.2)):
         out.append(star(sx, sy, r, 4, rnd.choice(sparkle_cols), inner=0.28))
-    for _ in range(14):
-        out.append(f'<circle cx="{rnd.uniform(B + 4, B + TW - 4):.2f}" cy="{rnd.uniform(B + TH - 33, B + TH - 17):.2f}" '
-                   f'r="{rnd.uniform(0.25, 0.5):.2f}" fill="{rnd.choice(sparkle_cols)}"/>')
-    out.append(daisy(B + 57, B + TH - 26, 3.2, LILAC, 20))
-    out.append(daisy(B + 46, B + TH - 33, 2.4, YELLOW, 50))
+    n = 0
+    while n < 12:
+        cx, cy = rnd.uniform(B + 3, B + 76), rnd.uniform(B + TH - 31, B + TH - 20)
+        out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rnd.uniform(0.25, 0.5):.2f}" fill="{rnd.choice(sparkle_cols)}"/>')
+        n += 1
+    out.append(daisy(B + 52, B + TH - 24, 3.2, LILAC, 20))
+    out.append(daisy(B + 20, B + TH - 31, 2.4, YELLOW, 50))
     # footer: logo left, QR right, on one line
-    fy = B + TH - 44
+    fy = B + TH - 56
     lw = 40
     out.append(logo(B + 10, fy + 3, lw, blue))
     t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, B + 10 + lw / 2, fy + 17.5, blue, "middle", 0.03)
