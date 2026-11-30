@@ -594,58 +594,34 @@ def qr(x, y, size, url=QR_URL, color=NAVY):
 
 
 def back():
-    """Back: plain ivory, everything above the footer left free for a printed or handwritten message.
-    Footer: NARIN logo + 'Květiny · Dárky · Rostliny' on the left, the QR code (vezminarin.cz/tap) with its caption
-    on the right, and a playful row of label daisies in all NARIN colours along the bottom edge."""
+    """Back, calm and orderly: ivory, the whole middle free for a printed or handwritten message.
+    A small composed cluster of three label daisies in each corner (mirror-symmetric, same margin everywhere),
+    and at the bottom the NARIN logo
+    with 'Květiny · Dárky · Rostliny' on the left and the QR code (vezminarin.cz/tap) on the right."""
     blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    # a wave: daisies strung evenly (by length along the curve) on a gentle sine across the bottom,
-    # big and small alternating, colours cycling; spacing keeps every daisy apart
-    cols = [COBALT, YELLOW, RED, LILAC, GREEN, PURPLE]
-    base, amp, lam = B + TH - 10, 4.5, 48.0
-    wave = lambda x: base - amp * math.sin(2 * math.pi * (x - B - 6) / lam)
-    pts, x = [], B + 1.0
-    while x <= B + TW - 1:
-        pts.append((x, wave(x)))
-        x += 0.2
-    sizes, i, acc, need = [9.5, 5.5], 0, 0.0, 0.0
-    placed = [pts[int(len(pts) * 0.0) + 15]]
-    out.append(daisy(*placed[0], sizes[0], cols[0], 0))
-    for (x0, y0), (x1, y1) in zip(pts[15:], pts[16:]):
-        acc += math.hypot(x1 - x0, y1 - y0)
-        need = (sizes[i % 2] + sizes[(i + 1) % 2]) / 2 + 2.6
-        if acc >= need and x1 > placed[-1][0]:
-            i += 1
-            d = sizes[i % 2]
-            if x1 + d / 2 > B + TW - 1:
-                break
-            out.append(daisy(x1, y1, d, cols[i % len(cols)], (i * 19) % 72))
-            placed.append((x1, y1))
-            acc = 0.0
-    # magic: little sparkles, dots and two tiny daisies floating up from the wave, all in the free strip between the
-    # wave and the footer and never over the QR code
-    rnd = random.Random(33)
-    sparkle_cols = ["#F2C14E", BRAND_BLUE, "#C9A7F5", RED]
-    for sx, sy, r in ((B + 12, B + TH - 24, 2.2), (B + 27, B + TH - 27, 1.4), (B + 44, B + TH - 22, 2.6), (B + 58, B + TH - 29, 1.5),
-                      (B + 69, B + TH - 23, 2.0), (B + 34, B + TH - 30, 1.1), (B + 100, B + TH - 22, 1.6), (B + 4, B + TH - 30, 1.2)):
-        out.append(star(sx, sy, r, 4, rnd.choice(sparkle_cols), inner=0.28))
-    n = 0
-    while n < 12:
-        cx, cy = rnd.uniform(B + 3, B + 76), rnd.uniform(B + TH - 31, B + TH - 20)
-        out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rnd.uniform(0.25, 0.5):.2f}" fill="{rnd.choice(sparkle_cols)}"/>')
-        n += 1
-    out.append(daisy(B + 52, B + TH - 24, 3.2, LILAC, 20))
-    out.append(daisy(B + 20, B + TH - 31, 2.4, YELLOW, 50))
-    # footer: logo left, QR right, on one line
-    fy = B + TH - 56
-    lw = 40
-    out.append(logo(B + 10, fy + 3, lw, blue))
-    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, B + 10 + lw / 2, fy + 17.5, blue, "middle", 0.03)
+    m = 7.0                                                   # margin from the trim edge to the cluster's big daisy centre
+
+    def cluster(cx, cy, sx, sy, cols, rot):
+        """Big daisy in the corner, a medium one along the horizontal edge, a small one along the vertical edge."""
+        return (daisy(cx, cy, 9, cols[0], rot) +
+                daisy(cx + sx * 8.6, cy - sy * 1.2, 5.4, cols[1], rot + 20) +
+                daisy(cx - sx * 1.2, cy + sy * 8.4, 4.0, cols[2], rot + 40))
+    pair_a, pair_b = (COBALT, YELLOW, LILAC), (RED, LILAC, YELLOW)
+    out.append(cluster(B + m, B + m, 1, 1, pair_a, 0))                    # top left
+    out.append(cluster(B + TW - m, B + m, -1, 1, pair_b, 12))             # top right
+    out.append(cluster(B + m, B + TH - m, 1, -1, pair_b, 24))             # bottom left
+    out.append(cluster(B + TW - m, B + TH - m, -1, -1, pair_a, 36))       # bottom right
+    # footer: logo left, QR right, on the same margins as the corner clusters
+    fy = B + TH - 40
+    lw = 36
+    out.append(logo(B + m + 2, fy + 3, lw, blue))
+    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 2.8, B + m + 2 + lw / 2, fy + 16.5, blue, "middle", 0.03)
     out.append(t)
-    qs = 17
-    qx, qy = B + TW - 10 - qs, fy - 1
+    qs = 15
+    qx, qy = B + TW - m - 2 - qs, fy
     out.append(qr(qx, qy, qs, color=NAVY))
-    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.4, qx + qs / 2, qy + qs + 3.4, blue, "middle", 0.03)
+    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.3, qx + qs / 2, qy + qs + 3.3, blue, "middle", 0.03)
     out.append(c)
     return "".join(out)
 
