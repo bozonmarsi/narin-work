@@ -598,26 +598,26 @@ def back():
     little label daisies, the NARIN logo with 'Květiny · Dárky · Rostliny' and the QR code to vezminarin.cz/tap."""
     blue, band = BRAND_BLUE, "#DCE7FA"
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    top = B + TH - 44
+    top = B + TH - 36
     pts = " ".join(f"L{x:.1f} {top + 2.2 * math.sin(x / 7.5):.2f}" for x in range(0, int(W) + 2, 2))
     out.append(f'<path d="M0 {H} L0 {top:.2f} {pts} L{W} {H}Z" fill="{band}"/>')
     rnd = random.Random(6)
-    for x, y, d, c in ((B + 8, top + 9, 6, "#FFFFFF"), (B + 57, top + 6, 4.5, "#FFD84A"), (B + 50, top + 37, 5, "#FFFFFF"),
-                       (B + 4, top + 36, 4, "#FFD84A"), (B + 68, top + 30, 3.5, "#FFFFFF")):
+    for x, y, d, c in ((B + 7, top + 8, 5, "#FFFFFF"), (B + 48, top + 6, 4, "#FFD84A"), (B + 44, top + 30, 4.5, "#FFFFFF"),
+                       (B + 5, top + 30, 3.5, "#FFD84A"), (B + 62, top + 22, 3, "#FFFFFF")):
         out.append(daisy(x, y, d, c, rnd.uniform(0, 60)))
     out.append(daisy(B + TW - 9, B + 11, 7, "#F3CDF6", 15))
     out.append(daisy(B + TW - 16, B + 7, 4, "#FFD84A", 40))
     # logo + line of words
-    lx, ly = B + 12, top + 13
-    out.append(logo(lx, ly, 44, blue))
-    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.4, lx + 22, ly + 17, blue, "middle", 0.02)
+    lx, ly = B + 13, top + 13
+    out.append(logo(lx, ly, 28, blue))
+    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 2.6, lx + 14, ly + 11.5, blue, "middle", 0.03)
     out.append(t)
     # QR on a white rounded tile
-    qs, tile = 17, 21
-    tx, ty = B + TW - 9 - tile, top + 8
+    qs, tile = 14, 17.5
+    tx, ty = B + TW - 10 - tile, top + 7
     out.append(f'<rect x="{tx:.2f}" y="{ty:.2f}" width="{tile}" height="{tile}" rx="3" fill="#FFFFFF"/>')
     out.append(qr(tx + (tile - qs) / 2, ty + (tile - qs) / 2, qs, color=NAVY))
-    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.7, tx + tile / 2, ty + tile + 4, blue, "middle", 0.03)
+    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.4, tx + tile / 2, ty + tile + 3.6, blue, "middle", 0.03)
     out.append(c)
     return "".join(out)
 
