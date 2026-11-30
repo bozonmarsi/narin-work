@@ -594,30 +594,33 @@ def qr(x, y, size, url=QR_URL, color=NAVY):
 
 
 def back():
-    """Back: the upper part left empty (for a printed or a handwritten message); below a soft blue band with a wavy edge,
-    little label daisies, the NARIN logo with 'Květiny · Dárky · Rostliny' and the QR code to vezminarin.cz/tap."""
-    blue, band = BRAND_BLUE, "#DCE7FA"
+    """Back: plain ivory, the middle left free for a printed or handwritten message. Playful clusters of label daisies
+    in all the NARIN colours in two corners, the logo centred at the bottom with 'Květiny · Dárky · Rostliny',
+    a small QR code (vezminarin.cz/tap) bottom right."""
+    blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    top = B + TH - 36
-    pts = " ".join(f"L{x:.1f} {top + 2.2 * math.sin(x / 7.5):.2f}" for x in range(0, int(W) + 2, 2))
-    out.append(f'<path d="M0 {H} L0 {top:.2f} {pts} L{W} {H}Z" fill="{band}"/>')
-    rnd = random.Random(6)
-    for x, y, d, c in ((B + 7, top + 8, 5, "#FFFFFF"), (B + 48, top + 6, 4, "#FFD84A"), (B + 44, top + 30, 4.5, "#FFFFFF"),
-                       (B + 5, top + 30, 3.5, "#FFD84A"), (B + 62, top + 22, 3, "#FFFFFF")):
-        out.append(daisy(x, y, d, c, rnd.uniform(0, 60)))
-    out.append(daisy(B + TW - 9, B + 11, 7, "#F3CDF6", 15))
-    out.append(daisy(B + TW - 16, B + 7, 4, "#FFD84A", 40))
-    # logo + line of words
-    lx, ly = B + 13, top + 13
-    out.append(logo(lx, ly, 28, blue))
-    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 2.6, lx + 14, ly + 11.5, blue, "middle", 0.03)
+    # corner bouquets of daisies, partly running off the edge (bleed)
+    tl = [(B - 1, B + 3, 15, COBALT, 10), (B + 12, B - 1, 9, YELLOW, 35), (B + 3, B + 17, 8, LILAC, 60), (B + 19, B + 9, 6, RED, 20),
+          (B + 13, B + 21, 4.5, GREEN, 5), (B + 25, B + 2, 4, PURPLE, 50)]
+    br = [(B + 4, B + TH - 3, 13, RED, 25), (B + 17, B + TH + 1, 9, YELLOW, 5), (B - 1, B + TH - 17, 8, PURPLE, 40),
+          (B + 13, B + TH - 13, 5.5, LILAC, 15), (B + 27, B + TH - 4, 5, COBALT, 55), (B + 6, B + TH - 26, 4, GREEN, 30)]
+    for x, y, d, c, r in tl:
+        out.append(daisy(x, y, d, c, r))
+    for x, y, d, c, r in br:
+        out.append(daisy(x, y, d, c, r))
+    for x, y, d, c, r in ((B + TW - 6, B + 30, 3.5, YELLOW, 10), (B + 40, B + 6, 3, RED, 30)):
+        out.append(daisy(x, y, d, c, r))
+    # logo + line of words, centred
+    lw = 38
+    lx, ly = W / 2 - lw / 2, B + TH - 27
+    out.append(logo(lx, ly, lw, blue))
+    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, W / 2, ly + 15, blue, "middle", 0.03)
     out.append(t)
-    # QR on a white rounded tile
-    qs, tile = 14, 17.5
-    tx, ty = B + TW - 10 - tile, top + 7
-    out.append(f'<rect x="{tx:.2f}" y="{ty:.2f}" width="{tile}" height="{tile}" rx="3" fill="#FFFFFF"/>')
-    out.append(qr(tx + (tile - qs) / 2, ty + (tile - qs) / 2, qs, color=NAVY))
-    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.4, tx + tile / 2, ty + tile + 3.6, blue, "middle", 0.03)
+    # small QR bottom right
+    qs = 12.5
+    qx, qy = B + TW - 8 - qs, B + TH - 8 - qs - 3
+    out.append(qr(qx, qy, qs, color=NAVY))
+    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.1, qx + qs / 2, qy + qs + 3.2, blue, "middle", 0.03)
     out.append(c)
     return "".join(out)
 
