@@ -12,7 +12,8 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
   12 Ty to zvládneš! · 13 Přeju ti všechno, co je fajn · 14 Všechno nejlepší! a zař ještě víc · 15 to je pro tebe ·
   16 Jaké štěstí, že tě mám! · 17 LÁSKA / Mám s tebou velké štěstí · 18 S tebou jsem doma · 19 Zlato, poslouchej svoje
   srdce · 20 S tebou mi v duši vždycky svítí slunce · 21 Miluju tě mooooc! (very long dachshund in a pink sweater) · 22 Zař tak, jak to umíš jen ty (red, soft flower). (Own occasion cards and "Zař" were removed on request.)
-- Back (shared): `zadni-strana` — upper part empty (for print or handwriting), logo + QR at the bottom (`QR_URL` placeholder).
+- Back (shared): `zadni-strana` — upper part empty (for print or handwriting); a soft blue band with a wavy edge and label
+  daisies, NARIN logo + 'Květiny · Dárky · Rostliny' (Hanken Grotesk, a free stand-in for PP Neue Montreal), QR → https://vezminarin.cz/tap.
 - `out/serie.png` — all fronts on one sheet. Needs: `pip install segno uharfbuzz fonttools`.
 
 - Every front carries the NARIN tulip A (`amark()`, from `a_mark.svgfrag`, cut out of the shop logo), 12 mm tall,
@@ -22,4 +23,4 @@ scratchpad `topdf.js` tool: `node topdf.js out/X.svg out/X.pdf 111 154`.
 
 `NARIN-pohlednice-A6-oboustranne.pdf` — 44 pages (front 01, back, front 02, back, …), MediaBox 111 × 154 mm
 (3 mm bleed), TrimBox 105 × 148 mm, text in curves, RGB. `POKYNY-PRO-TISKARNU.txt` — instructions for the printer (CZ).
-Built with pypdf from `out/*.pdf`. The QR code on the back is still a placeholder (`QR_URL`).
+Rebuild everything with `python build_print.py <tools dir>`.

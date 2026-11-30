@@ -26,7 +26,7 @@ PURPLE, LILAC, CREAM = "#8B55F6", "#F3CDF6", "#FFF7EC"
 
 DAISY = (SHOP / "daisy_path.txt").read_text().strip()          # 100 x 100, centred on 0,0
 HOLE = "M8.5 0A8.5 8.5 0 1 0 -8.5 0A8.5 8.5 0 1 0 8.5 0Z"
-QR_URL = "https://www.instagram.com/"                           # TODO: the shop's real link
+QR_URL = "https://vezminarin.cz/tap"
 
 FONTS = {}
 
@@ -594,13 +594,30 @@ def qr(x, y, size, url=QR_URL, color=NAVY):
 
 
 def back():
-    """Plain back: the whole upper part left empty (for a printed or a handwritten message), small logo + QR at the bottom."""
+    """Back: the upper part left empty (for a printed or a handwritten message); below a soft blue band with a wavy edge,
+    little label daisies, the NARIN logo with 'Květiny · Dárky · Rostliny' and the QR code to vezminarin.cz/tap."""
+    blue, band = BRAND_BLUE, "#DCE7FA"
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    qs = 15
-    qy = B + TH - 9 - qs
-    out.append(logo(B + 9, qy + 2, 34, COBALT))
-    out.append(qr(B + TW - 9 - qs, qy, qs, color=NAVY))
-    c, _ = text("květiny & dárky · Praha", "Fraunces-SoftItalic.ttf", 3.3, B + 9, qy + 15, NAVY)
+    top = B + TH - 44
+    pts = " ".join(f"L{x:.1f} {top + 2.2 * math.sin(x / 7.5):.2f}" for x in range(0, int(W) + 2, 2))
+    out.append(f'<path d="M0 {H} L0 {top:.2f} {pts} L{W} {H}Z" fill="{band}"/>')
+    rnd = random.Random(6)
+    for x, y, d, c in ((B + 8, top + 9, 6, "#FFFFFF"), (B + 57, top + 6, 4.5, "#FFD84A"), (B + 50, top + 37, 5, "#FFFFFF"),
+                       (B + 4, top + 36, 4, "#FFD84A"), (B + 68, top + 30, 3.5, "#FFFFFF")):
+        out.append(daisy(x, y, d, c, rnd.uniform(0, 60)))
+    out.append(daisy(B + TW - 9, B + 11, 7, "#F3CDF6", 15))
+    out.append(daisy(B + TW - 16, B + 7, 4, "#FFD84A", 40))
+    # logo + line of words
+    lx, ly = B + 12, top + 13
+    out.append(logo(lx, ly, 44, blue))
+    t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.4, lx + 22, ly + 17, blue, "middle", 0.02)
+    out.append(t)
+    # QR on a white rounded tile
+    qs, tile = 17, 21
+    tx, ty = B + TW - 9 - tile, top + 8
+    out.append(f'<rect x="{tx:.2f}" y="{ty:.2f}" width="{tile}" height="{tile}" rx="3" fill="#FFFFFF"/>')
+    out.append(qr(tx + (tile - qs) / 2, ty + (tile - qs) / 2, qs, color=NAVY))
+    c, _ = text("vezminarin.cz", "HankenGrotesk-Medium.ttf", 2.7, tx + tile / 2, ty + tile + 4, blue, "middle", 0.03)
     out.append(c)
     return "".join(out)
 
