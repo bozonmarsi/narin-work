@@ -599,25 +599,31 @@ def back():
     on the right, and a playful row of label daisies in all NARIN colours along the bottom edge."""
     blue = BRAND_BLUE
     out = [f'<rect width="{W}" height="{H}" fill="{P_IVORY}"/>']
-    # one neat row of daisies along the bottom: big and small alternate, nothing overlaps, all inside the trim
+    # a wave: daisies strung along a gentle sine curve across the bottom, bigger in the dips, smaller on the crests,
+    # each crest and dip crowned by a tiny daisy; spaced along the curve so none of them touch
     cols = [COBALT, YELLOW, RED, LILAC, GREEN, PURPLE]
-    sizes = [11, 6.5] * 10
-    gap = 2.2
-    row, total = [], 0.0
-    for d in sizes:
-        if total + d > TW - 10:
+    base, amp, lam = B + TH - 13, 5.0, 52.0
+    wave = lambda x: base + amp * math.sin(2 * math.pi * (x - B) / lam)
+    size = lambda x: 7.5 + 3.0 * math.sin(2 * math.pi * (x - B) / lam)      # bigger where the curve is low
+    x, i, prev = B + 4.0, 0, None
+    while x < B + TW - 3:
+        d = size(x)
+        if prev is None or x - prev[0] >= (d + prev[1]) / 2 + 1.6:
+            out.append(daisy(x, wave(x), d, cols[i % len(cols)], (i * 17) % 72))
+            prev, i = (x, d), i + 1
+            x += d * 0.5
+        x += 0.25
+    k = 0
+    while True:
+        xc = B + lam / 4 + k * lam / 2                                       # crests and dips
+        if xc > B + TW - 3:
             break
-        row.append(d)
-        total += d + gap
-    total -= gap
-    x = B + (TW - total) / 2
-    base = B + TH - 6
-    for i, d in enumerate(row):
-        cy = base - d / 2 - (2.2 if d < 10 else 0)
-        out.append(daisy(x + d / 2, cy, d, cols[i % len(cols)], (i * 23) % 72))
-        x += d + gap
+        up = k % 2 == 0                                                     # first is a dip in screen space (sin > 0 = lower)
+        yy = wave(xc) + (-1 if up else 1) * (size(xc) / 2 + 4.0)
+        out.append(daisy(xc, yy, 3.4, cols[(k * 2 + 1) % len(cols)], 20))
+        k += 1
     # footer: logo left, QR right, on one line
-    fy = B + TH - 41
+    fy = B + TH - 50
     lw = 40
     out.append(logo(B + 10, fy + 3, lw, blue))
     t, _ = text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, B + 10 + lw / 2, fy + 17.5, blue, "middle", 0.03)
