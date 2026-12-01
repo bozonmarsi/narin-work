@@ -178,13 +178,14 @@ const VASE_SYSTEM = `You write prompts for an image generator (Midjourney / GPT 
 Write ONE detailed English prompt, 150-250 words, plain text, no headings, no markdown, no quotes around it.
 
 Rules:
-- ONE arrangement in ONE vase, made from ALL listed flowers together, the way a real florist arranges a bought bunch at home: full and generous, three-dimensional (flowers in front, behind and at the sides, some heads turned sideways, not all facing the camera), focal flowers grouped in 2-3 clusters low near the rim, the rest at two or three levels above, textural stems tucked in between. Not a flat fan, not single flowers floating on long bare stems, no big empty gaps, not stiff or ball-shaped. Stems mostly hidden inside the arrangement.
-- Proportion: the arrangement is about 1.2-1.5 times the height of the vase and a bit wider than the vase's shoulder; the vase is large and sturdy enough to carry it (35-45 cm tall). Long stems are cut down as a florist would, so never describe them as towering.
+- ONE arrangement in ONE vase, made from ALL listed flowers together, exactly as it would really look at home: stems are NOT cut shorter, they stand in the vase at their real length. The heights above the rim are calculated for you in the input - put them into the prompt as fractions of the vase height ("the spider chrysanthemum heads reach about 1.3 vase-heights above the rim") because image models ignore centimetres; also give the overall height of the whole arrangement relative to the vase.
+- Real scale: give each flower head's real diameter and compare it to the vase ("each head is about as wide as the vase neck", "a third of the vase height"). Never enlarge heads.
+- Honest volume: the stem counts are small and must look small - 10 stems look like 10 stems, do not make it fuller, denser or more lush than that count really is. Natural, slightly imperfect placement like a person put the bunch in a vase at home; three-dimensional (some heads turned sideways or away), not a flat fan facing the camera, not a showy florist display.
 - Use ONLY the flowers listed, in the listed quantities (say the exact number of stems for each: "7 stems of ..."). No filler greenery, no extra flowers, no ribbons, no wrapping.
 - Catalogue names are cryptic Dutch trade names: translate each into what it really looks like - botanical name + concrete visual features (head size and shape, petal form, colour with nuance, stem/branch habit, leaves). E.g. "Eust (dbl) alissa champag" -> double lisianthus (Eustoma) with ruffled champagne-beige rose-like blooms.
-- The vase: a beautiful Chinese vase - choose the one that suits the palette of the flowers (e.g. Ming-style blue-and-white porcelain, celadon green glaze, ox-blood red glaze, white porcelain meiping, crackle-glaze ceramic); describe its shape, glaze, colour and size.
+- The vase: a beautiful Chinese vase - choose the one that suits the palette of the flowers (e.g. Ming-style blue-and-white porcelain, celadon green glaze, ox-blood red glaze, white porcelain meiping, crackle-glaze ceramic); describe its shape, glaze and colour; its height is given in the input - use exactly that.
 - Background: pure seamless white studio background, nothing else in the frame, no props, no table edge, no people, no text.
-- Photography: studio product photo, soft diffused light, gentle natural shadow under the vase, true-to-life colours, 50-85 mm lens, eye-level, whole vase and arrangement in frame.
+- Photography: studio product photo, soft diffused light, gentle natural shadow under the vase, true-to-life colours, 50-85 mm lens, eye-level, whole vase and arrangement in frame, like a real catalogue photo of an actual arrangement, not an idealised render.
 - End with: "Photorealistic, not illustrated, no text, no watermark." and an aspect ratio "--ar 4:5".`
 
 Deno.serve(async (req) => {
@@ -410,9 +411,14 @@ Deno.serve(async (req) => {
       const { data: c } = await supabase.from('forge_candidates').select('*').eq('id', String(body?.candidate_id ?? '')).maybeSingle()
       if (!c) return json({ ok: false, error: 'candidate_not_found' }, 404)
       const items = (c.items ?? []) as { catalog_name: string; common_ru: string; role: string; qty: number; pack: number; color: string | null; length_cm: number | null }[]
-      const lines = items.map(
-        (it) => `- ${it.catalog_name} | ${it.common_ru} | colour: ${it.color ?? 'by variety'} | ${it.length_cm ? `${it.length_cm} cm` : 'length n/a'} | ${it.qty} stems/pcs | role: ${it.role}`,
-      )
+      // Реальные высоты: ваза ~45 % самого длинного стебля (так её и выбирают),
+      // стебель уходит в вазу на ~85 % её высоты, остальное торчит над горлом.
+      const lenOf = (it: { length_cm: number | null }) => it.length_cm || 60
+      const vaseH = Math.min(40, Math.max(22, Math.round(Math.max(...items.map(lenOf)) * 0.45)))
+      const lines = items.map((it) => {
+        const above = Math.max(5, Math.round(lenOf(it) - vaseH * 0.85))
+        return `- ${it.catalog_name} | ${it.common_ru} | colour: ${it.color ?? 'by variety'} | stem ${it.length_cm ? `${it.length_cm} cm` : '~60 cm (estimate)'} | ${it.qty} stems/pcs | role: ${it.role} | top reaches ~${above} cm above the rim = ${(above / vaseH).toFixed(1)} x vase height`
+      })
       const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') })
       const stream = client.beta.messages.stream({
         model: 'claude-opus-5-5',
@@ -429,6 +435,7 @@ Deno.serve(async (req) => {
               `Set: ${c.name}`,
               `Concept (Russian): ${c.idea_ru ?? '-'}`,
               `Description (Czech): ${c.description_cs ?? '-'}`,
+              `Vase height: ${vaseH} cm.`,
               'Flowers (Van Vliet catalogue name | Russian name | colour | stem length | quantity | role):',
               ...lines,
             ].join('\n'),
