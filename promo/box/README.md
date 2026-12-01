@@ -5,4 +5,4 @@
   148 × 210 mm), converted with `pdftocairo -svg` to `base-bordo.svg`; the blue background recoloured to Christmas
   burgundy #7A1C2B; a stray hidden blue element (bottom-right corner) removed. Logos, "NÁRUČE KVĚTIN" and both QR codes
   (→ https://vezminarin.cz/tap) are unchanged.
-- The one Christmas touch: a little Santa hat on the top tulip of the A in both logos.
+- The one Christmas touch: a little Santa hat on the letter I in both logos.

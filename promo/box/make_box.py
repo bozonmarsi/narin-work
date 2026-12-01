@@ -1,7 +1,7 @@
 """Christmas version of the NARIN box sticker (Canva original 'Narin_blue_nova_', 160 x 222 mm page incl. bleed and
 crop marks; trim 148 x 210 mm). base-bordo.svg = the original converted with pdftocairo, background recoloured to
 Christmas burgundy and a stray hidden element removed.
-The one Christmas touch: a little Santa hat on the top tulip of the A in both logos (bow() kept, unused). Coordinates in pt (the SVG's own units).
+The one Christmas touch: a little Santa hat on the letter I in both logos (bow() kept, unused). Coordinates in pt (the SVG's own units).
 Run: python make_box.py -> NARIN-krabice-vanoce.svg"""
 import pathlib
 import re
@@ -29,10 +29,10 @@ def bow(cx, cy, s=0.85, rot=ANGLE):
     return "".join(g)
 
 
-HATS = [(137.4, 59.6), (142.15, 503.1)]      # on the top tulip bud of each logo
+HATS = [(213.2, 62.0), (218.2, 505.5)]      # on top of the letter I of each logo
 
 
-def santa_hat(cx, cy, s=0.85, rot=14):
+def santa_hat(cx, cy, s=0.85, rot=6):
     """A small Santa hat sitting on the top tulip: red floppy cone, white fur brim, white pompom.
     (cx, cy) = middle of the brim."""
     RED, RED_D, FUR, FUR_D = "#D7262F", "#A81B24", "#FFFFFF", "#E7E1DA"
@@ -40,7 +40,8 @@ def santa_hat(cx, cy, s=0.85, rot=14):
             f'<path d="M-8.2 0 C-7.6 -7 -4 -13.5 2.5 -16.5 C6.5 -18.2 10.5 -16.8 12.2 -13.6 C10 -14.4 7.4 -13.8 6 -11.6 '
             f'C4.6 -8.8 5.6 -3.8 7.8 0Z" fill="{RED}"/>'
             f'<path d="M2.5 -16.5 C6.5 -18.2 10.5 -16.8 12.2 -13.6 C10 -14.4 7.4 -13.8 6 -11.6 C5.2 -12.6 4 -14.2 2.5 -16.5Z" fill="{RED_D}"/>'
-            f'<rect x="-9.6" y="-2.6" width="19" height="5.2" rx="2.6" fill="{FUR}"/>'
+            f'<ellipse cx="0" cy="3.2" rx="8.6" ry="1.4" fill="#000000" fill-opacity="0.13"/>'
+            f'<rect x="-10.2" y="-2.8" width="20.4" height="5.6" rx="2.8" fill="#F4ECE1" stroke="#CDBFB0" stroke-width="0.45"/>'
             f'<path d="M-7 1.2 h3 M-1.5 1.4 h3 M4 1.1 h3" stroke="{FUR_D}" stroke-width="0.6" stroke-linecap="round"/>'
             f'<circle cx="12.6" cy="-13.2" r="2.7" fill="{FUR}"/>'
             f'<circle cx="13.3" cy="-12.6" r="1.1" fill="{FUR_D}"/>'
