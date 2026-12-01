@@ -178,10 +178,10 @@ const VASE_SYSTEM = `You write prompts for an image generator (Midjourney / GPT 
 Write ONE detailed English prompt, 150-250 words, plain text, no headings, no markdown, no quotes around it.
 
 Rules:
-- ONE arrangement in ONE vase, made from ALL listed flowers together, arranged by a skilled florist: loose, airy, natural, with height variation, focal flowers lower, light textural stems rising above, nothing stiff or ball-shaped.
+- ONE arrangement in ONE vase, made from ALL listed flowers together, the way a real florist arranges a bought bunch at home: full and generous, three-dimensional (flowers in front, behind and at the sides, some heads turned sideways, not all facing the camera), focal flowers grouped in 2-3 clusters low near the rim, the rest at two or three levels above, textural stems tucked in between. Not a flat fan, not single flowers floating on long bare stems, no big empty gaps, not stiff or ball-shaped. Stems mostly hidden inside the arrangement.
+- Proportion: the arrangement is about 1.2-1.5 times the height of the vase and a bit wider than the vase's shoulder; the vase is large and sturdy enough to carry it (35-45 cm tall). Long stems are cut down as a florist would, so never describe them as towering.
 - Use ONLY the flowers listed, in the listed quantities (say the exact number of stems for each: "7 stems of ..."). No filler greenery, no extra flowers, no ribbons, no wrapping.
 - Catalogue names are cryptic Dutch trade names: translate each into what it really looks like - botanical name + concrete visual features (head size and shape, petal form, colour with nuance, stem/branch habit, leaves). E.g. "Eust (dbl) alissa champag" -> double lisianthus (Eustoma) with ruffled champagne-beige rose-like blooms.
-- Respect stem lengths: say how tall the arrangement is relative to the vase.
 - The vase: a beautiful Chinese vase - choose the one that suits the palette of the flowers (e.g. Ming-style blue-and-white porcelain, celadon green glaze, ox-blood red glaze, white porcelain meiping, crackle-glaze ceramic); describe its shape, glaze, colour and size.
 - Background: pure seamless white studio background, nothing else in the frame, no props, no table edge, no people, no text.
 - Photography: studio product photo, soft diffused light, gentle natural shadow under the vase, true-to-life colours, 50-85 mm lens, eye-level, whole vase and arrangement in frame.
