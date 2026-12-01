@@ -40,6 +40,7 @@ type Candidate = {
   cost: number | null;
   reject_note: string | null;
   set_id: string | null;
+  vase_prompt?: string | null;
 };
 type VvPhoto = { key: string; photo: string };
 
@@ -127,6 +128,9 @@ export function SetForge() {
   const [rejectNote, setRejectNote] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [vaseOpen, setVaseOpen] = useState<string | null>(null);
+  const [vaseBusy, setVaseBusy] = useState<string | null>(null);
+  const [vaseErr, setVaseErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const supabase = createClient();
@@ -233,6 +237,27 @@ export function SetForge() {
   async function backToPending(c: Candidate) {
     setCands((prev) => prev.map((x) => (x.id === c.id ? { ...x, status: "pending", reject_note: null } : x)));
     await createClient().from("forge_candidates").update({ status: "pending", reject_note: null, decided_at: null }).eq("id", c.id);
+  }
+
+  // Промт "сет в вазах" для своего генератора картинок; пишет Claude в set-forge.
+  async function vasePrompt(c: Candidate, again = false) {
+    setVaseOpen(c.id);
+    setVaseErr(null);
+    if (c.vase_prompt && !again) return;
+    setVaseBusy(c.id);
+    const supabase = createClient();
+    const { data, error } = await supabase.functions.invoke("set-forge", { body: { action: "vase_prompt", candidate_id: c.id } });
+    setVaseBusy(null);
+    if (error || !data?.ok) {
+      let code: string | undefined = data?.error;
+      if (!code && error && "context" in error) {
+        const b = await (error as { context: Response }).context.json().catch(() => null);
+        code = b?.error;
+      }
+      setVaseErr(code === "bad_action" ? "функция кузницы ещё старая — обнови её в Supabase" : `не получилось: ${code ?? error?.message ?? "ошибка"}`);
+      return;
+    }
+    setCands((prev) => prev.map((x) => (x.id === c.id ? { ...x, vase_prompt: data.prompt } : x)));
   }
 
   function copy(text: string, key: string) {
@@ -377,6 +402,34 @@ export function SetForge() {
                 <button onClick={() => copy(composeText(c), `${c.id}-text`)} className="text-xs text-accent">
                   {copied === `${c.id}-text` ? "✓ скопировано" : "⧉ скопировать"}
                 </button>
+              </div>
+            )}
+
+            <button
+              onClick={() => (vaseOpen === c.id ? setVaseOpen(null) : vasePrompt(c))}
+              className="block text-xs text-zinc-500 hover:text-accent"
+            >
+              {vaseOpen === c.id ? "▴ промт: как будет в вазе" : "▾ промт: как будет в вазе"}
+            </button>
+            {vaseOpen === c.id && (
+              <div className="space-y-1">
+                {vaseBusy === c.id ? (
+                  <p className="text-xs text-zinc-500">Пишу промт… 10–30 сек</p>
+                ) : vaseErr ? (
+                  <p className="text-xs text-rose-600">{vaseErr}</p>
+                ) : c.vase_prompt ? (
+                  <>
+                    <pre className="whitespace-pre-wrap rounded-lg bg-zinc-50 dark:bg-zinc-800/60 p-2 text-[11px] leading-snug">{c.vase_prompt}</pre>
+                    <div className="flex gap-3">
+                      <button onClick={() => copy(c.vase_prompt ?? "", `${c.id}-vase`)} className="text-xs text-accent">
+                        {copied === `${c.id}-vase` ? "✓ скопировано" : "⧉ скопировать промт"}
+                      </button>
+                      <button onClick={() => vasePrompt(c, true)} className="text-xs text-zinc-500 hover:text-accent">
+                        ↻ другой вариант
+                      </button>
+                    </div>
+                  </>
+                ) : null}
               </div>
             )}
 

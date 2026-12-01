@@ -9,6 +9,10 @@
 //          цветка проверяется по прайсу (точно как в каталоге Van Vliet), количество
 //          округляется до упаковки, себестоимость = Bunch x 1,21 DPH x штук.
 //          Пишет в forge_candidates (status pending).
+//   { action: "vase_prompt", candidate_id }
+//       -> Claude пишет подробный английский промт для генератора картинок: как этот
+//          сет выглядит дома в вазах (только его цветы, в его количестве и цветах).
+//          Сохраняет в forge_candidates.vase_prompt, возвращает { prompt }.
 //
 // Только менеджер (его сессия Supabase). Секреты: ANTHROPIC_API_KEY.
 
@@ -168,6 +172,19 @@ const SYSTEM = `Ты арт-директор и флорист магазина 
 - catalog_name копируй из прайса СИМВОЛ В СИМВОЛ - по нему владелец ищет цветок в каталоге поставщика.
 
 Название: образ по-чешски, 2-4 слова, заглавными, формат "SET DŮM U JEZERA", "SET STEP", "SET STUDENÝ KOBALT". Свои, не из примеров, без имён художников. label_cs - строка состава в духе "ANTURIUM TMAVĚ ČERVENÝ (LESKLÁ SRDCE)": вид, цвет, а в скобках - фактура/форма. Popis - по-чешски, 1-2 короткие фразы про образ и фактуру, без пафоса и без слов "krásný", "nádherný".`
+
+const VASE_SYSTEM = `You write prompts for an image generator (Midjourney / GPT image / Gemini). The florist wants to SEE whether a flower set looks beautiful at a customer's home before selling it, so the picture must be honest.
+
+Write ONE detailed English prompt, 150-250 words, plain text, no headings, no markdown, no quotes around it.
+
+Rules:
+- Use ONLY the flowers listed, in the listed quantities (say the exact number of stems for each: "7 stems of ..."). No filler greenery, no extra flowers, no ribbons, no wrapping.
+- Catalogue names are cryptic Dutch trade names: translate each into what it really looks like - botanical name + concrete visual features (head size and shape, petal form, colour with nuance, stem/branch habit, leaves). E.g. "Eust (dbl) alissa champag" -> double lisianthus (Eustoma) with ruffled champagne-beige rose-like blooms.
+- Respect stem lengths: say how tall the arrangement is relative to the vases.
+- Vases: real, simple, affordable home vases that suit the concept (glass, ceramic, stoneware, jugs, bottles); describe material, colour, shape and height of each. Follow the set type given (separate bunches = one vase per bunch, grouped; big set = one generous arrangement).
+- Scene: a real home interior that matches the set's concept and mood (table, windowsill, sideboard), natural daylight, December in Prague is fine, a few believable props, no people, no text, no logos.
+- Photography: editorial interior photo, realistic, natural colours, 35-50 mm lens, soft shadows, shallow depth of field, eye-level or slight top-down.
+- End with: "Photorealistic, not illustrated, no text, no watermark." and an aspect ratio "--ar 4:5".`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -386,6 +403,47 @@ Deno.serve(async (req) => {
         if (error) return json({ ok: false, error: error.message }, 500)
       }
       return json({ ok: true, created: inserts.length, dropped })
+    }
+
+    if (body?.action === 'vase_prompt') {
+      const { data: c } = await supabase.from('forge_candidates').select('*').eq('id', String(body?.candidate_id ?? '')).maybeSingle()
+      if (!c) return json({ ok: false, error: 'candidate_not_found' }, 404)
+      const items = (c.items ?? []) as { catalog_name: string; common_ru: string; role: string; qty: number; pack: number; color: string | null; length_cm: number | null }[]
+      const big = items.length >= 6
+      const lines = items.map(
+        (it) => `- ${it.catalog_name} | ${it.common_ru} | colour: ${it.color ?? 'by variety'} | ${it.length_cm ? `${it.length_cm} cm` : 'length n/a'} | ${it.qty} stems/pcs | role: ${it.role}`,
+      )
+      const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') })
+      const stream = client.beta.messages.stream({
+        model: 'claude-opus-5-5',
+        max_tokens: 8000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        thinking: { type: 'adaptive' },
+        output_config: { effort: 'low' },
+        system: VASE_SYSTEM,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              `Set: ${c.name}`,
+              `Concept (Russian): ${c.idea_ru ?? '-'}`,
+              `Description (Czech): ${c.description_cs ?? '-'}`,
+              big
+                ? `BIG set: ${items.length} kinds, the customer arranges them together - one large arrangement plus at most 1-2 smaller vases with leftovers.`
+                : `SMALL set: ${items.length} separate bunches, each bunch goes into its OWN vase - ${items.length} vases standing together as a group.`,
+              'Flowers (Van Vliet catalogue name | Russian name | colour | stem length | quantity | role):',
+              ...lines,
+            ].join('\n'),
+          },
+        ],
+      } as never)
+      const msg = (await stream.finalMessage()) as unknown as { content: { type: string; text?: string }[] }
+      const prompt = msg.content.filter((b) => b.type === 'text').map((b) => b.text ?? '').join('').trim()
+      if (!prompt) return json({ ok: false, error: 'empty_prompt' }, 502)
+      // Колонка vase_prompt может быть ещё не добавлена - промт всё равно отдаём.
+      await supabase.from('forge_candidates').update({ vase_prompt: prompt }).eq('id', c.id)
+      return json({ ok: true, prompt })
     }
 
     return json({ ok: false, error: 'bad_action' }, 400)
