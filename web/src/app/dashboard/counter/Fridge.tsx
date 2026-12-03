@@ -35,7 +35,7 @@ export function Fridge({ data, isManager }: { data: CounterData; isManager: bool
         </label>
       </div>
       <p className="text-xs text-zinc-500">
-        В холодильнике {inStock.length} видов, {total} стеблей. Цена — за 1 стебель. Нажми на цветок: списать, пересчитать, переименовать.
+        В холодильнике {inStock.length} видов, {total} стеблей. Цена — за 1 стебель. Нажми на цветок, чтобы списать, пересчитать или переименовать.
       </p>
 
       {list.length === 0 ? (
@@ -65,6 +65,11 @@ export function Fridge({ data, isManager }: { data: CounterData; isManager: bool
                   <span className={`block text-[11px] ${tone}`}>
                     {f.left} шт{f.left > 0 ? ` · ${ageLabel(days)}` : ""}
                   </span>
+                  {isManager && f.cost_stem > 0 && (
+                    <span className="block text-[10px] text-zinc-500">
+                      закупка {Math.round(f.cost_stem)} · ×{(f.price / f.cost_stem).toFixed(1)}
+                    </span>
+                  )}
                 </span>
               </button>
             );

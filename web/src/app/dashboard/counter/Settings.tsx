@@ -1,7 +1,6 @@
 "use client";
 
-// Только менеджер: коэффициенты цен, флористы (PIN, ставка), часы и зарплата за месяц,
-// итоги прилавка за месяц.
+// Только менеджер: коэффициенты цен, флористы (PIN, ставка), часы и зарплата за месяц.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -18,17 +17,7 @@ const toLocal = (iso: string) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
 
-export function Settings({ data }: { data: CounterData }) {
-  return (
-    <div className="space-y-6">
-      <Prices data={data} />
-      <People />
-      <Month data={data} />
-    </div>
-  );
-}
-
-function Prices({ data }: { data: CounterData }) {
+export function Prices({ data }: { data: CounterData }) {
   const [k, setK] = useState(String(data.kDefault || ""));
   const [msg, setMsg] = useState<string | null>(null);
   const [rowK, setRowK] = useState<Record<string, string>>({});
@@ -113,7 +102,7 @@ function Prices({ data }: { data: CounterData }) {
   );
 }
 
-function People() {
+export function People() {
   const [staff, setStaff] = useState<Staff[]>([]);
   const [edit, setEdit] = useState<{ id: string | null; name: string; pin: string; rate: string } | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -194,25 +183,22 @@ function People() {
   );
 }
 
-function Month({ data }: { data: CounterData }) {
+export function Month({ data }: { data: CounterData }) {
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
   const [staff, setStaff] = useState<Staff[]>([]);
   const [shifts, setShifts] = useState<Shift[]>([]);
-  const [sales, setSales] = useState<{ status: string; price: number; cost: number }[]>([]);
   const [open, setOpen] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const from = new Date(`${month}-01T00:00:00`);
     const to = new Date(from.getFullYear(), from.getMonth() + 1, 1);
     const supabase = createClient();
-    const [st, sh, sa] = await Promise.all([
+    const [st, sh] = await Promise.all([
       supabase.from("staff").select("id, name, hourly_rate, active").order("name"),
       supabase.from("staff_shifts").select("id, staff_id, started_at, ended_at").gte("started_at", from.toISOString()).lt("started_at", to.toISOString()).order("started_at"),
-      supabase.from("shop_sales").select("status, price, cost").gte("created_at", from.toISOString()).lt("created_at", to.toISOString()),
     ]);
     setStaff((st.data ?? []) as Staff[]);
     setShifts((sh.data ?? []) as Shift[]);
-    setSales((sa.data ?? []) as { status: string; price: number; cost: number }[]);
   }, [month]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- first load from Supabase
@@ -230,10 +216,6 @@ function Month({ data }: { data: CounterData }) {
         .filter((x) => x.own.length || x.s.active),
     [staff, shifts],
   );
-  const sold = sales.filter((s) => s.status === "sold");
-  const revenue = sold.reduce((a, s) => a + s.price, 0);
-  const cost = sold.reduce((a, s) => a + Number(s.cost), 0);
-  const lost = sales.filter((s) => s.status === "written_off").reduce((a, s) => a + Number(s.cost), 0);
   const payroll = per.reduce((a, x) => a + x.pay, 0);
 
   async function fix(s: Shift, start: string, end: string, del = false) {
@@ -249,26 +231,11 @@ function Month({ data }: { data: CounterData }) {
   return (
     <section className={`${card} space-y-3 p-4`}>
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">Месяц: часы, зарплата, прилавок</h2>
+        <h2 className="font-semibold">Часы и зарплата</h2>
         <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className={input} />
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div>
-          <div className="text-xs text-zinc-500">Продажи прилавка</div>
-          <div className="font-semibold">{kc(revenue)}</div>
-        </div>
-        <div>
-          <div className="text-xs text-zinc-500">Цветы в проданном</div>
-          <div className="font-semibold">{kc(cost)}</div>
-        </div>
-        <div>
-          <div className="text-xs text-zinc-500">Списанные букеты (закупка)</div>
-          <div className="font-semibold">{kc(lost)}</div>
-        </div>
-        <div>
-          <div className="text-xs text-zinc-500">Зарплаты по часам</div>
-          <div className="font-semibold">{kc(payroll)}</div>
-        </div>
+      <div className="text-sm">
+        Всего за месяц: <b>{per.reduce((a, x) => a + x.h, 0).toFixed(1)} ч</b> · к выплате <b>{kc(payroll)}</b>
       </div>
       <div className="space-y-1">
         {per.length === 0 && <p className="text-xs text-zinc-500">Флористов пока нет.</p>}

@@ -1,12 +1,14 @@
 "use client";
 
 // Прилавок - офлайн-магазин NARIN. Для флористов (аккаунт склада) и менеджера.
-//   Холодильник: что есть, цена за стебель, сколько дней, лист цен на печать.
+// Флорист: Холодильник / Приход / Собрать / Витрина / Пришла-ушла.
+// Менеджер: Обзор (деньги) / Холодильник с закупкой / Продажи / Цены / Флористы и зарплаты.
+//   Холодильник: что есть, цена за стебель, сколько дней.
 //   Приход: накладные Van Vliet (приходят сами) -> в холодильник одной кнопкой.
 //   Собрать: флорист выбирает стебли, цена букета считается сразу.
 //   Витрина: собранные букеты и продажи за сегодня.
 //   Часы: пришла / ушла по своему PIN.
-//   Настройки (менеджер): коэффициенты, флористы, часы и зарплата.
+
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -18,9 +20,10 @@ import { Receive } from "./Receive";
 import { Build } from "./Build";
 import { Vitrina } from "./Vitrina";
 import { Clock } from "./Clock";
-import { Settings } from "./Settings";
+import { Month, People, Prices } from "./Settings";
+import { Overview } from "./Overview";
 
-type Tab = "fridge" | "receive" | "build" | "vitrina" | "clock" | "settings";
+type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "clock" | "prices" | "staff";
 
 export type CounterData = {
   flowers: Flower[];
@@ -35,7 +38,7 @@ export default function CounterPage() {
   const { profile } = useDashboard();
   const isManager = profile?.role === "manager";
   const allowed = isManager || profile?.role === "warehouse";
-  const [tab, setTab] = useState<Tab>("fridge");
+  const [tab, setTab] = useState<Tab>(profile?.role === "manager" ? "overview" : "fridge");
   const [flowers, setFlowers] = useState<Flower[]>([]);
   const [lots, setLots] = useState<Lot[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
@@ -92,14 +95,22 @@ export default function CounterPage() {
 
   const data: CounterData = { flowers, stock, sales, kDefault, board, reload };
   const onShift = board.filter((b) => b.on_shift_since);
-  const tabs: { key: Tab; label: string }[] = [
-    { key: "fridge", label: "🌷 Холодильник" },
-    { key: "receive", label: "📦 Приход" },
-    { key: "build", label: "💐 Собрать" },
-    { key: "vitrina", label: "🪟 Витрина и продажи" },
-    { key: "clock", label: "⏱ Пришла / ушла" },
-    ...(isManager ? [{ key: "settings" as Tab, label: "⚙️ Цены и флористы" }] : []),
-  ];
+  // Флористу - работа (приход, сборка, витрина, часы); владельцу - деньги и управление.
+  const tabs: { key: Tab; label: string }[] = isManager
+    ? [
+        { key: "overview", label: "📊 Обзор" },
+        { key: "fridge", label: "🌷 Холодильник" },
+        { key: "vitrina", label: "🧾 Витрина и продажи" },
+        { key: "prices", label: "💰 Цены" },
+        { key: "staff", label: "👩‍🌾 Флористы и зарплаты" },
+      ]
+    : [
+        { key: "fridge", label: "🌷 Холодильник" },
+        { key: "receive", label: "📦 Приход" },
+        { key: "build", label: "💐 Собрать" },
+        { key: "vitrina", label: "🪟 Витрина и продажи" },
+        { key: "clock", label: "⏱ Пришла / ушла" },
+      ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-4">
@@ -134,8 +145,15 @@ export default function CounterPage() {
         <Vitrina data={data} />
       ) : tab === "clock" ? (
         <Clock data={data} />
+      ) : tab === "overview" ? (
+        <Overview data={data} />
+      ) : tab === "prices" ? (
+        <Prices data={data} />
       ) : (
-        <Settings data={data} />
+        <div className="space-y-6">
+          <People />
+          <Month data={data} />
+        </div>
       )}
     </div>
   );
