@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { CounterData } from "./page";
 import { btn, card, ghost, kc, nicePrice, rpcError } from "./shared";
 
-type Staff = { id: string; name: string; hourly_rate: number; active: boolean };
+type Staff = { id: string; name: string; hourly_rate: number; active: boolean; has_pin?: boolean };
 type Shift = { id: string; staff_id: string; started_at: string; ended_at: string | null };
 
 const input = "rounded-lg border border-zinc-300 dark:border-zinc-600 bg-transparent px-2 py-1 text-sm";
@@ -108,8 +108,14 @@ export function People() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const { data } = await createClient().from("staff").select("id, name, hourly_rate, active").order("name");
-    setStaff((data ?? []) as Staff[]);
+    const supabase = createClient();
+    // has_pin берём из staff_board, чтобы хэши PIN не уходили в браузер.
+    const [{ data }, { data: b }] = await Promise.all([
+      supabase.from("staff").select("id, name, hourly_rate, active").order("name"),
+      supabase.rpc("staff_board"),
+    ]);
+    const pins = new Map(((b ?? []) as { id: string; has_pin: boolean }[]).map((x) => [x.id, x.has_pin]));
+    setStaff(((data ?? []) as Staff[]).map((s) => ({ ...s, has_pin: pins.get(s.id) ?? false })));
   }, []);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- first load from Supabase
@@ -144,13 +150,26 @@ export function People() {
         </button>
       </div>
       <p className="text-xs text-zinc-500">
-        Все работают под общим аккаунтом склада, а приход и уход отмечают своим PIN на вкладке «Пришла / ушла». PIN знает только сам флорист и
-        ты.
+        Добавь имя и ставку. Флорист сам придумает свой PIN на компьютере магазина: на экране входа «Первый раз? Нажми на своё имя».
+        PIN — это вход и начало смены; «Закончить смену» — конец. Забыла PIN — нажми «сбросить PIN», и она придумает новый.
       </p>
       {staff.map((s) => (
         <div key={s.id} className={`flex items-center gap-2 text-sm ${s.active ? "" : "opacity-50"}`}>
           <span className="flex-1">{s.name}</span>
           <span className="text-xs text-zinc-500">{s.hourly_rate} Kč/ч</span>
+          <span className={`text-xs ${s.has_pin ? "text-emerald-600" : "text-amber-600"}`}>{s.has_pin ? "PIN есть" : "ждёт PIN"}</span>
+          {s.has_pin && (
+            <button
+              onClick={async () => {
+                if (!confirm(`Сбросить PIN у ${s.name}? Она придумает новый при следующем входе.`)) return;
+                await createClient().rpc("staff_save", { p_id: s.id, p_name: s.name, p_pin: "", p_rate: null, p_active: s.active });
+                await load();
+              }}
+              className="text-xs text-zinc-500 hover:text-accent"
+            >
+              сбросить PIN
+            </button>
+          )}
           <button onClick={() => setEdit({ id: s.id, name: s.name, pin: "", rate: String(s.hourly_rate) })} className="text-xs text-accent">
             изменить
           </button>
@@ -165,12 +184,12 @@ export function People() {
           <input
             value={edit.pin}
             onChange={(e) => setEdit({ ...edit, pin: e.target.value.replace(/\D/g, "").slice(0, 6) })}
-            placeholder={edit.id ? "новый PIN (пусто = старый)" : "PIN 4–6 цифр"}
+            placeholder={edit.id ? "новый PIN (пусто = не менять)" : "PIN (можно пусто — придумает сама)"}
             inputMode="numeric"
             className={`${input} w-48`}
           />
           <input value={edit.rate} onChange={(e) => setEdit({ ...edit, rate: e.target.value })} placeholder="Kč в час" inputMode="decimal" className={`${input} w-24`} />
-          <button onClick={save} disabled={!edit.name.trim() || (!edit.id && edit.pin.length < 4)} className={`${btn} bg-accent text-white`}>
+          <button onClick={save} disabled={!edit.name.trim() || (edit.pin.length > 0 && edit.pin.length < 4)} className={`${btn} bg-accent text-white`}>
             Сохранить
           </button>
           <button onClick={() => setEdit(null)} className={`${btn} ${ghost}`}>

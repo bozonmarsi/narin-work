@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CounterData } from "./page";
 import { uploadShopPhoto } from "./Build";
+import { Checkout } from "./Checkout";
 import { ageLabel, btn, card, daysSince, ghost, kc, rpcError, type Sale } from "./shared";
 
 const KIND: Record<Sale["kind"], string> = { vitrina: "букет с витрины", client: "букет клиенту", stems: "стебли" };
@@ -16,13 +17,14 @@ function sameDay(a: string, b: Date) {
 export function Vitrina({ data }: { data: CounterData }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [selling, setSelling] = useState<Sale | null>(null);
   const vitrina = data.sales.filter((s) => s.status === "vitrina");
   const today = new Date();
   const soldToday = data.sales.filter((s) => s.status === "sold" && sameDay(s.closed_at ?? s.created_at, today));
   const lostToday = data.sales.filter((s) => s.status === "written_off" && sameDay(s.closed_at ?? s.created_at, today));
   const recent = data.sales.filter((s) => s.status !== "vitrina").slice(0, 40);
 
-  async function setStatus(s: Sale, status: "sold" | "written_off", photo?: string) {
+  async function setStatus(s: Sale, status: "written_off", photo?: string) {
     setBusy(s.id);
     setMsg(null);
     const { error } = await createClient().rpc("shop_sale_status", { p_id: s.id, p_status: status, p_photo: photo ?? null });
@@ -91,8 +93,8 @@ export function Vitrina({ data }: { data: CounterData }) {
                   </div>
                   <p className="text-xs text-zinc-500">{s.items.map((i) => `${i.display_name} ×${i.qty}`).join(", ")}</p>
                   <div className="flex gap-1.5">
-                    <button disabled={busy === s.id} onClick={() => setStatus(s, "sold")} className={`${btn} flex-1 bg-accent text-white`}>
-                      ✓ Продан
+                    <button disabled={busy === s.id} onClick={() => setSelling(s)} className={`${btn} flex-1 bg-accent text-white`}>
+                      Продать · {kc(s.price)}
                     </button>
                     <button
                       disabled={busy === s.id}
@@ -126,6 +128,18 @@ export function Vitrina({ data }: { data: CounterData }) {
           </div>
         ))}
       </section>
+      {selling && (
+        <Checkout
+          target={{ mode: "existing", sale: selling }}
+          data={data}
+          uploadPhoto={uploadShopPhoto}
+          onClose={() => setSelling(null)}
+          onDone={(warning) => {
+            setSelling(null);
+            if (warning) setMsg(warning);
+          }}
+        />
+      )}
     </div>
   );
 }

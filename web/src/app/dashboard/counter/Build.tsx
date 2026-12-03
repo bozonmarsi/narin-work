@@ -2,12 +2,14 @@
 
 // Собрать букет: флорист тапает цветы, цена считается сразу
 // (сумма цен стеблей, округлённая красиво; работа и упаковка уже в цене стебля).
-// Три исхода: на витрину (с фото), продан клиенту сейчас, продажа просто стеблями.
+// Исходы: на витрину (с фото) или продать сейчас (букетом / стеблями) - оплата
+// одним нажатием, продажа сразу становится заказом с кассы.
 
 import { useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CounterData } from "./page";
-import { btn, card, ghost, kc, nicePrice, rpcError } from "./shared";
+import { btn, card, ghost, kc, nicePrice, rpcError, type SaleItem } from "./shared";
+import { Checkout, type CheckoutTarget } from "./Checkout";
 
 export async function uploadShopPhoto(file: File) {
   const supabase = createClient();
@@ -21,7 +23,7 @@ export async function uploadShopPhoto(file: File) {
 export function Build({ data, onDone }: { data: CounterData; onDone: () => void }) {
   const [q, setQ] = useState("");
   const [cart, setCart] = useState<Record<string, number>>({});
-  const [staff, setStaff] = useState("");
+  const [checkout, setCheckout] = useState<CheckoutTarget | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -42,8 +44,6 @@ export function Build({ data, onDone }: { data: CounterData; onDone: () => void 
   const sum = lines.reduce((a, x) => a + x.f.price * x.n, 0);
   const stems = lines.reduce((a, x) => a + x.n, 0);
   const bouquetPrice = nicePrice(sum);
-  const onShift = data.board.filter((b) => b.on_shift_since).map((b) => b.name);
-  const names = [...onShift, ...data.board.map((b) => b.name).filter((n) => !onShift.includes(n))];
 
   const add = (name: string, d: number) =>
     setCart((c) => {
@@ -53,16 +53,16 @@ export function Build({ data, onDone }: { data: CounterData; onDone: () => void 
       return next;
     });
 
-  async function finish(kind: "vitrina" | "client" | "stems") {
+  async function toVitrina() {
     setBusy(true);
     setMsg(null);
     try {
       const photoUrl = photo ? await uploadShopPhoto(photo) : null;
       const { error } = await createClient().rpc("shop_sell", {
-        p_kind: kind,
+        p_kind: "vitrina",
         p_items: lines.map((x) => ({ name: x.f.name, qty: x.n })),
         p_photo: photoUrl,
-        p_staff: staff || null,
+        p_staff: data.who?.name ?? null,
         p_note: null,
       });
       if (error) throw new Error(rpcError(error.message));
@@ -75,6 +75,11 @@ export function Build({ data, onDone }: { data: CounterData; onDone: () => void 
     } finally {
       setBusy(false);
     }
+  }
+
+  function sell(kind: "client" | "stems") {
+    const preview: SaleItem[] = lines.map((x) => ({ name: x.f.name, display_name: x.f.display_name, qty: x.n, price: x.f.price }));
+    setCheckout({ mode: "new", kind, items: lines.map((x) => ({ name: x.f.name, qty: x.n })), preview, price: kind === "stems" ? sum : bouquetPrice, photo });
   }
 
   return (
@@ -147,31 +152,20 @@ export function Build({ data, onDone }: { data: CounterData; onDone: () => void 
           {sum > 0 && sum !== bouquetPrice && <div className="text-right text-[11px] text-zinc-500">стебли {kc(sum)} → округлено</div>}
         </div>
 
-        {names.length > 0 && (
-          <select value={staff} onChange={(e) => setStaff(e.target.value)} className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-transparent px-2 py-1.5 text-sm">
-            <option value="">Кто собрал?</option>
-            {names.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        )}
-
         <label className="block text-xs text-zinc-500">
           Фото букета (для витрины и сайта)
           <input type="file" accept="image/*" capture="environment" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} className="mt-1 block w-full text-xs" />
         </label>
 
         <div className="grid gap-1.5">
-          <button disabled={busy || !lines.length} onClick={() => finish("vitrina")} className={`${btn} bg-accent py-2.5 text-white`}>
-            🪟 На витрину · {kc(bouquetPrice)}
+          <button disabled={busy || !lines.length} onClick={() => sell("client")} className={`${btn} bg-accent py-3 text-base text-white`}>
+            Продать сейчас · {kc(bouquetPrice)}
           </button>
-          <button disabled={busy || !lines.length} onClick={() => finish("client")} className={`${btn} ${ghost} py-2`}>
-            ✓ Продан клиенту сейчас · {kc(bouquetPrice)}
+          <button disabled={busy || !lines.length} onClick={toVitrina} className={`${btn} ${ghost} py-2`}>
+            {busy ? "Сохраняю…" : `🪟 Поставить на витрину · ${kc(bouquetPrice)}`}
           </button>
-          <button disabled={busy || !lines.length} onClick={() => finish("stems")} className={`${btn} ${ghost} py-2`}>
-            Продажа стеблями, без букета · {kc(sum)}
+          <button disabled={busy || !lines.length} onClick={() => sell("stems")} className="text-xs text-zinc-500 hover:text-accent disabled:opacity-40">
+            продать стеблями, без букета · {kc(sum)}
           </button>
           {lines.length > 0 && (
             <button onClick={() => setCart({})} className="text-xs text-zinc-500 hover:text-rose-600">
@@ -181,6 +175,21 @@ export function Build({ data, onDone }: { data: CounterData; onDone: () => void 
         </div>
         {msg && <p className="text-xs text-rose-600">{msg}</p>}
       </div>
+      {checkout && (
+        <Checkout
+          target={checkout}
+          data={data}
+          uploadPhoto={uploadShopPhoto}
+          onClose={() => setCheckout(null)}
+          onDone={(warning) => {
+            setCheckout(null);
+            setCart({});
+            setPhoto(null);
+            if (warning) setMsg(warning);
+            else onDone();
+          }}
+        />
+      )}
     </div>
   );
 }

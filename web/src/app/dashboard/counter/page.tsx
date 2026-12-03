@@ -1,13 +1,13 @@
 "use client";
 
 // Прилавок - офлайн-магазин NARIN. Для флористов (аккаунт склада) и менеджера.
-// Флорист: Холодильник / Приход / Собрать / Витрина / Пришла-ушла.
+// Флорист: сначала вход по своему PIN (PinGate = кто работает + начало смены),
+// потом Холодильник / Приход / Собрать / Витрина. Продажа = заказ с кассы.
 // Менеджер: Обзор (деньги) / Холодильник с закупкой / Продажи / Цены / Флористы и зарплаты.
 //   Холодильник: что есть, цена за стебель, сколько дней.
 //   Приход: накладные Van Vliet (приходят сами) -> в холодильник одной кнопкой.
 //   Собрать: флорист выбирает стебли, цена букета считается сразу.
 //   Витрина: собранные букеты и продажи за сегодня.
-//   Часы: пришла / ушла по своему PIN.
 
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -19,18 +19,19 @@ import { Fridge } from "./Fridge";
 import { Receive } from "./Receive";
 import { Build } from "./Build";
 import { Vitrina } from "./Vitrina";
-import { Clock } from "./Clock";
+import { PinGate, IDLE_MS, loadWho, saveWho, type Who } from "./PinGate";
 import { Month, People, Prices } from "./Settings";
 import { Overview } from "./Overview";
 
-type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "clock" | "prices" | "staff";
+type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "prices" | "staff";
 
 export type CounterData = {
   flowers: Flower[];
   stock: Stock[];
   sales: Sale[];
   kDefault: number;
-  board: { name: string; on_shift_since: string | null }[];
+  board: { id: string; name: string; on_shift_since: string | null; has_pin: boolean }[];
+  who: Who | null;
   reload: () => Promise<void>;
 };
 
@@ -46,6 +47,40 @@ export default function CounterPage() {
   const [board, setBoard] = useState<CounterData["board"]>([]);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [who, setWho] = useState<Who | null>(() => (typeof window === "undefined" ? null : loadWho()));
+  const isFlorist = profile?.role === "warehouse";
+  const signIn = useCallback((w: Who) => {
+    saveWho(w);
+    setWho(w);
+  }, []);
+  const lock = useCallback(() => {
+    saveWho(null);
+    setWho(null);
+  }, []);
+
+  // 20 минут без действий - экран снова закрывается PIN-ом (смена идёт дальше).
+  useEffect(() => {
+    if (!isFlorist || !who) return;
+    let last = Date.now();
+    const touch = () => {
+      last = Date.now();
+      saveWho(who);
+    };
+    const events = ["pointerdown", "keydown", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, touch, { passive: true }));
+    const t = setInterval(() => Date.now() - last > IDLE_MS && lock(), 30000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, touch));
+      clearInterval(t);
+    };
+  }, [isFlorist, who, lock]);
+
+  async function endShift() {
+    if (!who || !confirm(`${who.name}, закончить смену?`)) return;
+    await createClient().rpc("staff_end_shift", { p_staff: who.id });
+    lock();
+    await reload();
+  }
 
   const reload = useCallback(async () => {
     const supabase = createClient();
@@ -72,7 +107,7 @@ export default function CounterPage() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- first load from Supabase
+     
     if (allowed) reload();
   }, [allowed, reload]);
   useRealtimeRefresh("shop_lots", reload);
@@ -93,7 +128,11 @@ export default function CounterPage() {
     return <p className="text-sm text-zinc-500">Раздел для флористов и менеджера.</p>;
   }
 
-  const data: CounterData = { flowers, stock, sales, kDefault, board, reload };
+  if (isFlorist && !who) {
+    return <PinGate onIn={(w) => { signIn(w); reload(); }} />;
+  }
+
+  const data: CounterData = { flowers, stock, sales, kDefault, board, who, reload };
   const onShift = board.filter((b) => b.on_shift_since);
   // Флористу - работа (приход, сборка, витрина, часы); владельцу - деньги и управление.
   const tabs: { key: Tab; label: string }[] = isManager
@@ -109,7 +148,6 @@ export default function CounterPage() {
         { key: "receive", label: "📦 Приход" },
         { key: "build", label: "💐 Собрать" },
         { key: "vitrina", label: "🪟 Витрина и продажи" },
-        { key: "clock", label: "⏱ Пришла / ушла" },
       ];
 
   return (
@@ -126,9 +164,24 @@ export default function CounterPage() {
             {t.label}
           </button>
         ))}
-        <span className="ml-auto text-xs text-zinc-500">
-          {onShift.length ? `На смене: ${onShift.map((b) => b.name).join(", ")}` : "Никто не отметился"}
-        </span>
+        {who ? (
+          <span className="ml-auto flex items-center gap-2 text-xs text-zinc-500">
+            <span>
+              👩‍🌾 <b className="text-zinc-800 dark:text-zinc-100">{who.name}</b> · смена с{" "}
+              {new Date(who.shift_started_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}
+            </span>
+            <button onClick={lock} className="rounded-full border border-zinc-300 dark:border-zinc-600 px-2.5 py-1 hover:text-accent">
+              Сменить флориста
+            </button>
+            <button onClick={endShift} className="rounded-full border border-zinc-300 dark:border-zinc-600 px-2.5 py-1 hover:text-rose-600">
+              Закончить смену
+            </button>
+          </span>
+        ) : (
+          <span className="ml-auto text-xs text-zinc-500">
+            {onShift.length ? `На смене: ${onShift.map((b) => b.name).join(", ")}` : "Сейчас никто не на смене"}
+          </span>
+        )}
       </div>
 
       {loadErr ? (
@@ -143,8 +196,6 @@ export default function CounterPage() {
         <Build data={data} onDone={() => setTab("vitrina")} />
       ) : tab === "vitrina" ? (
         <Vitrina data={data} />
-      ) : tab === "clock" ? (
-        <Clock data={data} />
       ) : tab === "overview" ? (
         <Overview data={data} />
       ) : tab === "prices" ? (
