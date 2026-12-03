@@ -23,9 +23,10 @@ import { PinGate, IDLE_MS, loadWho, saveWho, type ShiftState, type Who } from ".
 import { ShiftBar, ShiftGate } from "./Shift";
 import { People, Prices } from "./Settings";
 import { Payroll } from "./Payroll";
+import { Schedule } from "./Schedule";
 import { Overview } from "./Overview";
 
-type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "prices" | "staff";
+type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "schedule" | "prices" | "staff";
 
 export type CounterData = {
   flowers: Flower[];
@@ -146,11 +147,22 @@ export default function CounterPage() {
   if (isFlorist && !who) {
     return <PinGate onIn={(w) => { signIn(w); reload(); }} />;
   }
-  if (isFlorist && who && (!who.shift_started_at || who.break_started_at)) {
-    return <ShiftGate who={who} onState={setShift} onLock={lock} />;
-  }
-
   const data: CounterData = { flowers, stock, sales, kDefault, board, who, reload };
+
+  // Смена не начата - экран "Начать смену", под ним расписание (можно взять смены, не начиная работу).
+  if (isFlorist && who && (!who.shift_started_at || who.break_started_at)) {
+    return (
+      <div className="mx-auto max-w-6xl space-y-2">
+        <ShiftGate who={who} onState={setShift} onLock={lock} />
+        {!who.break_started_at && (
+          <div className="pt-2">
+            <h2 className="mb-2 text-sm font-semibold">📅 Расписание — можно взять смены</h2>
+            <Schedule data={data} isManager={false} />
+          </div>
+        )}
+      </div>
+    );
+  }
   const onShift = board.filter((b) => b.on_shift_since);
   // Флористу - работа (приход, сборка, витрина, часы); владельцу - деньги и управление.
   const tabs: { key: Tab; label: string }[] = isManager
@@ -159,6 +171,7 @@ export default function CounterPage() {
         { key: "fridge", label: "🌷 Холодильник" },
         { key: "vitrina", label: "🧾 Витрина и продажи" },
         { key: "prices", label: "💰 Цены" },
+        { key: "schedule", label: "📅 Расписание" },
         { key: "staff", label: "👩‍🌾 Флористы и зарплаты" },
       ]
     : [
@@ -166,6 +179,7 @@ export default function CounterPage() {
         { key: "receive", label: "📦 Приход" },
         { key: "build", label: "💐 Собрать" },
         { key: "vitrina", label: "🪟 Витрина и продажи" },
+        { key: "schedule", label: "📅 Расписание" },
       ];
 
   return (
@@ -213,6 +227,8 @@ export default function CounterPage() {
         <Vitrina data={data} />
       ) : tab === "overview" ? (
         <Overview data={data} />
+      ) : tab === "schedule" ? (
+        <Schedule data={data} isManager={isManager} />
       ) : tab === "prices" ? (
         <Prices data={data} />
       ) : (
