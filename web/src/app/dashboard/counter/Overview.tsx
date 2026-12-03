@@ -3,7 +3,7 @@
 // Обзор прилавка для владельца: деньги за день / неделю / месяц, что в холодильнике
 // по закупке и по цене, что стареет, что лучше продаётся, кто на смене.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CounterData } from "./page";
 import { ageLabel, card, daysSince, kc, type Sale } from "./shared";
@@ -83,7 +83,7 @@ export function Overview({ data }: { data: CounterData }) {
     .filter((x) => x.days >= 5)
     .sort((a, b) => b.days - a.days);
 
-  const top = useMemo(() => {
+  const top = (() => {
     const m = new Map<string, { name: string; qty: number; sum: number }>();
     for (const s of sold)
       for (const i of s.items) {
@@ -93,7 +93,7 @@ export function Overview({ data }: { data: CounterData }) {
         m.set(i.name, r);
       }
     return [...m.values()].sort((a, b) => b.sum - a.sum).slice(0, 8);
-  }, [sold]);
+  })();
 
   const kinds = {
     vitrina: sold.filter((s) => s.kind === "vitrina"),
