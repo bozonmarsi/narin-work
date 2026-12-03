@@ -19,7 +19,8 @@ import { Fridge } from "./Fridge";
 import { Receive } from "./Receive";
 import { Build } from "./Build";
 import { Vitrina } from "./Vitrina";
-import { PinGate, IDLE_MS, loadWho, saveWho, type Who } from "./PinGate";
+import { PinGate, IDLE_MS, loadWho, saveWho, type ShiftState, type Who } from "./PinGate";
+import { ShiftBar, ShiftGate } from "./Shift";
 import { Month, People, Prices } from "./Settings";
 import { Overview } from "./Overview";
 
@@ -75,12 +76,25 @@ export default function CounterPage() {
     };
   }, [isFlorist, who, lock]);
 
-  async function endShift() {
-    if (!who || !confirm(`${who.name}, закончить смену?`)) return;
-    await createClient().rpc("staff_end_shift", { p_staff: who.id });
-    lock();
-    await reload();
-  }
+  const setShift = useCallback(
+    (st: ShiftState) =>
+      setWho((w) => {
+        if (!w) return w;
+        const next = { ...w, ...st };
+        saveWho(next);
+        return next;
+      }),
+    [],
+  );
+
+  // После обновления страницы - свежее состояние смены из базы.
+  useEffect(() => {
+    if (!isFlorist || !who?.id) return;
+    createClient()
+      .rpc("staff_status", { p_staff: who.id })
+      .then(({ data: st }) => st && setShift(st as ShiftState));
+  }, [isFlorist, who?.id, setShift]);
+
 
   const reload = useCallback(async () => {
     const supabase = createClient();
@@ -107,7 +121,7 @@ export default function CounterPage() {
   }, []);
 
   useEffect(() => {
-     
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- first load from Supabase
     if (allowed) reload();
   }, [allowed, reload]);
   useRealtimeRefresh("shop_lots", reload);
@@ -130,6 +144,9 @@ export default function CounterPage() {
 
   if (isFlorist && !who) {
     return <PinGate onIn={(w) => { signIn(w); reload(); }} />;
+  }
+  if (isFlorist && who && (!who.shift_started_at || who.break_started_at)) {
+    return <ShiftGate who={who} onState={setShift} onLock={lock} />;
   }
 
   const data: CounterData = { flowers, stock, sales, kDefault, board, who, reload };
@@ -165,18 +182,15 @@ export default function CounterPage() {
           </button>
         ))}
         {who ? (
-          <span className="ml-auto flex items-center gap-2 text-xs text-zinc-500">
-            <span>
-              👩‍🌾 <b className="text-zinc-800 dark:text-zinc-100">{who.name}</b> · смена с{" "}
-              {new Date(who.shift_started_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}
-            </span>
-            <button onClick={lock} className="rounded-full border border-zinc-300 dark:border-zinc-600 px-2.5 py-1 hover:text-accent">
-              Сменить флориста
-            </button>
-            <button onClick={endShift} className="rounded-full border border-zinc-300 dark:border-zinc-600 px-2.5 py-1 hover:text-rose-600">
-              Закончить смену
-            </button>
-          </span>
+          <ShiftBar
+            who={who}
+            onState={setShift}
+            onLock={lock}
+            onEnded={() => {
+              lock();
+              reload();
+            }}
+          />
         ) : (
           <span className="ml-auto text-xs text-zinc-500">
             {onShift.length ? `На смене: ${onShift.map((b) => b.name).join(", ")}` : "Сейчас никто не на смене"}

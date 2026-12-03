@@ -10,7 +10,7 @@ import { ageLabel, card, daysSince, kc, type Sale } from "./shared";
 
 type Period = "today" | "week" | "month";
 type WriteOff = { qty: number; created_at: string; shop_lots: { cost_stem: number; name: string } | null };
-type Shift = { staff_id: string; started_at: string; ended_at: string | null };
+type Shift = { staff_id: string; started_at: string; ended_at: string | null; staff_breaks?: { started_at: string; ended_at: string | null }[] };
 
 function periodStart(p: Period) {
   const d = new Date();
@@ -43,7 +43,7 @@ export function Overview({ data }: { data: CounterData }) {
     const [s, w, sh, st] = await Promise.all([
       supabase.from("shop_sales").select("*").gte("created_at", from).limit(2000),
       supabase.from("shop_moves").select("qty, created_at, shop_lots(cost_stem, name)").eq("reason", "writeoff").gte("created_at", from).limit(2000),
-      supabase.from("staff_shifts").select("staff_id, started_at, ended_at").gte("started_at", from),
+      supabase.from("staff_shifts").select("staff_id, started_at, ended_at, staff_breaks(started_at, ended_at)").gte("started_at", from),
       supabase.from("staff").select("id, hourly_rate"),
     ]);
     setSales((s.data ?? []) as Sale[]);
@@ -52,7 +52,8 @@ export function Overview({ data }: { data: CounterData }) {
     let pay = 0;
     let hrs = 0;
     for (const x of (sh.data ?? []) as Shift[]) {
-      const h = ((x.ended_at ? new Date(x.ended_at).getTime() : Date.now()) - new Date(x.started_at).getTime()) / 3600000;
+      const span = (a: string, b: string | null) => ((b ? new Date(b).getTime() : Date.now()) - new Date(a).getTime()) / 3600000;
+      const h = Math.max(0, span(x.started_at, x.ended_at) - (x.staff_breaks ?? []).reduce((a, b) => a + span(b.started_at, b.ended_at), 0));
       hrs += h;
       pay += h * (rate.get(x.staff_id) ?? 0);
     }

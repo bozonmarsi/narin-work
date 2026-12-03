@@ -8,10 +8,14 @@ import type { CounterData } from "./page";
 import { btn, card, ghost, kc, nicePrice, rpcError } from "./shared";
 
 type Staff = { id: string; name: string; hourly_rate: number; active: boolean; has_pin?: boolean };
-type Shift = { id: string; staff_id: string; started_at: string; ended_at: string | null };
+type Brk = { id: string; started_at: string; ended_at: string | null };
+type Shift = { id: string; staff_id: string; started_at: string; ended_at: string | null; staff_breaks?: Brk[] };
 
 const input = "rounded-lg border border-zinc-300 dark:border-zinc-600 bg-transparent px-2 py-1 text-sm";
-const hours = (s: Shift, now = Date.now()) => ((s.ended_at ? new Date(s.ended_at).getTime() : now) - new Date(s.started_at).getTime()) / 3600000;
+const span = (a: string, b: string | null, now = Date.now()) => ((b ? new Date(b).getTime() : now) - new Date(a).getTime()) / 3600000;
+const breakHours = (s: Shift) => (s.staff_breaks ?? []).reduce((a, b) => a + span(b.started_at, b.ended_at), 0);
+// Часы к оплате = смена - перерывы.
+const hours = (s: Shift) => Math.max(0, span(s.started_at, s.ended_at) - breakHours(s));
 const toLocal = (iso: string) => {
   const d = new Date(iso);
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -214,7 +218,7 @@ export function Month({ data }: { data: CounterData }) {
     const supabase = createClient();
     const [st, sh] = await Promise.all([
       supabase.from("staff").select("id, name, hourly_rate, active").order("name"),
-      supabase.from("staff_shifts").select("id, staff_id, started_at, ended_at").gte("started_at", from.toISOString()).lt("started_at", to.toISOString()).order("started_at"),
+      supabase.from("staff_shifts").select("id, staff_id, started_at, ended_at, staff_breaks(id, started_at, ended_at)").gte("started_at", from.toISOString()).lt("started_at", to.toISOString()).order("started_at"),
     ]);
     setStaff((st.data ?? []) as Staff[]);
     setShifts((sh.data ?? []) as Shift[]);
@@ -290,7 +294,10 @@ function ShiftRow({ x, onSave, onDelete }: { x: Shift; onSave: (start: string, e
       →
       <input type="datetime-local" value={b} onChange={(e) => setB(e.target.value)} className={input} />
       {!x.ended_at && <span className="text-amber-600">ещё на смене / забыла отметиться</span>}
-      <span className="text-zinc-500">{hours(x).toFixed(1)} ч</span>
+      <span className="text-zinc-500">
+        {hours(x).toFixed(1)} ч{breakHours(x) > 0 ? ` (перерыв ${Math.round(breakHours(x) * 60)} мин)` : ""}
+      </span>
+      {(x.staff_breaks ?? []).some((b) => !b.ended_at) && <span className="text-amber-600">сейчас на перерыве</span>}
       {changed && (
         <button onClick={() => onSave(a, b)} className="text-accent">
           сохранить

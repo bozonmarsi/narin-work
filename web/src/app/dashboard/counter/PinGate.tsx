@@ -1,8 +1,8 @@
 "use client";
 
 // Вход флориста по PIN на компьютере магазина. Сам компьютер уже вошёл под
-// общим аккаунтом склада (пароль) - PIN только говорит, КТО работает, и
-// открывает смену. Набирать можно прямо с клавиатуры. 5 неверных PIN за
+// общим аккаунтом склада (пароль) - PIN только говорит, КТО работает.
+// Смена, перерыв и конец смены - отдельные кнопки с подтверждением (Shift.tsx). Набирать можно прямо с клавиатуры. 5 неверных PIN за
 // 10 минут - пауза 5 минут (проверяет база). Без действий 20 минут - экран
 // снова закрывается (смена при этом идёт).
 
@@ -10,7 +10,8 @@ import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { card, rpcError } from "./shared";
 
-export type Who = { id: string; name: string; shift_started_at: string };
+export type ShiftState = { shift_started_at: string | null; break_started_at: string | null; break_minutes: number };
+export type Who = { id: string; name: string } & ShiftState;
 type BoardRow = { id: string; name: string; on_shift_since: string | null; has_pin: boolean };
 
 const KEY = "narin_counter_who";
@@ -22,7 +23,7 @@ export function loadWho(): Who | null {
     if (!raw) return null;
     const w = JSON.parse(raw) as Who & { at: number };
     if (Date.now() - w.at > IDLE_MS) return null;
-    return { id: w.id, name: w.name, shift_started_at: w.shift_started_at };
+    return { id: w.id, name: w.name, shift_started_at: w.shift_started_at ?? null, break_started_at: w.break_started_at ?? null, break_minutes: w.break_minutes ?? 0 };
   } catch {
     return null;
   }
@@ -113,7 +114,7 @@ export function PinGate({ onIn }: { onIn: (w: Who) => void }) {
     if (r.error === "pin_locked") return setMsg("Слишком много неверных PIN — подожди 5 минут");
     setNewbie(null);
     setFirst(null);
-    onIn({ id: r.id, name: r.name, shift_started_at: r.shift_started_at });
+    onIn({ id: r.id, name: r.name, shift_started_at: r.shift_started_at, break_started_at: r.break_started_at, break_minutes: r.break_minutes ?? 0 });
   }, [pin, busy, newbie, first, onIn]);
 
   // Набор с клавиатуры без клика в поле.
@@ -140,7 +141,7 @@ export function PinGate({ onIn }: { onIn: (w: Who) => void }) {
           <div className="text-3xl">🌷</div>
           <div className="mt-1 font-semibold">{newbie ? `${newbie.name}, придумай PIN` : "Кто работает?"}</div>
           <div className="text-xs text-zinc-500">
-            {newbie ? "4–6 цифр, который знаешь только ты" : "Введи свой PIN — можно прямо с клавиатуры. Это и вход, и начало смены."}
+            {newbie ? "4–6 цифр, который знаешь только ты" : "Введи свой PIN — можно прямо с клавиатуры."}
           </div>
         </div>
         <PinPad pin={pin} setPin={setPin} onSubmit={submit} busy={busy} />
