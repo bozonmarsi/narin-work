@@ -191,6 +191,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </button>
             </div>
           </div>
+          {state.profile?.role === "warehouse" && (
+            <nav className="mt-3 flex gap-1">
+              {[
+                { href: "/dashboard/counter", label: "🌷 Прилавок", on: pathname.startsWith("/dashboard/counter") },
+                { href: "/dashboard", label: "📦 Склад и заказы", on: pathname === "/dashboard" },
+              ].map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                    l.on ? "bg-accent text-white" : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          )}
           {state.profile?.role === "manager" && (
             <nav className="mt-3 flex gap-1">
               <Link
@@ -208,6 +226,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 }`}
               >
                 Магазин
+              </Link>
+              <Link
+                href="/dashboard/counter"
+                className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                  pathname.startsWith("/dashboard/counter") ? "bg-accent text-white" : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                }`}
+              >
+                Прилавок
               </Link>
               <Link
                 href="/dashboard/matching"
