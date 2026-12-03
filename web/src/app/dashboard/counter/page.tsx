@@ -21,7 +21,8 @@ import { Build } from "./Build";
 import { Vitrina } from "./Vitrina";
 import { PinGate, IDLE_MS, loadWho, saveWho, type ShiftState, type Who } from "./PinGate";
 import { ShiftBar, ShiftGate } from "./Shift";
-import { Month, People, Prices } from "./Settings";
+import { People, Prices } from "./Settings";
+import { Payroll } from "./Payroll";
 import { Overview } from "./Overview";
 
 type Tab = "overview" | "fridge" | "receive" | "build" | "vitrina" | "prices" | "staff";
@@ -217,7 +218,7 @@ export default function CounterPage() {
       ) : (
         <div className="space-y-6">
           <People />
-          <Month data={data} />
+          <Payroll data={data} />
         </div>
       )}
     </div>
