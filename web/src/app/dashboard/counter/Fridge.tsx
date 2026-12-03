@@ -5,26 +5,6 @@ import { createClient } from "@/lib/supabase/client";
 import type { CounterData } from "./page";
 import { ageLabel, btn, card, daysSince, ghost, kc, nicePrice, rpcError, type Stock } from "./shared";
 
-function esc(s: string) {
-  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
-}
-
-// Лист цен для холодильника: открывается отдельным окном и сразу печатается.
-function printPrices(items: Stock[]) {
-  const w = window.open("", "_blank");
-  if (!w) return;
-  const cards = items
-    .map((f) => `<div class="c"><div class="n">${esc(f.display_name)}</div><div class="p">${f.price} Kč</div><div class="u">za 1 ks</div></div>`)
-    .join("");
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Ceny NARIN</title><style>
-    @page{size:A4;margin:10mm}body{font-family:-apple-system,Helvetica,Arial,sans-serif;margin:0}
-    .g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-    .c{border:1px solid #999;border-radius:3mm;padding:5mm 4mm;text-align:center;break-inside:avoid}
-    .n{font-size:13pt;line-height:1.2;min-height:2.4em}.p{font-size:30pt;font-weight:700;margin-top:2mm}.u{font-size:9pt;color:#666}
-  </style></head><body><div class="g">${cards}</div><script>onload=()=>{print()}</script></body></html>`);
-  w.document.close();
-}
-
 export function Fridge({ data, isManager }: { data: CounterData; isManager: boolean }) {
   const [q, setQ] = useState("");
   const [showEmpty, setShowEmpty] = useState(false);
@@ -53,9 +33,6 @@ export function Fridge({ data, isManager }: { data: CounterData; isManager: bool
         <label className="flex items-center gap-1.5 text-xs text-zinc-500">
           <input type="checkbox" checked={showEmpty} onChange={(e) => setShowEmpty(e.target.checked)} /> закончившиеся
         </label>
-        <button onClick={() => printPrices([...inStock].sort((a, b) => a.display_name.localeCompare(b.display_name, "ru")))} className={`${btn} ${ghost}`}>
-          🖨 Лист цен
-        </button>
       </div>
       <p className="text-xs text-zinc-500">
         В холодильнике {inStock.length} видов, {total} стеблей. Цена — за 1 стебель. Нажми на цветок: списать, пересчитать, переименовать.
