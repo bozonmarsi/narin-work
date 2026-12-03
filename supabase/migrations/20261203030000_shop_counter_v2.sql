@@ -71,7 +71,7 @@ begin
     -- не raise: иначе откатится и запись о неудачной попытке
     return jsonb_build_object('error', 'wrong_pin');
   end if;
-  delete from staff_pin_failures;
+  delete from staff_pin_failures where id > 0;  -- WHERE обязателен (pg_safeupdate)
   select * into sh from staff_shifts where staff_id = st.id and ended_at is null;
   if not found then
     insert into staff_shifts (staff_id) values (st.id) returning * into sh;
