@@ -33,14 +33,14 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
 }
 
 .narin-cat-nav { margin: 16px 0; font-family: 'Rubik', sans-serif; }
-.narin-cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px 8px; margin: 0 -4px 6px; -webkit-overflow-scrolling: touch; }
+.narin-cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px 8px; margin: 0 0 6px; -webkit-overflow-scrolling: touch; }
 .narin-cat-tabs::-webkit-scrollbar { display: none; }
 .narin-cat-tab { flex: 0 0 auto; display: inline-flex; align-items: baseline; padding: 10px 18px; border-radius: 24px; border: 1px solid #e0e2e6; background: #fff; font-family: 'Rubik', sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; color: #16181d; transition: background .2s, border-color .2s, color .2s, box-shadow .2s, transform .15s; }
 .narin-cat-tab:active { transform: scale(0.96); }
 .narin-cat-tab.active { background: #186ce0; border-color: #186ce0; color: #fff; box-shadow: 0 6px 16px rgba(24,108,224,0.28); }
 .narin-cat-tab-count { margin-left: 6px; font-size: 11px; font-weight: 500; opacity: 0.5; font-variant-numeric: tabular-nums; }
 .narin-cat-tab.active .narin-cat-tab-count { opacity: 0.8; }
-.narin-cat-subbar { display: flex; gap: 6px; overflow-x: auto; padding: 0 4px 4px 8px; margin: 0 -4px 12px; -webkit-overflow-scrolling: touch; }
+.narin-cat-subbar { display: flex; gap: 6px; overflow-x: auto; padding: 0 4px 4px 8px; margin: 0 0 12px; -webkit-overflow-scrolling: touch; }
 .narin-cat-subbar::-webkit-scrollbar { display: none; }
 .narin-cat-pill { flex: 0 0 auto; padding: 6px 14px; border-radius: 20px; border: 1px solid #e0e2e6; background: #fff; font-family: 'Rubik', sans-serif; font-size: 12px; cursor: pointer; color: #16181d; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
 .narin-cat-pill.active { background: #02e590; border-color: #02e590; color: #fff; }
@@ -105,7 +105,17 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
 
 .narin-cat-promo-section { flex: 1 0 100%; width: 100%; box-sizing: border-box; background: #186ce0; border-radius: 0; padding: 20px 16px; margin: 10px -5px; }
 .narin-cat-promo-section.theme-atelier { background: #219c44; }
-.narin-cat-promo-section.theme-gift { background: #e0607e; }
+.narin-cat-promo-section.theme-gift { background: #f0ace4; }
+.narin-cat-promo-section.theme-gift .t-store__card__imgwrapper, .narin-cat-promo-section.theme-gift .t-store__card__bgimg, .narin-cat-promo-section.theme-gift .js-product-img { background-size: contain !important; background-color: #f0ace4; }
+.narin-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+.narin-dots i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,.14); }
+.narin-cat-promo-section.theme-gift .narin-cat-promo-name, .narin-cat-promo-section.theme-gift .narin-cat-promo-cta, .narin-cat-promo-section.theme-gift .narin-cat-promo-caption { color: #3d1a34; }
+.narin-cat-promo-section.theme-gift .js-product-name, .narin-cat-promo-section.theme-gift .js-product-price, .narin-cat-promo-section.theme-gift .t-store__card__price-value, .narin-cat-promo-section.theme-gift .t-store__card__price { color: #3d1a34 !important; }
+.narin-cat-promo-section.theme-gift [class*="t-btnflex"]:not(.t1002__addBtn),
+.narin-cat-promo-section.theme-gift [class*="t-btnflex"]:not(.t1002__addBtn):hover { background-color: #3d1a34 !important; background-image: none !important; color: #fff !important; }
+.narin-cat-promo-section.theme-gift .t1002__addBtn, .narin-cat-promo-section.theme-gift .t1002__addBtn_active { border-color: #3d1a34 !important; }
+.narin-cat-promo-section.theme-gift .t1002__addBtn svg path { stroke: #3d1a34 !important; }
+.narin-cat-promo-section.theme-gift .t1002__addBtn_active svg path, .narin-cat-promo-section.theme-gift .t1002__addBtn:hover svg path { fill: #3d1a34 !important; }
 /* The Atelier cards look as on the Atelier page: green names, prices, buttons and hearts (the delivery line stays as everywhere). */
 .narin-cat-promo-section.theme-atelier .js-product-name, .narin-cat-promo-section.theme-atelier .js-product-price, .narin-cat-promo-section.theme-atelier .t-store__card__price-value, .narin-cat-promo-section.theme-atelier .t-store__card__price { color: #219c44 !important; }
 .narin-cat-promo-section.theme-atelier [class*="t-btnflex"]:not(.t1002__addBtn),
@@ -115,6 +125,29 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
 .narin-cat-promo-section.theme-atelier .t1002__addBtn svg path { stroke: #219c44 !important; }
 .narin-cat-promo-section.theme-atelier .t1002__addBtn_active svg path, .narin-cat-promo-section.theme-atelier .t1002__addBtn:hover svg path { fill: #219c44 !important; }
 /* Stabilized flowers: beige strip, so its head is dark text instead of white; brown names, prices and buttons. */
+.narin-cat-promo-section.theme-xmas { position: relative; overflow: hidden; background-color: #123d27; background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 1.5px, transparent 2.5px), radial-gradient(circle at 78% 12%, rgba(255,255,255,.45) 0 1.2px, transparent 2.2px), radial-gradient(circle at 42% 8%, rgba(242,200,111,.9) 0 1.6px, transparent 2.6px), radial-gradient(circle at 92% 46%, rgba(255,255,255,.4) 0 1.3px, transparent 2.3px), radial-gradient(circle at 6% 70%, rgba(242,200,111,.8) 0 1.4px, transparent 2.4px), radial-gradient(circle at 60% 30%, rgba(255,255,255,.35) 0 1px, transparent 2px), radial-gradient(120% 80% at 100% 0%, rgba(201,40,46,.45), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(242,200,111,.18), transparent 60%); background-size: 180px 160px, 220px 190px, 260px 210px, 200px 230px, 240px 200px, 150px 170px, 100% 100%, 100% 100%; }
+.narin-cat-promo-section.theme-xmas::before { content: '\2605'; position: absolute; right: 18px; top: 10px; font-size: 54px; line-height: 1; color: rgba(242,200,111,.22); pointer-events: none; }
+.narin-cat-promo-section.theme-xmas .narin-cat-promo-name { color: #f2c86f; }
+.narin-cat-promo-section.theme-xmas .narin-cat-promo-cta, .narin-cat-promo-section.theme-xmas .narin-cat-promo-caption { color: #f5efe2; }
+.narin-cat-promo-section.theme-xmas .t-store__card { background: #fff; border-radius: 18px; overflow: hidden; }
+.narin-cat-promo-section.theme-xmas .js-product-name { color: #123d27 !important; }
+.narin-cat-promo-section.theme-xmas .js-product-price, .narin-cat-promo-section.theme-xmas .t-store__card__price-value, .narin-cat-promo-section.theme-xmas .t-store__card__price, .narin-cat-promo-section.theme-xmas .t-store__card__price-currency { color: #b3262b !important; }
+.narin-cat-promo-section.theme-xmas [class*="t-btnflex"]:not(.t1002__addBtn),
+.narin-cat-promo-section.theme-xmas [class*="t-btnflex"]:not(.t1002__addBtn):hover { background-color: #b3262b !important; background-image: none !important; color: #fff !important; }
+.narin-cat-promo-section.theme-xmas .t1002__addBtn, .narin-cat-promo-section.theme-xmas .t1002__addBtn_active { border-color: #b3262b !important; }
+.narin-cat-promo-section.theme-xmas .t1002__addBtn svg path { stroke: #b3262b !important; }
+.narin-cat-promo-section.theme-xmas .t1002__addBtn_active svg path, .narin-cat-promo-section.theme-xmas .t1002__addBtn:hover svg path { fill: #b3262b !important; }
+.narin-cat-promo-section.theme-xmas .t-store__card__imgwrapper, .narin-cat-promo-section.theme-xmas .t-store__card__bgimg, .narin-cat-promo-section.theme-xmas .js-product-img { background-color: #fff; }
+.narin-cat-promo-section.theme-buket { background: #e8322e; }
+.narin-cat-promo-section.theme-buket .narin-cat-promo-name, .narin-cat-promo-section.theme-buket .narin-cat-promo-cta, .narin-cat-promo-section.theme-buket .narin-cat-promo-caption { color: #fff; }
+.narin-cat-promo-section.theme-buket .t-store__card { background: #fff; border-radius: 18px; overflow: hidden; }
+.narin-cat-promo-section.theme-buket .js-product-name { color: #e8322e !important; }
+.narin-cat-promo-section.theme-buket .js-product-price, .narin-cat-promo-section.theme-buket .t-store__card__price-value, .narin-cat-promo-section.theme-buket .t-store__card__price, .narin-cat-promo-section.theme-buket .t-store__card__price-currency { color: #16181d !important; }
+.narin-cat-promo-section.theme-buket [class*="t-btnflex"]:not(.t1002__addBtn),
+.narin-cat-promo-section.theme-buket [class*="t-btnflex"]:not(.t1002__addBtn):hover { background-color: #e8322e !important; background-image: none !important; color: #fff !important; }
+.narin-cat-promo-section.theme-buket .t1002__addBtn, .narin-cat-promo-section.theme-buket .t1002__addBtn_active { border-color: #e8322e !important; }
+.narin-cat-promo-section.theme-buket .t1002__addBtn svg path { stroke: #e8322e !important; }
+.narin-cat-promo-section.theme-buket .t1002__addBtn_active svg path, .narin-cat-promo-section.theme-buket .t1002__addBtn:hover svg path { fill: #e8322e !important; }
 .narin-cat-promo-section.theme-stab { background: #e8dcc8; }
 .narin-cat-promo-section.theme-stab .narin-cat-promo-name, .narin-cat-promo-section.theme-stab .narin-cat-promo-cta, .narin-cat-promo-section.theme-stab .narin-cat-promo-caption { color: #4a3826; }
 .narin-cat-promo-section.theme-stab .js-product-name, .narin-cat-promo-section.theme-stab .js-product-price, .narin-cat-promo-section.theme-stab .t-store__card__price-value, .narin-cat-promo-section.theme-stab .t-store__card__price { color: #7a5c3a !important; }
@@ -188,13 +221,15 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
 
     var TABS = [
         { key: 'all', label: cz('V&#353;e'), category: 'ohapka', caption: null },
-        { key: 'set', label: 'Sety', category: 'set', caption: cz('Sestavte si vlastn&#237; kompozici nebo rozm&#237;st&#283;te kv&#283;tiny do r&#367;zn&#253;ch v&#225;z.') },
+        // Seasonal tab: until is the first day it disappears, noStrip because the Vanoce strip below covers it.
+        { key: 'vanoce', label: cz('V&#225;noce'), category: 'vanoce', optional: true, noStrip: true, until: '2026-12-27', caption: cz('V&#225;no&#269;n&#237; v&#283;nce a dekorace.') },
+        { key: 'buket', label: 'Kytice', category: 'buket', theme: 'buket', caption: cz('Autorsk&#233; kytice ve velikostech S, M a L.') },
         { key: 'banky', label: 'Kovky', category: 'banky', caption: cz('Kv&#283;tiny naaran&#382;ovan&#233; p&#345;&#237;mo ve v&#225;ze, p&#345;ipraven&#233; k p&#345;ed&#225;n&#237;.') },
-        { key: 'buket', label: 'Kytice', category: 'buket', caption: cz('Hotov&#233; kytice p&#345;ipraven&#233; k p&#345;ed&#225;n&#237;.') },
         { key: 'ohapka', label: cz('N&#225;ru&#269;e'), category: 'ohapka', caption: null },
         // optional: the tab stays hidden until at least one such product is on sale.
         // stripLast: its strip goes after the Atelier and the gifts, not with the other tabs.
         { key: 'stabilizovane', label: cz('Stabilizovan&#233;'), category: 'stabilizovane', optional: true, stripLast: true, theme: 'stab', caption: cz('Prav&#233; kv&#283;tiny, kter&#233; si d&#237;ky stabilizaci uchovaj&#237; kr&#225;su i bez vody.') },
+        { key: 'set', label: 'Sety', category: 'set', caption: cz('Sestavte si vlastn&#237; kompozici nebo rozm&#237;st&#283;te kv&#283;tiny do r&#367;zn&#253;ch v&#225;z.') },
     ];
 
     // Two more strips without a tab of their own: the Atelier (green) and the gifts
@@ -206,10 +241,19 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
     // the Atelier comes first, then the gifts. The link of a strip opens its own page.
     // enabled false hides a strip (the gifts are off for now).
     var EXTRA_STRIPS = [
-        { key: 'atelier', enabled: true, label: cz('Ateli&#233;r'), theme: 'atelier', href: '/atelier', parts: ['485654870754', '506105163064'], caption: cz('Pom&#367;cky pro p&#233;&#269;i o kv&#283;tiny a aran&#382;ov&#225;n&#237;.') },
-        { key: 'darky', enabled: false, label: cz('D&#225;rky'), theme: 'gift', href: '/darky', parts: ['643675268714'], caption: cz('Pohlednice a drobn&#233; d&#225;rky k va&#353;&#237; kytici.') },
+        // Christmas strip: first of all strips (lead), dark green with gold, wreaths first, then the Christmas decor of Darky.
+        { key: 'vanoce', enabled: true, lead: true, until: '2026-12-27', label: cz('V&#225;noce'), theme: 'xmas', max: 12, colors: true, rank: [/^venec/, /amarylis/], parts: ['358159892734', '993821239224'], caption: cz('V&#283;nce na dve&#345;e a v&#225;no&#269;n&#237; dekorace pro sv&#225;te&#269;n&#237; domov.') },
+        { key: 'atelier', enabled: true, label: cz('Ateli&#233;r'), theme: 'atelier', href: '/atelier', parts: ['485654870754', '506105163064'], rank: [/jednocepel|sekator/, /nuzk/, /^(?!.*(kartac|rovnat)).*(kenzan|vaz|vas)/], caption: cz('Pom&#367;cky pro p&#233;&#269;i o kv&#283;tiny a aran&#382;ov&#225;n&#237;.') },
+        { key: 'darky', enabled: true, label: cz('D&#225;rky'), theme: 'gift', href: '/darky', max: 10, colors: true, first: /^V.za /, top: '664721158184', voucher: { uid: '184572483984', price: 500, img: 'https://static.tildacdn.com/tila6561-3962-4436-a666-363835303132/kocka-500.jpg', name: cz('D&#225;rkov&#225; karta NARIN'), descr: cz('Elektronick&#225; nebo plastov&#225;, 500 a&#382; 2 000 K&#269;'), btn: cz('Vybrat kartu') }, parts: ['664721158184', '993821239224', '781578738204', '213343836974', '180608331724', '959356544794'], caption: cz('Mal&#233; radosti ke kytici i bez d&#367;vodu.') },
     ];
-    var EXTRA_CACHE_KEY = 'narin_extra_strips_v1';
+    // seasonal tabs and strips switch themselves off on their until day
+    (function () {
+        var now = Date.now();
+        function live(t) { return !t.until || now < new Date(t.until + 'T00:00:00').getTime(); }
+        TABS = TABS.filter(live);
+        EXTRA_STRIPS = EXTRA_STRIPS.filter(live);
+    })();
+    var EXTRA_CACHE_KEY = 'narin_extra_strips_v5';
     var EXTRA_MAX_AGE_MS = 30 * 60 * 1000;
     var extraItems = {};
 
@@ -378,8 +422,11 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
     }
 
     function findRealCandidates(tab, allCards, usedNames, limit) {
-        var found = [];
-        for (var i = 0; i < allCards.length && found.length < limit; i++) {
+        // All matching cards first, then the ones in stock today go to the front
+        // (stable order otherwise), then cut to the limit. So the kovka that is
+        // in stock right now is always the first one in its strip.
+        var all = [];
+        for (var i = 0; i < allCards.length; i++) {
             var card = allCards[i];
             var nameEl = card.querySelector('.js-product-name');
             if (!nameEl) continue;
@@ -387,11 +434,32 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
             if (usedNames.has(name)) continue;
             var tags = tagMap[name];
             if (tags && tags.category === tab.category && !unsourceableNames.has(name)) {
-                usedNames.add(name);
-                found.push(card);
+                all.push({ card: card, name: name, i: all.length, a: availableNames.has(name) ? 0 : 1 });
             }
         }
+        all.sort(function (x, y) { return x.a - y.a || x.i - y.i; });
+        var found = [];
+        for (var j = 0; j < all.length && found.length < limit; j++) {
+            if (usedNames.has(all[j].name)) continue;
+            usedNames.add(all[j].name);
+            found.push(all[j].card);
+        }
         return found;
+    }
+
+    var COLOR_WORDS = [
+      ['růžovo-světle modrý', 'linear-gradient(135deg,#f2a7b8 50%,#b6e5f3 50%)'], ['růžovo-modrý', 'linear-gradient(135deg,#f2a7b8 50%,#172b55 50%)'], ['růžovo-zelený', 'linear-gradient(135deg,#f2a7b8 50%,#24483a 50%)'],
+      ['světle modrý', '#b6e5f3'], ['světle modrá', '#b6e5f3'], ['červený', '#a6252b'], ['červená', '#a6252b'], ['zelený', '#24483a'], ['zelená', '#24483a'],
+      ['modrý', '#172b55'], ['modrá', '#172b55'], ['růžový', '#f2a7b8'], ['růžová', '#f2a7b8'], ['terakota', '#a84624'], ['tyrkysová', '#1e6a5f'], ['slonová kost', '#e6d2b5'], ['bílý', '#ffffff'], ['bílá', '#ffffff']
+    ];
+    // A gift colour is its own Tilda product; the colour is the last word of the name, the rest is the product.
+    function splitColor(name) {
+      var n = String(name || '').trim(), low = n.toLowerCase();
+      for (var i = 0; i < COLOR_WORDS.length; i++) {
+        var w = COLOR_WORDS[i][0];
+        if (low.length > w.length && low.slice(-w.length - 1) === ' ' + w) return {base: n.slice(0, -w.length - 1), word: w, css: COLOR_WORDS[i][1]};
+      }
+      return {base: n, word: '', css: ''};
     }
 
     function loadExtraPart(uid) {
@@ -401,7 +469,7 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
                 return ((j && j.products) || []).map(function (p) {
                     var img = null;
                     try { var g = JSON.parse(p.gallery || '[]'); img = g && g[0] && g[0].img ? g[0].img : null; } catch (e) {}
-                    return { uid: String(p.uid), title: String(p.title || ''), price: Number(p.price) || 0, img: img, url: p.url || '', sort: Number(p.sort) || 0 };
+                    return { uid: String(p.uid), title: String(p.title || ''), price: Number(p.price) || 0, img: img, url: p.url || '', sort: Number(p.sort) || 0, part: String(uid) };
                 });
             })
             .catch(function () { return []; });
@@ -436,6 +504,30 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
             try { localStorage.setItem(EXTRA_CACHE_KEY, JSON.stringify({ t: Date.now(), data: data })); } catch (e) {}
             applyExtra(data);
         });
+    }
+
+    // The gift card is not in the flower catalog: its tile is a copy of another card with the card data put in.
+    // The product popup knows the gift card uid and opens the gift card view.
+    function voucherCard(src, v) {
+        var c = src.cloneNode(true);
+        c.narinVoucher = true;
+        c.removeAttribute('data-narin-dots');
+        [c].concat([].slice.call(c.querySelectorAll('[data-product-uid],[data-product-lid],[data-product-gen-uid]'))).forEach(function (n) {
+            n.setAttribute('data-product-uid', v.uid);
+            n.removeAttribute('data-product-lid'); n.removeAttribute('data-product-gen-uid'); n.removeAttribute('data-product-sku');
+            n.setAttribute('data-product-img', v.img);
+            n.setAttribute('data-product-url', '/darky#ndp-karty');
+        });
+        var nm = c.querySelector('.js-product-name'); if (!nm) return null;
+        nm.textContent = v.name;
+        var pr = c.querySelector('.js-product-price'); if (pr) pr.textContent = String(v.price);
+        var ds = c.querySelector('.js-store-prod-descr'); if (ds) ds.textContent = v.descr || '';
+        var bt = c.querySelector('.t-store__card__btn-text'); if (bt) bt.textContent = v.btn || bt.textContent;
+        c.querySelectorAll('.js-product-price-old, .t-store__card__price_old, .t-store__prod__price-portion, .narin-avail-badge, .narin-dots, .t-store__card__mark-wrapper, .t-store__prod__quantity, .t1002__addBtn').forEach(function (n) { n.remove(); });
+        c.querySelectorAll('.js-product-img, .t-bgimg').forEach(function (n) { n.setAttribute('data-original', v.img); n.style.backgroundImage = 'url(' + v.img + ')'; n.classList.add('loaded'); });
+        c.querySelectorAll('img').forEach(function (n) { n.src = v.img; n.removeAttribute('srcset'); });
+        c.querySelectorAll('a[href]').forEach(function (n) { n.setAttribute('href', '/darky#ndp-karty'); });
+        return c;
     }
 
     function buildPromoSection(tab, sourceCards) {
@@ -478,9 +570,20 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
             // only). Give the clone the same badge the real card shows on its own
             // tab, so the strip says when it can be delivered.
             var cloneNameEl = clone.querySelector('.js-product-name');
-            if (cloneNameEl) {
+            // the gift card tile has no cart button of its own: its button opens the gift card popup
+            if (source.narinVoucher) clone.querySelectorAll('.t-store__card__btn, .js-store-prod-btn, .js-store-prod-btn2').forEach(function (b) {
+                b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (window.narinProduct) window.narinProduct.open(tab.voucher.uid); }, true);
+            });
+            if (cloneNameEl && !source.narinVoucher) {
                 var cloneName = normalize(cloneNameEl.textContent);
                 addAvailBadge(clone, specialNames.has(cloneName) ? 'special' : availableNames.has(cloneName) ? 'today' : 'tomorrow');
+            }
+
+            var dots = clone.getAttribute('data-narin-dots');
+            if (dots && cloneNameEl) {
+                var row = el('div', 'narin-dots');
+                JSON.parse(dots).forEach(function (css) { var d = el('i'); d.style.background = css; row.appendChild(d); });
+                cloneNameEl.insertAdjacentElement('afterend', row);
             }
 
             strip.appendChild(clone);
@@ -492,7 +595,7 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
 
     function insertPromoSections(visibleCards, allCards) {
         if (state.activeTab !== 'all') return;
-        var otherTabs = TABS.filter(function (t) { return t.category !== 'ohapka'; });
+        var otherTabs = TABS.filter(function (t) { return t.category !== 'ohapka' && !t.noStrip; });
         if (!otherTabs.length) return;
         // Every category with available products gets exactly one strip, in tab
         // order, after every fourth card. The candidates of each category are
@@ -515,9 +618,50 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
                 var name = normalize(nameEl.textContent);
                 if (names.has(name) && !seenNames.has(name) && !unsourceableNames.has(name)) { seenNames.add(name); cards.push(card); }
             });
+            if (tab.colors) {
+                var byBase = {}, firstCards = [];
+                cards.forEach(function (card) {
+                    var c = splitColor(card.querySelector('.js-product-name').textContent);
+                    if (!byBase[c.base]) { byBase[c.base] = []; firstCards.push(card); card.narinBase = c.base; }
+                    if (c.css) byBase[c.base].push(c.css);
+                });
+                // Colours come from the full part list: the grid may not have loaded every card yet.
+                var allColors = {};
+                (extraItems[tab.key] || []).forEach(function (it) {
+                    var c = splitColor(it.title);
+                    if (c.css && !unsourceableNames.has(normalize(it.title))) (allColors[c.base] = allColors[c.base] || []).push(c.css);
+                });
+                firstCards.forEach(function (card) {
+                    var list = allColors[card.narinBase] || byBase[card.narinBase];
+                    card.setAttribute('data-narin-dots', list.length > 1 ? JSON.stringify(list) : '');
+                });
+                cards = firstCards;
+            }
+            // Vases lead the Dárky strip, so it is not only Christmas decorations.
+            if (tab.first) cards = cards.filter(function (c) { return tab.first.test(c.querySelector('.js-product-name').textContent); }).concat(cards.filter(function (c) { return !tab.first.test(c.querySelector('.js-product-name').textContent); }));
+            // rank: the most important products of the strip go first (Atelier: secateur, scissors, kenzan, vases)
+            if (tab.rank) {
+                var rankOf = function (c) {
+                    var n = c.querySelector('.js-product-name').textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    for (var r = 0; r < tab.rank.length; r++) if (tab.rank[r].test(n)) return r;
+                    return tab.rank.length;
+                };
+                cards = cards.map(function (c, i) { return { c: c, r: rankOf(c), i: i }; })
+                    .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.c; });
+            }
+            // top: products of this part lead the strip (Darky: plush toys before vases and the 3D decor)
+            if (tab.top) {
+                var topNames = new Set((extraItems[tab.key] || []).filter(function (it) { return it.part === tab.top; }).map(function (it) { return normalize(it.title); }));
+                var isTop = function (c) { return topNames.has(normalize(c.querySelector('.js-product-name').textContent)); };
+                cards = cards.filter(isTop).concat(cards.filter(function (c) { return !isTop(c); }));
+            }
+            // 3D decor (everything that is neither a toy nor a vase) goes last, so the gifts people buy come first
+            if (tab.max) cards = cards.slice(0, tab.voucher && cards.length ? tab.max - 1 : tab.max);
+            if (tab.voucher && cards.length) { var vc = voucherCard(cards[0], tab.voucher); if (vc) cards = [vc].concat(cards); }
             if (cards.length) queue.push({ tab: tab, cards: cards });
         });
         otherTabs.filter(function (t) { return t.stripLast; }).forEach(queueTab);
+        queue = queue.filter(function (q) { return q.tab.lead; }).concat(queue.filter(function (q) { return !q.tab.lead; }));
         for (var i = 3; i < visibleCards.length && queue.length; i += 4) {
             var item = queue.shift();
             visibleCards[i].insertAdjacentElement('afterend', buildPromoSection(item.tab, item.cards));
@@ -935,6 +1079,11 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
         });
         unsourceableNames = new Set((data.unsourceable || []).map(normalize));
         availableNames = new Set((data.available || []).map(normalize));
+        // Kytice (category buket) are made every day: always delivered today
+        // (size S only tomorrow, shown in the size sheet).
+        (data.tags || []).forEach(function (row) {
+            if (row.category === 'buket') availableNames.add(normalize(row.product_name));
+        });
         specialNames = new Set((data.special || []).map(normalize));
         (data.badges || []).forEach(function (row) {
             badgeMap[normalize(row.product_name)] = row;

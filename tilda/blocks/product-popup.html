@@ -337,7 +337,7 @@
   }
   var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function pcard(it, kind) {
-    var d = document.createElement('div'), done = S.added[it.uid], open = kind === 'extra' && !(bundle && bundle.p[it.uid]) ? '' : esc(it.uid);
+    var d = document.createElement('div'), done = S.added[it.uid], open = kind === 'extra' && !(bundle && bundle.p[it.uid]) && !GIFT_UID[it.uid] ? '' : esc(it.uid);
     d.className = 'nk-pc' + (done ? ' done' : '');
     var tag = kind === 'pair' ? ROLE_TAG[it.role] : it.tag;
     var tg = tag ? '<span class="tg"><i style="background:' + tag[1] + '"></i>' + tag[0] + '</span>' : '';
@@ -416,7 +416,7 @@
         if (shown[sp.base] || sp.base === self) return;
         shown[sp.base] = 1;
       }
-      var it = {uid: e.uid, name: e.n, price: e.pr, image: e.img, group: 'care', tag: EXTRA_TAG.care};
+      var it = {uid: e.uid, name: e.n, price: e.pr, image: e.img, group: 'care', tag: EXTRA_TAG.care, sub: e.sub};
       if (e.kind === 'secateur' || e.kind === 'scissors') (e.kind === tool ? g.tool : g.other).push(it);
       else if (e.kind === 'kenzan') { it.tag = EXTRA_TAG.vase; g.kenzan.push(it); }
       else if (e.kind === 'kenzan_care') g.kcare.push(it);
@@ -427,7 +427,12 @@
     });
     var hash = hashOf(uid);
     var vases = g.vase.filter(function (v) { return v.fit; }).concat(turn(g.vase.filter(function (v) { return !v.fit; }), hash));
-    var gifts = turn(g.gift, hash), stabs = turn(g.stab, hash);
+    // gift order (owner): the gift card, then plush toys, then other gifts, the 3D decor (doplnky, nadobi) last
+    var DECOR = {doplnky: 1, nadobi: 1}, gc = GIFT[500];
+    var voucher = gc ? [{uid: gc.e, name: 'Dárková karta NARIN', price: 500, image: gc.img, group: 'gift', tag: EXTRA_TAG.gift}] : [];
+    var gifts = voucher.concat(turn(g.gift.filter(function (x) { return x.sub === 'hracky'; }), hash),
+      turn(g.gift.filter(function (x) { return x.sub !== 'hracky' && !DECOR[x.sub]; }), hash),
+      turn(g.gift.filter(function (x) { return DECOR[x.sub]; }), hash)), stabs = turn(g.stab, hash);
     function zip() { var lists = [].slice.call(arguments), out = [], i = 0, more = true; while (more) { more = false; lists.forEach(function (l) { if (l[i]) { out.push(l[i]); more = true; } }); i++; } return out; }
     var out;
     if (isStab) out = stabs.concat(gifts, vases.filter(function (v) { return !v.low; }));
@@ -698,6 +703,7 @@
     }
     if ((b = e.target.closest('[data-add]'))) {
       var uid = b.getAttribute('data-add'), kind = b.getAttribute('data-kind');
+      if (GIFT_UID[uid]) { window.narinProduct.open(uid); return; }   // the gift card: value and type are chosen in its popup
       if (S.added[uid]) return;
       if (kind === 'pair') {
         var dom = realCard(uid), d2 = dom ? extract(dom) : fromBundle(uid);
@@ -712,7 +718,7 @@
     }
     if ((b = e.target.closest('[data-open]'))) {
       var ou = b.getAttribute('data-open'); if (!ou) return;
-      var c2 = realCard(ou); open(c2 ? extract(c2) : fromBundle(ou)); return;
+      var c2 = realCard(ou), gu2 = GIFT_UID[String(ou)]; open(c2 ? extract(c2) : gu2 ? giftData(gu2.n, gu2.t) : fromBundle(ou)); return;
     }
   }
   window.narinProduct = {open: function (uid) { var c2 = realCard(uid), gu = GIFT_UID[String(uid)]; open(c2 ? extract(c2) : gu ? giftData(gu.n, gu.t) : fromBundle(uid)); }};
