@@ -195,16 +195,63 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
 .nkc-chip--on-dark .ti { color:#fff; }
 .nkc-chip--on-dark:hover { border-color:#fff; }
 
-/* ---------- STORE SOON ---------- */
-.nkc-store { position:relative; overflow:hidden; border-radius:var(--r-lg); background:var(--blue); color:#fff; padding:56px; display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; }
-.nkc-store-mark { position:absolute; right:-70px; top:50%; margin-top:-200px; opacity:.1; pointer-events:none; animation:nkcSpin 80s linear infinite; }
+/* ---------- OUR SHOP (Praha 7, next to Vystaviste) ---------- */
+.nkc-shop { display:grid; grid-template-columns:5fr 6fr; gap:20px; align-items:stretch; }
+.nkc-shop-info { position:relative; overflow:hidden; border-radius:var(--r-lg); background:var(--blue); color:#fff; padding:48px 44px; display:flex; flex-direction:column; }
+.nkc-shop-info > * { position:relative; z-index:1; }
+.nkc-shop-mark { position:absolute; right:-120px; bottom:-120px; opacity:.1; pointer-events:none; animation:nkcSpin 80s linear infinite; z-index:0; }
 @keyframes nkcSpin { to { transform:rotate(360deg); } }
-.nkc-store > div { position:relative; z-index:1; }
-.nkc-soon { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--blue); background:#fff; border-radius:999px; padding:5px 12px; }
-.nkc-store h2 { font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-.02em; margin-top:18px; max-width:16ch; }
-.nkc-store p { font-size:17px; line-height:1.6; color:rgba(255,255,255,.88); margin-top:14px; max-width:48ch; }
-.nkc-store-follow { margin-top:28px; }
-.nkc-store-follow .nkc-social-t { color:rgba(255,255,255,.75); }
+.nkc-shop-tag { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--blue); background:#fff; border-radius:999px; padding:6px 13px 6px 10px; }
+.nkc-shop-tag i { width:8px; height:8px; border-radius:50%; background:#9aa3ad; }
+.nkc-shop-tag.is-open i { background:#1fb463; box-shadow:0 0 0 0 rgba(31,180,99,.5); animation:nkcPulse 2s infinite; }
+@keyframes nkcPulse { 70% { box-shadow:0 0 0 8px rgba(31,180,99,0); } 100% { box-shadow:0 0 0 0 rgba(31,180,99,0); } }
+.nkc-shop h2 { font-size:40px; line-height:1.08; font-weight:600; letter-spacing:-.02em; margin-top:20px; max-width:14ch; }
+.nkc .nkc-shop-lead { font-size:17px; line-height:1.6; color:rgba(255,255,255,.88); margin-top:14px; max-width:44ch; }
+.nkc-shop-addr { display:flex; align-items:center; gap:12px; margin-top:26px; padding:14px 8px 14px 16px; border-radius:var(--r-md); background:rgba(255,255,255,.12); }
+.nkc-shop-addr .ti-map-pin { font-size:22px; }
+.nkc-shop-addr div { flex:1; min-width:0; font-size:15px; line-height:1.4; }
+.nkc-shop-addr b { display:block; font-size:16px; font-weight:600; }
+.nkc-shop-addr .nkc-copy { color:rgba(255,255,255,.8); }
+.nkc-shop-addr .nkc-copy:hover { background:rgba(255,255,255,.16); color:#fff; }
+.nkc-shop-hours { margin-top:22px; display:grid; gap:2px; }
+.nkc-shop-hours li { display:flex; justify-content:space-between; gap:16px; font-size:16px; padding:9px 14px; border-radius:12px; color:rgba(255,255,255,.88); }
+.nkc-shop-hours li b { font-weight:500; color:#fff; }
+.nkc-shop-hours li.is-today { background:#fff; color:var(--blue); }
+.nkc-shop-hours li.is-today b { color:var(--blue); font-weight:600; }
+.nkc-shop-note { display:flex; gap:12px; margin-top:20px; padding:16px; border-radius:var(--r-md); border:1.5px dashed rgba(255,255,255,.45); font-size:15px; line-height:1.5; color:rgba(255,255,255,.92); }
+.nkc-shop-note .ti { font-size:22px; flex:none; margin-top:1px; }
+.nkc-shop-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:26px; }
+.nkc-shop .nkc-btn--white { background:#fff; color:var(--blue); }
+.nkc-shop .nkc-btn--white:hover { background:var(--tint-2); }
+.nkc-shop .nkc-btn--ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); }
+.nkc-shop .nkc-btn--ghost:hover { border-color:#fff; }
+.nkc-shop-map { position:relative; overflow:hidden; border-radius:var(--r-lg); background:#eef4fb; min-height:520px; border:1px solid var(--line); }
+.nkc-shop-map svg.map { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.nkc-shop-map .lbl { font:500 13px 'Rubik',sans-serif; fill:#4a505b; }
+.nkc-shop-map .lbl-b { font:600 15px 'Rubik',sans-serif; fill:#16181d; }
+.nkc-shop-map .lbl-park { font:600 15px 'Rubik',sans-serif; fill:#2f7a46; }
+.nkc-shop-map .lbl-river { font:italic 500 14px 'Rubik',sans-serif; fill:#3f7fc4; letter-spacing:.12em; }
+.nkc-shop-map .lbl-street { font:500 12px 'Rubik',sans-serif; fill:#8a8f98; letter-spacing:.06em; }
+.nkc-pin-drop { animation:nkcDrop .9s cubic-bezier(.2,1.4,.4,1) both; }
+.nkc-pin-ring { transform-box:fill-box; transform-origin:center; animation:nkcRing 2.2s ease-out infinite; }
+@keyframes nkcDrop { from { transform:translateY(-40px); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes nkcRing { 0% { transform:scale(.6); opacity:.6; } 100% { transform:scale(3.4); opacity:0; } }
+.nkc-map-legend { position:absolute; left:16px; right:16px; bottom:16px; z-index:3; display:flex; flex-wrap:wrap; gap:8px; }
+.nkc-map-legend span { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:500; color:var(--ink); background:rgba(255,255,255,.92); border-radius:999px; padding:7px 12px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.nkc-map-legend .ti { font-size:16px; color:var(--blue); }
+@media (max-width:1024px) {
+  .nkc-shop { grid-template-columns:1fr; }
+  .nkc-shop-map { min-height:440px; }
+}
+@media (max-width:767px) {
+  .nkc-shop-info { padding:32px 22px; border-radius:22px; }
+  .nkc-shop h2 { font-size:30px; }
+  .nkc .nkc-shop-lead { font-size:16px; }
+  .nkc-shop-map { min-height:380px; border-radius:22px; }
+  .nkc-shop-btns .nkc-btn { flex:1 1 auto; }
+  .nkc-map-legend { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .nkc-shop-mark, .nkc-pin-drop, .nkc-pin-ring, .nkc-shop-tag.is-open i { animation:none; } }
 
 /* ---------- MORE ---------- */
 .nkc-more { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
@@ -230,7 +277,6 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   .nkc-ways { margin-top:0; }
   .nkc-faq-grid { grid-template-columns:1fr; gap:32px; }
   .nkc-more { grid-template-columns:1fr 1fr; }
-  .nkc-store { padding:44px 32px; grid-template-columns:1fr; }
   .nkc-hero h1 { font-size:46px; }
   .nkc-legal-box { grid-template-columns:1fr; gap:18px; }
 }
@@ -263,10 +309,6 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   .nkc-send { width:44px; height:44px; }
   #nkcSendErr { padding:0 16px 12px !important; }
   .nkc-q button { font-size:16px; }
-  .nkc-store { padding:32px 22px; border-radius:22px; }
-  .nkc-store h2 { font-size:30px; }
-  .nkc-store p { font-size:16px; }
-  .nkc-store-mark { width:300px; height:300px; right:-90px; margin-top:-150px; }
   .nkc-more { grid-template-columns:1fr; gap:10px; margin-top:28px; }
   .nkc-more a { padding:16px; }
   .nkc-chip { height:42px; font-size:14px; }
@@ -362,16 +404,64 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
     </div>
   </section>
 
-  <!-- STORE SOON -->
-  <section class="nkc-sec" style="padding-top:0;">
+  <!-- OUR SHOP -->
+  <section class="nkc-sec" id="prodejna" style="padding-top:0;">
     <div class="nkc-wrap">
-      <div class="nkc-store nkc-r">
-        <span class="nkc-store-mark" id="nkcStoreMark" aria-hidden="true"></span>
-        <div>
-          <span class="nkc-soon">Už brzy</span>
-          <h2>Otevíráme první obchod NARIN</h2>
-          <p>Právě v něm probíhá rekonstrukce. Až bude hotovo, najdete tady adresu, otevírací dobu a možnost vyzvednout si objednávku osobně.</p>
-          <div class="nkc-store-follow"><div class="nkc-social-t">Datum otevření oznámíme tady</div><div class="nkc-social-row" id="nkcSocial2"></div></div>
+      <div class="nkc-shop nkc-r">
+        <div class="nkc-shop-info">
+          <span class="nkc-shop-mark" id="nkcShopMark" aria-hidden="true"></span>
+          <span class="nkc-shop-tag" id="nkcShopTag"><i></i><span id="nkcShopTagText">Naše prodejna</span></span>
+          <h2>Květinářství NARIN u Výstaviště</h2>
+          <p class="nkc-shop-lead">Malý obchod plný čerstvých květin v Holešovicích. Přijďte si vybrat, nechte si u nás uvázat kytici na počkání nebo si vyzvedněte objednávku z webu.</p>
+          <div class="nkc-shop-addr">
+            <i class="ti ti-map-pin" aria-hidden="true"></i>
+            <div><b>Dukelských hrdinů 617/56</b>170 00 Praha 7 – Holešovice</div>
+            <button type="button" class="nkc-copy" id="nkcShopCopy" aria-label="Zkopírovat adresu"><i class="ti ti-copy" aria-hidden="true"></i></button>
+          </div>
+          <ul class="nkc-shop-hours" id="nkcShopHours"></ul>
+          <div class="nkc-shop-note"><i class="ti ti-clock-heart" aria-hidden="true"></i><span>Nehodí se vám naše otevírací doba? Napište nám nebo zavolejte. Rádi se přizpůsobíme a domluvíme se na čase, který vyhovuje vám.</span></div>
+          <div class="nkc-shop-btns">
+            <a class="nkc-btn nkc-btn--white" id="nkcShopNav" target="_blank" rel="noopener"><i class="ti ti-route" aria-hidden="true"></i>Navigovat</a>
+            <a class="nkc-btn nkc-btn--ghost" href="#nkcChat" id="nkcShopAsk"><i class="ti ti-message-circle" aria-hidden="true"></i>Domluvit se na čase</a>
+          </div>
+        </div>
+        <div class="nkc-shop-map" aria-label="Mapa okolí prodejny: Výstaviště Praha, park Stromovka, Veletržní palác">
+          <svg class="map" viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <rect width="600" height="520" fill="#eef4fb"/>
+            <path d="M-20 34 C 90 70 170 18 290 40 S 470 92 620 46 L 620 -20 L -20 -20 Z" fill="#cfe2f7"/>
+            <path d="M-20 34 C 90 70 170 18 290 40 S 470 92 620 46" fill="none" stroke="#b5d3f2" stroke-width="3"/>
+            <text class="lbl-river" x="410" y="44">VLTAVA</text>
+            <path d="M-20 70 C 60 92 140 60 230 82 C 300 98 330 140 318 196 C 306 250 240 262 160 254 C 80 246 20 262 -20 250 Z" fill="#d4ecd9"/>
+            <g fill="#b7dcc0"><circle cx="40" cy="120" r="11"/><circle cx="72" cy="140" r="14"/><circle cx="110" cy="112" r="10"/><circle cx="150" cy="150" r="13"/><circle cx="196" cy="118" r="11"/><circle cx="236" cy="160" r="14"/><circle cx="88" cy="196" r="12"/><circle cx="132" cy="214" r="10"/><circle cx="196" cy="206" r="12"/><circle cx="270" cy="200" r="10"/><circle cx="28" cy="218" r="10"/></g>
+            <text class="lbl-park" x="296" y="232" text-anchor="end">Stromovka</text>
+            <path d="M340 110 L 548 110 Q 566 110 566 128 L 566 238 Q 566 256 548 256 L 340 256 Q 322 256 322 238 L 322 128 Q 322 110 340 110 Z" fill="#e3e9f5"/>
+            <g transform="translate(444 170)"><rect x="-58" y="-6" width="116" height="34" rx="6" fill="#c9d5ec"/><rect x="-18" y="-30" width="36" height="28" rx="4" fill="#b8c7e6"/><path d="M-12 -30 Q 0 -52 12 -30 Z" fill="#a9bbe0"/><rect x="-1.5" y="-62" width="3" height="12" fill="#a9bbe0"/></g>
+            <text class="lbl-b" x="444" y="228" text-anchor="middle">Výstaviště Praha</text>
+            <path d="M0 300 L 600 288" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+            <path d="M444 256 L 452 540" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+            <path d="M448 262 L 455 540" stroke="#9cc0ee" stroke-width="2.5" stroke-dasharray="7 7"/>
+            <path d="M0 430 L 600 452" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+            <text class="lbl-street" x="474" y="380" transform="rotate(88 474 380)">DUKELSKÝCH HRDINŮ</text>
+            <text class="lbl-street" x="60" y="424" transform="rotate(2 60 424)">VELETRŽNÍ</text>
+            <g transform="translate(406 272)"><rect x="0" y="-11" width="22" height="22" rx="6" fill="#186ce0"/><path d="M6 -5 h10 v8 h-10 z M8 6 l-2 3 M14 6 l2 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><text class="lbl" x="-8" y="5" text-anchor="end">tram Výstaviště</text></g>
+            <path d="M486 462 L 574 465 L 572 512 L 484 510 Z" fill="#dde3ee"/>
+            <text class="lbl" x="530" y="500" text-anchor="middle">Veletržní palác</text>
+            <g transform="translate(450 368)">
+              <ellipse class="nkc-pin-ring" cx="0" cy="0" rx="14" ry="5" fill="#186ce0" opacity=".35"/>
+              <g class="nkc-pin-drop">
+                <path d="M0 0 C -8 -14 -28 -30 -28 -50 A 28 28 0 1 1 28 -50 C 28 -30 8 -14 0 0 Z" fill="#186ce0"/>
+                <g id="nkcPinDaisy" transform="translate(-17 -67) scale(.12)"></g>
+              </g>
+            </g>
+            <g transform="translate(214 300)">
+              <rect width="196" height="58" rx="14" fill="#fff" filter="url(#nkcShadow)"/>
+              <text x="16" y="25" style="font:600 16px Rubik,sans-serif;fill:#16181d">NARIN</text>
+              <text x="16" y="45" style="font:400 13px Rubik,sans-serif;fill:#4a505b">Dukelských hrdinů 56</text>
+              <path d="M196 30 L 214 40 L 196 44 Z" fill="#fff"/>
+            </g>
+            <defs><filter id="nkcShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#12346e" flood-opacity=".22"/></filter></defs>
+          </svg>
+          <div class="nkc-map-legend"><span><i class="ti ti-building-arch" aria-hidden="true"></i>pár kroků od Výstaviště</span><span><i class="ti ti-trees" aria-hidden="true"></i>kousek od Stromovky</span><span><i class="ti ti-train" aria-hidden="true"></i>tram Výstaviště</span></div>
         </div>
       </div>
     </div>
@@ -403,6 +493,12 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
 (function () {
   // ================== NASTAVENÍ ==================
   var CONFIG = {
+    // Prodejna NARIN = take misto osobniho odberu (stejna adresa jako v kosiku /payment)
+    pickup: {
+      short: 'Dukelských hrdinů 617/56, Praha 7 – Holešovice, vedle Výstaviště',
+      full: 'Dukelských hrdinů 617/56, 170 00 Praha 7 – Holešovice',
+      map: 'https://www.google.com/maps/search/?api=1&query=Dukelsk%C3%BDch+hrdin%C5%AF+617%2F56%2C+Praha+7'
+    },
     phone: '+420 776 421 993',
     email: 'support@vezminarin.cz',
     // Sociální sítě. Uživatelské jméno bez @. Prázdné = tlačítko se nezobrazí.
@@ -432,6 +528,7 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
       { tab: 'Doručení', items: [
         ['Kolik stojí doručení?', 'Doručení kurýrem po Praze stojí 159 Kč.'],
         ['Kdy mi květiny přivezete?', 'Doručujeme v časových oknech 9-12, 12-15, 15-18 a 18-20. Okno si vyberete v košíku. U každé květiny v katalogu vidíte, jestli ji doručíme dnes, nebo zítra.'],
+        ['Kde najdu vaši prodejnu?', 'Naše prodejna je na adrese Dukelských hrdinů 617/56, Praha 7 – Holešovice, hned vedle Výstaviště. Můžete se zastavit pro květiny, nebo si v ní vyzvednout objednávku – čas vyzvednutí si vyberete v košíku.'],
         ['Dá příjemce vědět, že kurýr jede?', 'Ano. Asi 10 minut před příjezdem mu přijde SMS. Kurýr navíc kytici při předání vyfotí, abyste viděli, že dorazila.'],
         ['Můžu změnit adresu nebo čas po objednání?', 'Napište nám co nejdřív do chatu s číslem objednávky. Když ještě nejsou květiny na cestě, rádi to změníme.']
       ] },
@@ -456,6 +553,7 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
       ['IČO', '24498394'],
       ['Plátce DPH', 'Ne'],
       ['Sídlo', 'Školská 660/3, 110 00 Praha 1'],
+      ['Prodejna', 'Dukelských hrdinů 617/56, 170 00 Praha 7 – Holešovice'],
       ['Rejstřík', 'Živnostenský rejstřík, ÚMČ Praha 1'],
       ['E-mail', 'support@vezminarin.cz']
     ],
@@ -511,11 +609,12 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   var ways = [
     { ic: 'ti-message-circle', t: 'Chat', d: 'nejrychlejší, odpověď do 10 minut', href: '#nkcChat', chat: true },
     { ic: 'ti-phone', t: CONFIG.phone, d: hoursLine() || 'volejte v otevírací době', href: telHref, copy: CONFIG.phone },
-    { ic: 'ti-mail', t: CONFIG.email, d: 'odpovídáme do 24 hodin', href: 'mailto:' + CONFIG.email, copy: CONFIG.email }
+    { ic: 'ti-mail', t: CONFIG.email, d: 'odpovídáme do 24 hodin', href: 'mailto:' + CONFIG.email, copy: CONFIG.email },
+    { ic: 'ti-building-store', t: 'Prodejna NARIN', d: CONFIG.pickup.short, href: CONFIG.pickup.map, copy: CONFIG.pickup.full, ext: true }
   ];
   $('nkcWays').innerHTML = ways.map(function (w, i) {
-    return '<div class="nkc-way"><a class="nkc-way-ic" href="' + w.href + '"' + (w.chat ? ' data-chat="1"' : '') + ' aria-label="' + esc(w.t) + '"><i class="ti ' + w.ic + '" aria-hidden="true"></i></a>' +
-      '<a href="' + w.href + '"' + (w.chat ? ' data-chat="1"' : '') + ' style="text-decoration:none;color:inherit;"><b>' + esc(w.t) + '</b><span>' + esc(w.d) + '</span></a>' +
+    return '<div class="nkc-way"><a class="nkc-way-ic" href="' + w.href + '"' + (w.ext ? ' target="_blank" rel="noopener"' : '') + (w.chat ? ' data-chat="1"' : '') + ' aria-label="' + esc(w.t) + '"><i class="ti ' + w.ic + '" aria-hidden="true"></i></a>' +
+      '<a href="' + w.href + '"' + (w.ext ? ' target="_blank" rel="noopener"' : '') + (w.chat ? ' data-chat="1"' : '') + ' style="text-decoration:none;color:inherit;"><b>' + esc(w.t) + '</b><span>' + esc(w.d) + '</span></a>' +
       (w.copy ? '<button type="button" class="nkc-copy" data-copy="' + esc(w.copy) + '" aria-label="Zkopírovat ' + esc(w.t) + '"><i class="ti ti-copy" aria-hidden="true"></i></button>' : '<span></span>') + '</div>';
   }).join('');
   $('nkcWays').addEventListener('click', function (e) {
@@ -528,7 +627,6 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   });
 
   $('nkcTeamAvatar').innerHTML = CONFIG.teamAvatar ? '<img src="' + CONFIG.teamAvatar + '" alt="">' : daisy('#186ce0', 26);
-  $('nkcStoreMark').innerHTML = daisy('#fff', 400);
   var socials = [];
   if (CONFIG.instagram) socials.push({ ic: 'ti-brand-instagram', t: 'Instagram', title: '@' + CONFIG.instagram, href: 'https://www.instagram.com/' + CONFIG.instagram });
   if (CONFIG.threads) socials.push({ ic: 'ti-brand-threads', t: 'Threads', title: '@' + CONFIG.threads, href: 'https://www.threads.com/@' + CONFIG.threads });
@@ -539,7 +637,38 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
     }).join('');
   }
   $('nkcSocial').innerHTML = socialHtml(false);
-  $('nkcSocial2').innerHTML = socialHtml(true);
+  // ---------- our shop: hours, open now, navigation ----------
+  var SHOP_HOURS = [['10:00', '18:00'], ['10:00', '18:00'], ['10:00', '18:00'], ['10:00', '18:00'], ['10:00', '18:00'], ['11:00', '16:00'], null];
+  (function () {
+    var DN = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'];
+    var now = new Date(), d = (now.getDay() + 6) % 7, mins = now.getHours() * 60 + now.getMinutes();
+    var toM = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
+    var rows = [['Po – Pá', SHOP_HOURS[0][0] + ' – ' + SHOP_HOURS[0][1], d < 5], ['Sobota', SHOP_HOURS[5][0] + ' – ' + SHOP_HOURS[5][1], d === 5], ['Neděle', 'po domluvě', d === 6]];
+    $('nkcShopHours').innerHTML = rows.map(function (r) { return '<li' + (r[2] ? ' class="is-today"' : '') + '><span>' + r[0] + (r[2] ? ' · dnes' : '') + '</span><b>' + r[1] + '</b></li>'; }).join('');
+    var h = SHOP_HOURS[d], tag = $('nkcShopTag'), txt = $('nkcShopTagText');
+    if (h && mins >= toM(h[0]) && mins < toM(h[1])) { tag.classList.add('is-open'); txt.textContent = 'Teď otevřeno · do ' + h[1]; }
+    else {
+      for (var k = 0; k < 7; k++) {
+        var j = (d + k) % 7, nh = SHOP_HOURS[j];
+        if (!nh || (k === 0 && mins >= toM(nh[0]))) continue;
+        txt.textContent = 'Teď zavřeno · otevíráme ' + (k === 0 ? 'dnes' : k === 1 ? 'zítra' : DN[j].toLowerCase()) + ' v ' + nh[0];
+        break;
+      }
+    }
+    $('nkcShopMark').innerHTML = daisy('#fff', 420);
+    $('nkcPinDaisy').innerHTML = '<g fill="#fff">' + DAISY.map(function (x) { return '<path d="' + x + '"/>'; }).join('') + '</g>';
+    $('nkcShopNav').href = CONFIG.pickup.map;
+    $('nkcShopCopy').setAttribute('data-copy', CONFIG.pickup.full);
+    $('nkcShopCopy').classList.add('nkc-copy');
+    $('nkcShopAsk').addEventListener('click', function (e) {
+      var chat = document.querySelector('.nkc-chat, #nkcText');
+      if (!chat) return;
+      e.preventDefault();
+      chat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var t = $('nkcTapCover'); if (t && t.offsetParent) t.click();
+      setTimeout(function () { var ta = $('nkcText'); if (ta) { if (!ta.value) ta.value = 'Dobrý den, chtěl(a) bych přijít do prodejny mimo otevírací dobu. Hodilo by se mi '; ta.focus(); } }, 600);
+    });
+  })();
   $('nkcMore').innerHTML = CONFIG.more.map(function (m) {
     return '<a href="' + m.href + '"' + (m.lead ? ' class="is-lead"' : '') + '><span class="nkc-more-ic"><i class="ti ' + m.ic + '" aria-hidden="true"></i></span><b>' + esc(m.t) + '</b><span class="d">' + esc(m.d) + '</span></a>';
   }).join('');
@@ -584,7 +713,9 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   var SUPABASE_KEY = "sb_publishable_ORMmBYvVjH6i2GanWa2JyA_mWm3fTCZ";
   var TOKEN_KEY = "lk_auth_token";
   var GREETED_KEY = "lkc_greeted";
-  var POLL_INTERVAL = 4000;
+  // Chytre dotazovani: rychle, kdyz cekate na odpoved, pomalu, kdyz se nic nedeje,
+  // vubec, kdyz je zalozka skryta nebo zadna konverzace neexistuje.
+  var POLL_FAST = 3000, POLL_MID = 8000, POLL_SLOW = 20000, POLL_IDLE = 60000;
   var GREETING = "Dobrý den! Napište nám, s čím vám můžeme pomoct, nebo vyberte téma níže.";
   var CLOSED = "Váš předchozí dotaz jsme vyřešili a chat uzavřeli. Máte další otázku? Napište nám.";
   var AUTO_REPLY = "Děkujeme za zprávu! Odpovíme vám do 10 minut. Pokud jde o objednávku, uveďte prosím její číslo.";
@@ -683,12 +814,45 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
     if (list.length === lastCount) msgs.querySelectorAll('.nkc-bubble').forEach(function (b) { b.style.animation = 'none'; });
     lastCount = list.length;
   }
-  async function loadHistory() {
-    var token = getToken(); if (!token) return;
+  var lastSig = '', lastChangeAt = Date.now(), lastActAt = Date.now(), unseen = 0, baseTitle = document.title, loadingHist = false;
+  function sigOf(list) { var l = list[list.length - 1]; return list.length + ':' + (l ? l.id : ''); }
+  async function loadHistory(force) {
+    var token = getToken(); if (!token || (loadingHist && !force)) return;
+    loadingHist = true;
     var res = await api('support-chat', { action: 'history', token: token });
-    if (res.messages) { lastList = res.messages; render(res.messages); }
+    loadingHist = false;
+    if (!res.messages) return;
+    var sig = sigOf(res.messages);
+    if (sig === lastSig) return; // nic noveho - nic neprekreslujeme
+    var fresh = lastSig ? res.messages.slice(lastList.length).filter(function (m) { return m.sender_type !== 'customer'; }).length : 0;
+    lastSig = sig; lastChangeAt = Date.now();
+    lastList = res.messages; render(res.messages);
+    if (fresh && document.hidden) { unseen += fresh; document.title = '(' + unseen + ') Nová zpráva · ' + baseTitle; }
   }
-  function startPolling() { if (!pollTimer) pollTimer = setInterval(loadHistory, POLL_INTERVAL); }
+  function nextDelay() {
+    var list = lastList, last = list[list.length - 1];
+    if (!last) return 0; // zadna otevrena konverzace - neni na co cekat
+    var quiet = Date.now() - Math.max(lastChangeAt, lastActAt);
+    if (last.sender_type === 'customer') {
+      // ceka se na odpoved: prvni 2 minuty kazde 3 s, pak postupne pomaleji
+      return quiet < 120000 ? POLL_FAST : quiet < 600000 ? POLL_MID : quiet < 1800000 ? POLL_SLOW : POLL_IDLE;
+    }
+    return quiet < 120000 ? POLL_MID : quiet < 600000 ? POLL_SLOW : POLL_IDLE;
+  }
+  function schedule() {
+    clearTimeout(pollTimer); pollTimer = null;
+    if (document.hidden || !getToken()) return;
+    var d = nextDelay(); if (!d) return;
+    pollTimer = setTimeout(async function () { pollTimer = null; await loadHistory(); schedule(); }, d);
+  }
+  function startPolling() { lastActAt = Date.now(); schedule(); }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(pollTimer); pollTimer = null; return; }
+    if (unseen) { unseen = 0; document.title = baseTitle; }
+    if (getToken()) loadHistory().then(schedule);
+  });
+  // klient pise nebo klika v chatu - zrychlime, at odpoved prijde hned
+  function bump() { var was = Date.now() - lastActAt > 30000; lastActAt = Date.now(); if (was && lastList.length) schedule(); }
 
   function showStep(step) {
     emailRow.hidden = step !== 'email';
@@ -801,7 +965,7 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
     if (res.error) { $('nkcSendErr').textContent = 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.'; return; }
     if (!greeted()) lsSet(GREETED_KEY, "1");
     text.value = ''; grow(); pickOrder(null);
-    await loadHistory();
+    await loadHistory(true);
     startPolling();
   }
   async function requestCode(btn) {
@@ -853,10 +1017,12 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
   });
   function grow() { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 120) + 'px'; }
   text.addEventListener('input', grow);
+  text.addEventListener('input', bump);
+  text.addEventListener('focus', bump);
 
   renderTopics();
   render([]);
-  if (getToken()) { loadHistory(); startPolling(); loadOrders(); }
+  if (getToken()) { loadHistory().then(startPolling); loadOrders(); }
 
   // ---------- celoobrazovkový chat na telefonu ----------
   var chatEl = $('nkcChat'), fullOn = false, vv = window.visualViewport;
