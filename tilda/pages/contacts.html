@@ -225,6 +225,15 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
 .nkc-shop .nkc-btn--white:hover { background:var(--tint-2); }
 .nkc-shop .nkc-btn--ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); }
 .nkc-shop .nkc-btn--ghost:hover { border-color:#fff; }
+.nkc-shop-side { display:grid; grid-template-rows:auto 1fr; gap:20px; min-width:0; }
+.nkc-shop-photo { position:relative; margin:0; overflow:hidden; border-radius:var(--r-lg); height:340px; background:#e9e6e1; }
+.nkc-shop-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 14%; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.nkc-shop-photo:hover img { transform:scale(1.04); }
+.nkc-shop-photo::after { content:''; position:absolute; inset:auto 0 0 0; height:55%; background:linear-gradient(to top, rgba(10,14,24,.72), rgba(10,14,24,0)); pointer-events:none; }
+.nkc-shop-photo figcaption { position:absolute; left:20px; right:20px; bottom:18px; z-index:1; display:flex; align-items:center; gap:12px; color:#fff; font-size:14px; line-height:1.35; }
+.nkc-shop-photo figcaption .ti { flex:none; width:40px; height:40px; border-radius:50%; background:#fff; color:var(--blue); display:grid; place-items:center; font-size:21px; }
+.nkc-shop-photo figcaption b { display:block; font-size:17px; font-weight:600; }
+.nkc-shop-side .nkc-shop-map { min-height:420px; }
 .nkc-shop-map { position:relative; overflow:hidden; border-radius:var(--r-lg); background:#eef4fb; min-height:520px; border:1px solid var(--line); }
 .nkc-shop-map svg.map { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .nkc-shop-map .lbl { font:500 13px 'Rubik',sans-serif; fill:#4a505b; }
@@ -242,12 +251,18 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
 @media (max-width:1024px) {
   .nkc-shop { grid-template-columns:1fr; }
   .nkc-shop-map { min-height:440px; }
+  .nkc-shop-side .nkc-shop-map { min-height:440px; }
+  .nkc-shop-photo { height:380px; }
 }
 @media (max-width:767px) {
   .nkc-shop-info { padding:32px 22px; border-radius:22px; }
   .nkc-shop h2 { font-size:30px; }
   .nkc .nkc-shop-lead { font-size:16px; }
   .nkc-shop-map { min-height:380px; border-radius:22px; }
+  .nkc-shop-side { gap:16px; }
+  .nkc-shop-side .nkc-shop-map { min-height:380px; }
+  .nkc-shop-photo { height:300px; border-radius:22px; }
+  .nkc-shop-photo img { object-position:50% 10%; }
   .nkc-shop-btns .nkc-btn { flex:1 1 auto; }
   .nkc-map-legend { display:none; }
 }
@@ -425,6 +440,11 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
             <a class="nkc-btn nkc-btn--ghost" href="#nkcChat" id="nkcShopAsk"><i class="ti ti-message-circle" aria-hidden="true"></i>Domluvit se na čase</a>
           </div>
         </div>
+        <div class="nkc-shop-side">
+          <figure class="nkc-shop-photo">
+            <img src="https://static.tildacdn.com/tila6463-3034-4339-a666-313632643336/prodejna-dvere.jpg" alt="Vchod do prodejny NARIN: dřevěné dveře s obloukem a nápisem NARIN, Dukelských hrdinů 617/56" loading="lazy" width="1086" height="1448">
+            <figcaption><i class="ti ti-door" aria-hidden="true"></i><span><b>Hledejte tyto dveře</b>dům č. 617, oblouk s nápisem NARIN</span></figcaption>
+          </figure>
         <div class="nkc-shop-map" aria-label="Mapa okolí prodejny: Dukelských hrdinů 56, hned u vstupu na Výstaviště, kousek od Stromovky a Veletržního paláce">
           <svg class="map" viewBox="140 0 460 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect x="0" width="600" height="520" fill="#f3f5f8"/>
@@ -466,6 +486,7 @@ html.nkc-lock, html.nkc-lock body { overflow:hidden !important; }
             </g>
             <defs><filter id="nkcShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#12346e" flood-opacity=".22"/></filter></defs>
           </svg>
+        </div>
         </div>
       </div>
     </div>
