@@ -371,7 +371,7 @@
     ['touchend', 'touchcancel'].forEach(function (ev) { rail.addEventListener(ev, function () { hold = false; later(); }, {passive: true}); });
   }
 
-  var EXTRA_TAG = {care: ['Péče', '#219c44'], vase: ['Váza', '#186ce0'], gift: ['Dárek', '#e0607e'], stab: ['Stabilizované', '#a5835a']};
+  var EXTRA_TAG = {care: ['Péče', '#219c44'], vase: ['Váza', '#186ce0'], gift: ['Dárek', '#e0607e'], sweet: ['Sladké', '#c2185b'], stab: ['Stabilizované', '#a5835a']};
   var EXTRA_WORD = {care: 'nůžky a vázy', gift: 'dárky', stab: 'stabilizované květiny'};
   var EXTRA_MAX = 12;
   function extraGroup(e) { return e.kind === 'stabilized' ? 'stab' : e.cat === 'darky' ? 'gift' : 'care'; }
@@ -427,13 +427,16 @@
     });
     var hash = hashOf(uid);
     var vases = g.vase.filter(function (v) { return v.fit; }).concat(turn(g.vase.filter(function (v) { return !v.fit; }), hash));
-    // gift order (owner): the gift card, then plush toys, then other gifts, the 3D decor (doplnky, nadobi) last
+    function zip() { var lists = [].slice.call(arguments), out = [], i = 0, more = true; while (more) { more = false; lists.forEach(function (l) { if (l[i]) { out.push(l[i]); more = true; } }); i++; } return out; }
+    // gift order (owner): the gift card, then sweets and plush toys in turn (a small sweet is the easiest add-on),
+    // then other gifts, the 3D decor (doplnky, nadobi) last
     var DECOR = {doplnky: 1, nadobi: 1}, gc = GIFT[500];
     var voucher = gc ? [{uid: gc.e, name: 'Dárková karta NARIN', price: 500, image: gc.img, group: 'gift', tag: EXTRA_TAG.gift}] : [];
-    var gifts = voucher.concat(turn(g.gift.filter(function (x) { return x.sub === 'hracky'; }), hash),
-      turn(g.gift.filter(function (x) { return x.sub !== 'hracky' && !DECOR[x.sub]; }), hash),
+    var sweets = turn(g.gift.filter(function (x) { return x.sub === 'sladkosti'; }), hash);
+    sweets.forEach(function (x) { x.tag = EXTRA_TAG.sweet; });
+    var gifts = voucher.concat(zip(sweets, turn(g.gift.filter(function (x) { return x.sub === 'hracky'; }), hash)),
+      turn(g.gift.filter(function (x) { return x.sub !== 'hracky' && x.sub !== 'sladkosti' && !DECOR[x.sub]; }), hash),
       turn(g.gift.filter(function (x) { return DECOR[x.sub]; }), hash)), stabs = turn(g.stab, hash);
-    function zip() { var lists = [].slice.call(arguments), out = [], i = 0, more = true; while (more) { more = false; lists.forEach(function (l) { if (l[i]) { out.push(l[i]); more = true; } }); i++; } return out; }
     var out;
     if (isStab) out = stabs.concat(gifts, vases.filter(function (v) { return !v.low; }));
     else if (seg === 'gift') {

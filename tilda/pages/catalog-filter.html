@@ -244,7 +244,7 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
         // Christmas strip: first of all strips (lead), dark green with gold, wreaths first, then the Christmas decor of Darky.
         { key: 'vanoce', enabled: true, lead: true, until: '2026-12-27', label: cz('V&#225;noce'), theme: 'xmas', max: 12, colors: true, rank: [/^venec/, /amarylis/], parts: ['358159892734', '993821239224'], caption: cz('V&#283;nce na dve&#345;e a v&#225;no&#269;n&#237; dekorace pro sv&#225;te&#269;n&#237; domov.') },
         { key: 'atelier', enabled: true, label: cz('Ateli&#233;r'), theme: 'atelier', href: '/atelier', parts: ['485654870754', '506105163064'], rank: [/jednocepel|sekator/, /nuzk/, /^(?!.*(kartac|rovnat)).*(kenzan|vaz|vas)/], caption: cz('Pom&#367;cky pro p&#233;&#269;i o kv&#283;tiny a aran&#382;ov&#225;n&#237;.') },
-        { key: 'darky', enabled: true, label: cz('D&#225;rky'), theme: 'gift', href: '/darky', max: 10, colors: true, first: /^V.za /, top: '664721158184', voucher: { uid: '184572483984', price: 500, img: 'https://static.tildacdn.com/tila6561-3962-4436-a666-363835303132/kocka-500.jpg', name: cz('D&#225;rkov&#225; karta NARIN'), descr: cz('Elektronick&#225; nebo plastov&#225;, 500 a&#382; 2 000 K&#269;'), btn: cz('Vybrat kartu') }, parts: ['664721158184', '993821239224', '781578738204', '213343836974', '180608331724', '959356544794'], caption: cz('Mal&#233; radosti ke kytici i bez d&#367;vodu.') },
+        { key: 'darky', enabled: true, label: cz('D&#225;rky'), theme: 'gift', href: '/darky', max: 10, colors: true, first: /^V.za /, top: ['180608331724', '664721158184'], voucher: { uid: '184572483984', price: 500, img: 'https://static.tildacdn.com/tila6561-3962-4436-a666-363835303132/kocka-500.jpg', name: cz('D&#225;rkov&#225; karta NARIN'), descr: cz('Elektronick&#225; nebo plastov&#225;, 500 a&#382; 2 000 K&#269;'), btn: cz('Vybrat kartu') }, parts: ['664721158184', '993821239224', '781578738204', '213343836974', '180608331724', '959356544794'], caption: cz('Mal&#233; radosti ke kytici i bez d&#367;vodu.') },
     ];
     // seasonal tabs and strips switch themselves off on their until day
     (function () {
@@ -253,7 +253,7 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
         TABS = TABS.filter(live);
         EXTRA_STRIPS = EXTRA_STRIPS.filter(live);
     })();
-    var EXTRA_CACHE_KEY = 'narin_extra_strips_v5';
+    var EXTRA_CACHE_KEY = 'narin_extra_strips_v6';
     var EXTRA_MAX_AGE_MS = 30 * 60 * 1000;
     var extraItems = {};
 
@@ -650,10 +650,15 @@ html.narin-cat-on .js-store-grid-cont .t-store__card:not([data-narin-seen]) { di
                     .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.c; });
             }
             // top: products of this part lead the strip (Darky: plush toys before vases and the 3D decor)
+            // top may list several parts (Darky: sweets and plush toys); their cards take turns at the front
             if (tab.top) {
-                var topNames = new Set((extraItems[tab.key] || []).filter(function (it) { return it.part === tab.top; }).map(function (it) { return normalize(it.title); }));
-                var isTop = function (c) { return topNames.has(normalize(c.querySelector('.js-product-name').textContent)); };
-                cards = cards.filter(isTop).concat(cards.filter(function (c) { return !isTop(c); }));
+                var topParts = [].concat(tab.top), partOf = {};
+                (extraItems[tab.key] || []).forEach(function (it) { var k = topParts.indexOf(it.part); if (k >= 0 && !(normalize(it.title) in partOf)) partOf[normalize(it.title)] = k; });
+                var nameOf = function (c) { return normalize(c.querySelector('.js-product-name').textContent); };
+                var lanes = topParts.map(function (_, k) { return cards.filter(function (c) { return partOf[nameOf(c)] === k; }); });
+                var mixed = [];
+                for (var li = 0, more = true; more; li++) { more = false; lanes.forEach(function (l) { if (l[li]) { mixed.push(l[li]); more = true; } }); }
+                cards = mixed.concat(cards.filter(function (c) { return !(nameOf(c) in partOf); }));
             }
             // 3D decor (everything that is neither a toy nor a vase) goes last, so the gifts people buy come first
             if (tab.max) cards = cards.slice(0, tab.voucher && cards.length ? tab.max - 1 : tab.max);
