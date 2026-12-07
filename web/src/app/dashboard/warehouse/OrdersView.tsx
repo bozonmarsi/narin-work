@@ -6,6 +6,7 @@ import { decodeHtmlEntities, formatDateTime } from "@/lib/format";
 import { statusLabel, statusColor, isPickupOrder } from "@/lib/order-status";
 import { NewOrderModal } from "./NewOrderModal";
 import { OrderAssembleModal } from "./OrderAssembleModal";
+import { postcardLines, postcardImage, isPostcardName } from "@/lib/postcard";
 
 const VISIBLE_STATUSES = ["confirmed", "courier_assigned", "assembling", "assembled", "in_transit"];
 const ASSEMBLABLE_STATUSES = ["confirmed", "courier_assigned"];
@@ -21,9 +22,12 @@ type OrderLite = {
   products_text: string | null;
   status: string | null;
   raw_payload: { payment?: { products?: { name?: string; quantity?: number }[] } } | null;
+  postcard_comment: string | null;
+  recipients_name_postcard: string | null;
+  senders_name_postcard: string | null;
 };
 
-type StickerLite = { id: string; product_name: string; category: string | null; unit: string | null; order_unit_size: number; price: number | null };
+type StickerLite = { id: string; product_name: string; category: string | null; unit: string | null; order_unit_size: number; price: number | null; image_url: string | null };
 type RecipeLite = { bouquet_sticker_id: string; ingredient_sticker_id: string; quantity_needed: number };
 
 type OrderItem = { name: string; quantity: number | null };
@@ -125,16 +129,20 @@ function dayHeaderLabel(d: Date): string {
 
 function OrderCard({
   order,
+  stickers,
   onAssemble,
   onMarkDelivered,
 }: {
   order: OrderLite;
+  stickers: StickerLite[];
   onAssemble: (order: OrderLite) => void;
   onMarkDelivered: (id: string) => void;
 }) {
   const canAssemble = ASSEMBLABLE_STATUSES.includes(order.status ?? "");
   const canMarkDelivered = order.status === "assembled" && isPickupOrder(order.delivery_type);
-  const items = orderItems(order);
+  const all = orderItems(order);
+  const cards = postcardLines(all);
+  const items = all.filter((it) => !isPostcardName(it.name));
   const shownItems = items.slice(0, MAX_ITEMS_SHOWN);
   const hiddenCount = items.length - shownItems.length;
 
@@ -187,6 +195,28 @@ function OrderCard({
         <p className="mt-2 text-sm text-zinc-400">Состав не указан</p>
       )}
 
+      {/* Открытка — отдельной плашкой с картинкой: флорист должен видеть, какую открытку
+          взять с полки и что на ней написать, а не искать это в составе. */}
+      {cards.map((c, i) => {
+        const img = postcardImage(c.motif, stickers);
+        return (
+          <div key={i} className="mt-3 flex gap-3 rounded-xl bg-pink-50 dark:bg-pink-500/10 p-2.5">
+            {img && <img src={img} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" />}
+            <div className="min-w-0 text-sm">
+              <p className="font-semibold text-pink-700 dark:text-pink-300">
+                💌 Открытка «{c.motif}»{c.quantity > 1 ? ` × ${c.quantity}` : ""}
+                {c.free && <span className="ml-1.5 rounded-full bg-white/70 px-1.5 py-0.5 text-[11px] font-medium">бесплатно</span>}
+              </p>
+              {order.postcard_comment ? (
+                <p className="mt-0.5 line-clamp-2 whitespace-pre-line text-zinc-700 dark:text-zinc-200">«{order.postcard_comment}»</p>
+              ) : (
+                <p className="mt-0.5 font-medium text-red-600 dark:text-red-400">Текст не указан — позвонить клиенту</p>
+              )}
+            </div>
+          </div>
+        );
+      })}
+
       <p className="mt-2 text-xs text-zinc-400">Кому: {order.recipient_name ?? order.customer_name ?? "—"}</p>
     </div>
   );
@@ -206,10 +236,10 @@ export function OrdersView() {
     const [ordersRes, stickersRes, recipesRes] = await Promise.all([
       supabase
         .from("tilda_orders")
-        .select("id, order_id, customer_name, recipient_name, delivery_date, delivery_slot, delivery_type, products_text, status, raw_payload")
+        .select("id, order_id, customer_name, recipient_name, delivery_date, delivery_slot, delivery_type, products_text, status, raw_payload, postcard_comment, recipients_name_postcard, senders_name_postcard")
         .in("status", VISIBLE_STATUSES)
         .order("delivery_date", { ascending: true }),
-      supabase.from("product_stickers").select("id, product_name, category, unit, order_unit_size, price"),
+      supabase.from("product_stickers").select("id, product_name, category, unit, order_unit_size, price, image_url"),
       supabase.from("product_recipes").select("bouquet_sticker_id, ingredient_sticker_id, quantity_needed"),
     ]);
     setOrders(ordersRes.data ?? []);
@@ -317,7 +347,7 @@ export function OrdersView() {
               </p>
               <div className="space-y-2.5">
                 {g.orders.map((order) => (
-                  <OrderCard key={order.id} order={order} onAssemble={setAssembleOrder} onMarkDelivered={markDelivered} />
+                  <OrderCard key={order.id} order={order} stickers={stickers} onAssemble={setAssembleOrder} onMarkDelivered={markDelivered} />
                 ))}
               </div>
             </div>
@@ -326,7 +356,7 @@ export function OrdersView() {
       ) : (
         <div className="space-y-2.5">
           {visibleOrders.map((order) => (
-            <OrderCard key={order.id} order={order} onAssemble={setAssembleOrder} onMarkDelivered={markDelivered} />
+            <OrderCard key={order.id} order={order} stickers={stickers} onAssemble={setAssembleOrder} onMarkDelivered={markDelivered} />
           ))}
         </div>
       )}

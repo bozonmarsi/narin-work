@@ -55,6 +55,24 @@
 .nc-add { position:absolute; top:108px; right:8px; width:34px; height:34px; border:0; border-radius:50%; background:#fff; color:var(--blue); font-size:21px; line-height:1; box-shadow:0 4px 12px rgba(15,23,42,.18); cursor:pointer; transition:transform .15s, background .2s, color .2s; }
 .nc-add:active { transform:scale(.88); }
 .nc-add.done { background:var(--ok); color:#fff; font-size:16px; }
+.nc-pc { margin:16px -22px 0; padding:16px 0 4px; border-top:8px solid #f6f7f9; }
+.nc-pc-h { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 22px 4px; }
+.nc-pc-h h3 { margin:0; font-size:19px; font-weight:600; letter-spacing:-.02em; }
+.nc-pc-h a { flex:0 0 auto; font-size:14px; color:var(--blue); text-decoration:none; }
+.nc-pc-s { margin:0 22px 10px; font-size:14px; color:var(--ink2); }
+.nc-pc-s b { color:#d6337a; font-weight:600; }
+.nc-pc-bar { height:6px; margin:0 22px 12px; border-radius:6px; background:#fde4ef; overflow:hidden; }
+.nc-pc-bar i { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#f49ac1,#d6337a); transition:width .5s cubic-bezier(.2,.9,.3,1); }
+.nc-pc .nc-rail { gap:10px; }
+.nc-pcc { position:relative; flex:0 0 auto; width:112px; padding:0; border:0; background:none; text-align:left; cursor:pointer; scroll-snap-align:start; font-family:inherit; }
+.nc-pcc img { display:block; width:112px; height:112px; border-radius:16px; object-fit:cover; }
+.nc-pcc span { display:block; margin:6px 2px 0; font-size:12.5px; line-height:1.25; color:var(--ink); }
+.nc-pcc em { position:absolute; top:78px; right:6px; width:28px; height:28px; border-radius:50%; background:#fff; color:#d6337a; font:400 20px/28px 'Rubik',sans-serif; font-style:normal; text-align:center; box-shadow:0 3px 10px rgba(15,23,42,.18); }
+.nc-pcc.done em { background:#0a9a50; color:#fff; font-size:15px; }
+.nc-pc-ok { display:flex; align-items:center; gap:12px; margin:16px 0 0; padding:12px 14px; border-radius:16px; background:#fff0f6; font-size:14.5px; line-height:1.35; color:var(--ink2); }
+.nc-pc-ok img { flex:0 0 52px; width:52px; height:52px; border-radius:12px; object-fit:cover; }
+.nc-pc-ok b { display:block; color:var(--ink); font-weight:600; }
+.nc-pc-ok u { text-decoration:none; color:#d6337a; font-weight:600; }
 .nc-note { margin:16px 0 0; font-size:13.5px; line-height:1.4; color:var(--mut); text-align:center; }
 .nc-foot { flex:0 0 auto; padding:10px 18px calc(12px + env(safe-area-inset-bottom)); background:#fff; box-shadow:0 -10px 24px rgba(15,23,42,.06); }
 .nc-go { display:flex; width:100%; height:60px; align-items:center; justify-content:space-between; padding:0 22px; border:0; border-radius:20px; background:var(--blue); color:#fff; font:600 17px 'Rubik',sans-serif; cursor:pointer; transition:background .2s, transform .15s; }
@@ -154,6 +172,60 @@
     function rank(e) { return fresh && /secateur|scissors|vase|kenzan/.test(e.kind) ? 0 : 1; }
     return list.map(function (e, i) { return [rank(e), i, e]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (r) { return r[2]; }).slice(0, 10);
   }
+  // Postcards (Dárky -> Přání). Every design is a 20 Kč product; from PC_MIN Kč of other goods one of them
+  // becomes the 0 Kč product PC_FREE named "Pohlednice zdarma: <design>", and back again when the cart drops.
+  // The list is built in here, so the block does not depend on the card bundle. First three = the main ones.
+  var PC_FREE = '856055323644', PC_MIN = 900, PC_PRICE = 20;
+  var PC = [{"u":"831974466624","n":"Krása jsi ty","i":"https://static.tildacdn.com/tila6533-3933-4330-b534-303137343835/pohlednice-01.jpg"},{"u":"920212564284","n":"Jsi jedinečná","i":"https://static.tildacdn.com/tila3564-3630-4166-a136-643237313438/pohlednice-08.jpg"},{"u":"876270597394","n":"Láska","i":"https://static.tildacdn.com/tila3661-3165-4039-b332-386563356662/pohlednice-17.jpg"},{"u":"228102075464","n":"Svět je s tebou barevnější","i":"https://static.tildacdn.com/tila3237-3832-4465-b537-623833383163/pohlednice-02.jpg"},{"u":"296915933294","n":"Miluj. Tvoř. Sni.","i":"https://static.tildacdn.com/tila3933-6465-4433-b133-643938643966/pohlednice-03.jpg"},{"u":"943893932194","n":"To nejlepší teprve přijde","i":"https://static.tildacdn.com/tila6639-6331-4761-b438-656236316365/pohlednice-04.jpg"},{"u":"424102869514","n":"Úsměv ti sluší","i":"https://static.tildacdn.com/tila6563-3462-4337-b763-663163343364/pohlednice-05.jpg"},{"u":"539951385844","n":"Ať se tvoje sny stanou skutečností","i":"https://static.tildacdn.com/tila6333-6634-4136-a166-366133396437/pohlednice-06.jpg"},{"u":"825590929184","n":"Láska k sobě nepotřebuje důvod","i":"https://static.tildacdn.com/tila3235-6430-4365-b630-376131666539/pohlednice-07.jpg"},{"u":"792444146804","n":"Tvé sny se splní","i":"https://static.tildacdn.com/tila3032-3564-4132-b036-646336623333/pohlednice-09.jpg"},{"u":"303938094574","n":"Letadlo vzlétá proti větru","i":"https://static.tildacdn.com/tila3262-3564-4533-a432-396265626563/pohlednice-10.jpg"},{"u":"218800230624","n":"Všechno dobře dopadne","i":"https://static.tildacdn.com/tila6232-6366-4337-a631-383834356537/pohlednice-11.jpg"},{"u":"913909005794","n":"Ty to zvládneš","i":"https://static.tildacdn.com/tila6132-6530-4532-a364-363737653363/pohlednice-12.jpg"},{"u":"108483251834","n":"Přeju ti všechno, co je fajn","i":"https://static.tildacdn.com/tila6136-3835-4662-b239-313932666263/pohlednice-13.jpg"},{"u":"315147864604","n":"Všechno nejlepší","i":"https://static.tildacdn.com/tila6331-6164-4336-a634-393466653036/pohlednice-14.jpg"},{"u":"747728979144","n":"To je pro tebe","i":"https://static.tildacdn.com/tila3834-6335-4432-a365-623562313739/pohlednice-15.jpg"},{"u":"739261530534","n":"Jaké štěstí, že tě mám","i":"https://static.tildacdn.com/tila6130-3535-4563-b764-656463616437/pohlednice-16.jpg"},{"u":"613178721264","n":"S tebou jsem doma","i":"https://static.tildacdn.com/tila6636-3966-4432-b539-666635646430/pohlednice-18.jpg"},{"u":"914806272174","n":"Zlato, poslouchej svoje srdce","i":"https://static.tildacdn.com/tila6130-3362-4030-b230-623039323234/pohlednice-19.jpg"},{"u":"416292319164","n":"S tebou mi v duši svítí slunce","i":"https://static.tildacdn.com/tila3465-3162-4766-b863-393332643065/pohlednice-20.jpg"},{"u":"224366372614","n":"Miluju tě moc","i":"https://static.tildacdn.com/tila3436-6638-4830-b439-373561383763/pohlednice-21.jpg"},{"u":"991930551074","n":"Zař tak, jak to umíš jen ty","i":"https://static.tildacdn.com/tila6131-6130-4536-b234-646234643635/pohlednice-22.jpg"}];
+  function isPC(p) { return /^pohlednice/i.test(String(p.name || '')); }
+  function isFreePC(p) { return String(p.uid) === PC_FREE; }
+  function pcMotif(p) { return String(p.name).replace(/^pohlednice\s*/i, '').replace(/^zdarma\s*[:\-–]?\s*/i, '').trim(); }
+  function pcBase() { return items().filter(function (p) { return !isPC(p) && !isCard(p); }).reduce(function (a, p) { return a + (Number(p.amount) || p.price * p.quantity); }, 0); }
+  function pcByName(m) { m = norm(m); return PC.filter(function (c) { return norm(c.n) === m; })[0]; }
+  function pcSync() { if (pcFix()) { save(); return true; } return false; }
+  function pcFix() {
+    if (!window.tcart || !window.tcart.products) return false;
+    var list = window.tcart.products, base = pcBase(), changed = false, i;
+    var free = items().filter(isFreePC), paid = items().filter(function (p) { return isPC(p) && !isFreePC(p); });
+    if (base >= PC_MIN && !free.length && paid.length) {
+      var p = paid[0], m = pcMotif(p);
+      if (p.quantity > 1) { p.quantity -= 1; p.amount = p.price * p.quantity; } else list.splice(list.indexOf(p), 1);
+      list.push({name: 'Pohlednice zdarma: ' + m, price: 0, amount: 0, quantity: 1, uid: PC_FREE, img: p.img || '', options: [{option: 'Motiv', variant: m, price: 0}]});
+      changed = true;
+    } else if (base < PC_MIN && free.length) {
+      free.forEach(function (f) {
+        var c = pcByName(pcMotif(f));
+        list.splice(list.indexOf(f), 1);
+        var same = c && list.filter(function (x) { return x && String(x.uid) === c.u && x.deleted !== 'yes'; })[0];
+        if (same) { same.quantity += 1; same.amount = same.price * same.quantity; }
+        else if (c) list.push({name: 'Pohlednice ' + c.n, price: PC_PRICE, amount: PC_PRICE, quantity: 1, uid: c.u, img: c.i});
+      });
+      changed = true;
+    }
+    for (i = 0; i < list.length; i++) if (list[i] && isFreePC(list[i]) && list[i].quantity > 1) { list[i].quantity = 1; list[i].amount = 0; changed = true; }
+    return changed;
+  }
+  function addPC(uid, btn) {
+    var c = PC.filter(function (x) { return x.u === uid; })[0]; if (!c || !window.tcart__addProduct) return;
+    if (btn) btn.classList.add('done');
+    window.tcart__addProduct({name: 'Pohlednice ' + c.n, price: PC_PRICE, amount: PC_PRICE, quantity: 1, count: 1, uid: c.u, img: c.i});
+    setTimeout(function () { pcSync(); draw(); drawBar(); }, 420);
+  }
+  function pcHtml() {
+    if (onlyEV() || !items().some(function (p) { return !isPC(p) && !isCard(p); })) return '';
+    var base = pcBase(), left = Math.max(0, PC_MIN - base), mine = items().filter(isPC);
+    if (mine.length) {
+      var f = mine.filter(isFreePC)[0], c = pcByName(pcMotif(mine[0]));
+      return '<div class="nc-pc-ok">' + (c ? '<img src="' + esc(c.i) + '" alt="">' : '') + '<div><b>Pohlednice „' + esc(pcMotif(mine[0])) + '“' + (f ? ' · <u>zdarma</u>' : '') + '</b>'
+        + 'Text vám napíšeme ručně, vyplníte ho v dalším kroku.' + (!f && left > 0 ? ' Ještě ' + czk(left) + ' a bude zdarma.' : '') + '</div></div>';
+    }
+    return '<div class="nc-pc"><div class="nc-pc-h"><h3>💌 Nezapomeňte na pohlednici</h3><a href="/darky#ndp-prani">Všech ' + PC.length + ' →</a></div>'
+      + '<p class="nc-pc-s">' + (left ? 'Vlastní vzkaz ručně napsaný za ' + PC_PRICE + ' Kč · ještě <b>' + czk(left) + '</b> a je zdarma' : 'K této objednávce máte pohlednici <b>zdarma</b>, vyberte si') + '</p>'
+      + (left ? '<div class="nc-pc-bar"><i style="width:' + Math.min(100, Math.round(base / PC_MIN * 100)) + '%"></i></div>' : '')
+      + '<div class="nc-rail">' + PC.map(function (c) {
+        return '<button type="button" class="nc-pcc" data-pc="' + esc(c.u) + '"><img src="' + esc(c.i) + '" alt="" loading="lazy"><em>+</em><span>' + esc(c.n) + '</span></button>';
+      }).join('') + '</div></div>';
+  }
   function whenText() {
     var c = null, av = {}, sp = {}, worst = 0;
     try { c = JSON.parse(localStorage.getItem('narin_catalog_v2') || 'null'); } catch (e) {}
@@ -165,6 +237,7 @@
     return worst === 0 ? {t: 'Doručíme dnes', later: false} : worst === 1 ? {t: 'Doručíme zítra', later: true} : {t: 'Na objednávku, termín vyberete dále', later: true};
   }
   function save() {
+    pcFix();
     saved = Date.now();
     try {
       window.tcart__updateTotalProductsinCartObj();
@@ -219,6 +292,7 @@
       html = '<div class="nc-empty">Košík je zatím prázdný.<button type="button" data-close>Vybrat květiny</button></div>';
     } else {
       list.forEach(function (p, i) { if (p && p.quantity > 0 && p.deleted !== 'yes') html += itemHtml(p, i, off, n++); });
+      html += pcHtml();
       if (more.length && !onlyEV()) html += '<div class="nc-more"><h3>Hodí se k tomu</h3><div class="nc-rail">' + more.map(function (e) {
         return '<div class="nc-sm" data-open="' + esc(e.uid) + '"><img src="' + esc(e.img) + '" alt="" loading="lazy"><p>' + esc(splitColor(e.n).base) + '</p><b>' + czk(e.pr) + '</b><button type="button" class="nc-add" data-add="' + esc(e.uid) + '" aria-label="Přidat">+</button></div>';
       }).join('') + '</div></div>';
@@ -245,7 +319,7 @@
   function open() {
     build();
     if (window.tcart__syncProductsObject__LStoObj) try { window.tcart__syncProductsObject__LStoObj(); } catch (e) {}
-    draw(true); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; drawBar();
+    pcSync(); draw(true); ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; drawBar();
   }
   function close() {
     if (!ov) return;
@@ -254,6 +328,7 @@
   // The same daisy on the same blue as the loader of /payment: the circle grows from the button and the loader takes over.
   var DAISY = 'M467.736 299L492.726 310.02L501.566 285.34C531.546 236.4 556.706 184.31 586.576 135.35C600.936 111.82 618.026 92.6603 644.976 83.7503C699.496 65.7203 704.256 109.11 725.576 146.69C735.956 164.98 748.206 178.57 763.216 193.05C782.436 211.58 812.766 228.74 805.026 259.81C797.346 290.64 775.026 311.55 746.416 323.2C692.876 345.02 629.956 356.39 575.496 377.28C568.026 379.77 559.876 379.59 552.266 381.05C551.096 381.27 550.456 381.45 549.776 382.51L556.316 407.09C564.576 405.6 572.296 401.97 580.506 400.3C639.646 388.29 700.856 384.29 760.186 372.98C787.796 367.68 845.276 391.03 848.616 421.63C851.106 444.5 821.976 490.88 816.196 517.99C810.416 545.09 814.586 578.04 807.256 603.05C796.506 639.71 736.686 639.22 709.046 623.21C659.116 587.11 602.106 554.25 553.816 516.44C548.206 512.05 541.376 503.48 536.266 499.97C535.386 499.37 534.876 498.48 533.716 499.45L517.746 520C527.846 525.7 537.116 532.8 545.756 540.5C583.006 573.75 622.806 611.77 658.266 646.99C685.906 674.44 703.526 700.14 699.726 741.5C696.186 780.05 637.306 780.04 608.066 791.84C579.816 803.23 561.606 823.13 536.416 837.19C513.166 850.18 500.786 847.48 480.736 830.53C441.716 797.55 447.326 751.81 443.736 705.53C440.956 669.72 436.196 632.15 434.756 596.51C434.206 582.95 435.306 569.54 435.736 556.02C426.806 558.2 417.746 556.48 408.746 556.02C410.216 568.09 411.206 580.31 410.736 592.5C408.796 641.92 403.066 694.05 398.756 743.52C395.386 782.21 392.996 811.86 359.666 837.43C338.356 853.77 328.286 851.91 306.436 837.83C280.526 821.13 263.716 801.76 233.276 789.99C209.976 780.98 158.996 774.82 150.696 748.57C141.716 720.18 152.426 683.56 172.236 662C216.346 621.93 258.136 576.74 302.736 537.5C311.186 530.06 321.056 524.44 329.706 517.41L312.386 497.09C304.616 503.99 297.376 511.55 289.066 517.84C248.356 548.63 200.366 581.06 157.666 609.44C127.976 629.17 102.956 640.47 66.3364 630.95C24.4864 620.07 34.6764 584.22 32.7964 549.49C30.5964 508.79 17.8464 488.88 5.73642 452.55C-3.28358 425.49 -3.53358 414.09 18.7364 394.52C43.0064 373.19 68.9364 370.66 100.106 374.18C155.266 380.4 211.606 393.74 266.956 400.33L292.236 408.05L298.756 381.03C286.766 380.32 275.436 377.47 263.986 374.29C224.626 363.36 184.566 349.2 145.516 336.76C117.336 327.78 87.6764 322.59 65.1064 301.67C51.6064 289.16 32.6364 258.55 38.0364 239.8C44.1364 218.64 89.6764 189.52 105.736 169.5C123.916 146.82 134.866 112.53 153.246 93.0103C178.976 65.6703 232.786 93.7103 250.176 120.1C279.256 173.43 314.466 226.36 341.926 280.35C346.916 290.16 350.296 300.52 354.716 310.56L378.746 300C375.676 290.62 369.336 282.86 365.286 273.98C340.246 219.15 323.106 156.9 299.036 101.23C289.886 72.8603 293.266 40.6203 309.926 15.6903C328.306 -11.7997 365.056 4.27025 391.566 8.70025C409.846 11.7503 424.626 12.9103 443.236 11.0003C472.336 8.02025 515.166 -9.98975 535.156 18.1003C557.446 49.4303 554.876 81.6702 542.516 116.28C523.226 170.29 499.326 222.88 480.246 277.01L467.746 298.99L467.736 299Z';
   function go(btn) {
+    pcSync();
     try { window.tcart__saveLocalObj(); } catch (e) {}
     var r = btn.getBoundingClientRect(), tr = document.createElement('div');
     tr.className = 'nc-tr';
@@ -311,6 +386,7 @@
     if (e.target.classList.contains('nc-dim') || e.target.closest('[data-close]')) return close();
     if ((b = e.target.closest('[data-go]'))) return go(b);
     if (e.target.closest('[data-undo]')) return undo();
+    if ((b = e.target.closest('[data-pc]'))) return addPC(b.getAttribute('data-pc'), b);
     if ((b = e.target.closest('[data-add]'))) return addExtra(b.getAttribute('data-add'));
     if ((b = e.target.closest('[data-open]'))) { if (window.narinProduct) window.narinProduct.open(b.getAttribute('data-open')); return; }
     var row = e.target.closest('.nc-sw'); if (!row) return;
@@ -357,7 +433,7 @@
     window.tcart__openCart = function () { open(); }; window.tcart__openCart.narin = 1;
     if (window.tcart__saveLocalObj && !window.tcart__saveLocalObj.narin) {
       var orig = window.tcart__saveLocalObj;
-      window.tcart__saveLocalObj = function () { var r = orig.apply(this, arguments); setTimeout(function () { drawBar(); if (ov && ov.classList.contains('on') && Date.now() - saved > 300) draw(); }, 60); return r; };
+      window.tcart__saveLocalObj = function () { var r = orig.apply(this, arguments); setTimeout(function () { if (Date.now() - saved > 300 && pcSync()) return; drawBar(); if (ov && ov.classList.contains('on') && Date.now() - saved > 300) draw(); }, 60); return r; };
       window.tcart__saveLocalObj.narin = 1;
     }
   }

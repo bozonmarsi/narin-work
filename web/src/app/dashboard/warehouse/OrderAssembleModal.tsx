@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useDashboard } from "../layout";
 import { decodeHtmlEntities } from "@/lib/format";
 import { Modal } from "./Modal";
+import { postcardLines, postcardImage, isPostcardName } from "@/lib/postcard";
 
 export type OrderLite = {
   id: string;
@@ -13,9 +14,12 @@ export type OrderLite = {
   recipient_name: string | null;
   products_text: string | null;
   raw_payload: { payment?: { products?: { name?: string; quantity?: number; portion?: string | number | null }[] } } | null;
+  postcard_comment?: string | null;
+  recipients_name_postcard?: string | null;
+  senders_name_postcard?: string | null;
 };
 
-type StickerLite = { id: string; product_name: string; category: string | null; unit: string | null; order_unit_size: number };
+type StickerLite = { id: string; product_name: string; category: string | null; unit: string | null; order_unit_size: number; image_url?: string | null };
 type RecipeLite = { bouquet_sticker_id: string; ingredient_sticker_id: string; quantity_needed: number };
 type BatchLite = { id: string; product_sticker_id: string; remaining: number; purchase_date: string };
 type BatchAlloc = { batchId: string; available: number; purchaseDate: string; take: string };
@@ -74,9 +78,11 @@ export function OrderAssembleModal({
   const [planLoading, setPlanLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cardDone, setCardDone] = useState(false);
 
   const rawMaterials = stickers.filter((s) => s.category === "ohapka");
   const items = parseLineItems(order);
+  const cards = postcardLines(items);
 
   function findSticker(rawName: string, decodedName: string) {
     return stickers.find((s) => s.product_name === rawName) ?? stickers.find((s) => decodeHtmlEntities(s.product_name) === decodedName);
@@ -88,6 +94,7 @@ export function OrderAssembleModal({
       const needMap = new Map<string, number>();
 
       for (const item of items) {
+        if (isPostcardName(item.name)) continue; // открытка — не цветы, у неё своя плашка ниже
         const sticker = findSticker(item.rawName, item.name);
         if (!sticker) {
           noRecipeItems.push({ name: item.name, qty: item.quantity });
@@ -305,11 +312,42 @@ export function OrderAssembleModal({
               </div>
             ))}
 
+            {cards.length > 0 && (
+              <div className="rounded-2xl border-2 border-pink-200 dark:border-pink-500/40 bg-pink-50/60 dark:bg-pink-500/10 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-pink-600 dark:text-pink-300">Открытка</p>
+                {cards.map((c, i) => {
+                  const img = postcardImage(c.motif, stickers);
+                  return (
+                    <div key={i} className="mt-2 flex items-center gap-4">
+                      {img && <img src={img} alt="" className="h-32 w-32 shrink-0 rounded-xl object-cover" />}
+                      <div className="text-sm">
+                        <p className="text-base font-semibold">«{c.motif}»{c.quantity > 1 ? ` × ${c.quantity}` : ""}</p>
+                        <p className="text-zinc-500">{c.free ? "Бесплатная (заказ от 900 Kč)" : "Платная, 20 Kč"}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+                <div className="mt-3 space-y-1.5 rounded-xl bg-white dark:bg-zinc-900 p-3 text-sm">
+                  <p><span className="text-zinc-400">Кому: </span>{order.recipients_name_postcard || "—"}</p>
+                  <p><span className="text-zinc-400">Подпись: </span>{/anonym/i.test(order.senders_name_postcard ?? "") ? "анонимно, без имени" : order.customer_name || "имя заказчика"}</p>
+                  {order.postcard_comment ? (
+                    <p className="whitespace-pre-line pt-1 text-[15px] leading-snug text-zinc-900 dark:text-zinc-50">{order.postcard_comment}</p>
+                  ) : (
+                    <p className="pt-1 font-medium text-red-600 dark:text-red-400">Текст не указан — уточнить у клиента перед сборкой</p>
+                  )}
+                </div>
+                <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+                  <input type="checkbox" checked={cardDone} onChange={(e) => setCardDone(e.target.checked)} className="h-5 w-5 accent-pink-600" />
+                  Открытка подписана и вложена
+                </label>
+              </div>
+            )}
+
             {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
             <button
               onClick={confirm}
-              disabled={confirming}
+              disabled={confirming || (cards.length > 0 && !cardDone)}
               className="w-full rounded-xl bg-accent py-3 text-sm font-semibold text-white disabled:opacity-40"
             >
               {confirming ? "Списываем…" : "Подтвердить сборку"}

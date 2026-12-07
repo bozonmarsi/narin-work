@@ -371,9 +371,11 @@
     ['touchend', 'touchcancel'].forEach(function (ev) { rail.addEventListener(ev, function () { hold = false; later(); }, {passive: true}); });
   }
 
-  var EXTRA_TAG = {care: ['Péče', '#219c44'], vase: ['Váza', '#186ce0'], gift: ['Dárek', '#e0607e'], sweet: ['Sladké', '#c2185b'], stab: ['Stabilizované', '#a5835a']};
+  var EXTRA_TAG = {care: ['Péče', '#219c44'], vase: ['Váza', '#186ce0'], gift: ['Dárek', '#e0607e'], sweet: ['Sladké', '#c2185b'], card: ['Pohlednice', '#d6337a'], stab: ['Stabilizované', '#a5835a']};
   var EXTRA_WORD = {care: 'nůžky a vázy', gift: 'dárky', stab: 'stabilizované květiny'};
   var EXTRA_MAX = 12;
+  var PC_MAIN = ["831974466624", "920212564284", "876270597394"];   // Pohlednice Krása jsi ty, Jsi jedinečná, Láska
+  function pcInCart() { return ((window.tcart && window.tcart.products) || []).some(function (p) { return p && p.deleted !== 'yes' && /^pohlednice/i.test(String(p.name || '')); }); }
   function extraGroup(e) { return e.kind === 'stabilized' ? 'stab' : e.cat === 'darky' ? 'gift' : 'care'; }
   function hashOf(s) { var h = 0, i; s = String(s); for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function turn(list, n) { n = list.length ? n % list.length : 0; return list.slice(n).concat(list.slice(0, n)); }
@@ -405,12 +407,13 @@
     var p = bundle && bundle.p[uid];
     var seg = isStab ? 'mixed' : segmentFor(cardData && cardData.name, p && p.r);
     lastSeg = seg;
-    var g = {tool: [], other: [], vase: [], kenzan: [], kcare: [], gift: [], stab: []};
+    var g = {tool: [], other: [], vase: [], kenzan: [], kcare: [], gift: [], stab: [], card: []};
     if (!cat) return [];   // availability first: a hidden item must not flash in the rail
     ((bundle && bundle.x) || []).forEach(function (e) {
       if (e.uid === uid) return;
       if (cat.un.has(norm(e.n))) return;   // hidden on the site or out of stock
-      if (e.kind === 'postcard') return;   // the plain postcard is offered free in the cart
+      // postcards: only the main designs, and none when the cart already has one (the cart drawer offers all of them)
+      if (e.kind === 'postcard') { if (PC_MAIN.indexOf(String(e.uid)) < 0 || pcInCart()) return; }
       var sp = splitColor(e.n);
       if (sp.word) {   // one card per product, its colours are chosen in its own popup
         if (shown[sp.base] || sp.base === self) return;
@@ -422,6 +425,7 @@
       else if (e.kind === 'kenzan_care') g.kcare.push(it);
       else if (e.kind === 'vase' || e.kind === 'vase_low') { it.tag = EXTRA_TAG.vase; it.fit = low && e.kind === 'vase_low'; it.low = e.kind === 'vase_low'; g.vase.push(it); }
       else if (e.kind === 'stabilized') { it.group = 'stab'; it.tag = EXTRA_TAG.stab; g.stab.push(it); }
+      else if (e.kind === 'postcard') { it.group = 'gift'; it.tag = EXTRA_TAG.card; g.card.push(it); }
       else if (e.cat === 'darky') { it.group = 'gift'; it.tag = EXTRA_TAG.gift; g.gift.push(it); }
       else g.other.push(it);
     });
@@ -434,7 +438,12 @@
     var voucher = gc ? [{uid: gc.e, name: 'Dárková karta NARIN', price: 500, image: gc.img, group: 'gift', tag: EXTRA_TAG.gift}] : [];
     var sweets = turn(g.gift.filter(function (x) { return x.sub === 'sladkosti'; }), hash);
     sweets.forEach(function (x) { x.tag = EXTRA_TAG.sweet; });
-    var gifts = voucher.concat(zip(sweets, turn(g.gift.filter(function (x) { return x.sub === 'hracky'; }), hash)),
+    // one main postcard after every two sweets/toys, in the fixed order (the best one first)
+    var cards = g.card.sort(function (a, b) { return PC_MAIN.indexOf(String(a.uid)) - PC_MAIN.indexOf(String(b.uid)); });
+    var small = zip(sweets, turn(g.gift.filter(function (x) { return x.sub === 'hracky'; }), hash)), withCards = [];
+    small.forEach(function (x, i) { if (i % 2 === 0 && cards.length) withCards.push(cards.shift()); withCards.push(x); });
+    withCards = withCards.concat(cards);
+    var gifts = voucher.concat(withCards,
       turn(g.gift.filter(function (x) { return x.sub !== 'hracky' && x.sub !== 'sladkosti' && !DECOR[x.sub]; }), hash),
       turn(g.gift.filter(function (x) { return DECOR[x.sub]; }), hash)), stabs = turn(g.stab, hash);
     var out;
