@@ -233,7 +233,7 @@
     (c.data.available || []).forEach(function (n) { av[norm(n)] = 1; });
     (c.data.special || []).forEach(function (n) { sp[norm(n)] = 1; });
     if (onlyEV()) return {t: 'Pošleme e-mailem po zaplacení', later: false};
-    items().forEach(function (p) { if (isCard(p)) return; var n = norm(p.name); worst = Math.max(worst, sp[n] ? 2 : av[n] ? 0 : 1); });
+    items().forEach(function (p) { if (isCard(p) || isPC(p)) return; var n = norm(p.name); worst = Math.max(worst, sp[n] ? 2 : av[n] ? 0 : 1); });
     return worst === 0 ? {t: 'Doručíme dnes', later: false} : worst === 1 ? {t: 'Doručíme zítra', later: true} : {t: 'Na objednávku, termín vyberete dále', later: true};
   }
   function save() {
