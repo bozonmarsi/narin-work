@@ -111,13 +111,25 @@ def build(pages, stem, topdf):
             pathlib.Path(q).unlink()
 
 
+def label_white(x, y, style, seed, hat=False):
+    """White sticker: blue logo, 'Květiny · Dárky · Rostliny' right under it; hat=True adds the Santa hat on the I."""
+    out = [label_everyday(x, y, ("#FFFFFF", BLUE, BLUE, None), seed)]
+    if hat:
+        lx, ly = x + (LW - LOGO_W) / 2, y + 3.0
+        hx, hy = lx + 0.7257 * LOGO_W, ly + 44 / 317 * LOGO_H + 0.25
+        out.append(f'<g transform="translate({hx:.3f} {hy:.3f}) scale({1 / PT:.5f})">{santa_hat(0, 0, s=0.45, rot=6)}</g>')
+    return "".join(out)
+
+
 def main():
     topdf = sys.argv[1] if len(sys.argv) > 1 else None
-    xmas = [sheet(lambda i, j: (i + j) % 4)] + [sheet(lambda i, j, k=k: k) for k in range(4)]
-    build(xmas, "nalepky", topdf)
-    every = ([sheet(lambda i, j: (i + j) % 4, EVERYDAY, label_everyday)]
-             + [sheet(lambda i, j, k=k: k, EVERYDAY, label_everyday) for k in range(4)])
-    build(every, "nalepky-bezne", topdf)
+    white = sheet(lambda i, j: 0, [None], lambda x, y, st, sd: label_white(x, y, st, sd))
+    xmas = sheet(lambda i, j: 0, [None], lambda x, y, st, sd: label_white(x, y, st, sd, hat=True))
+    for stem, svg, name in (("bile", white, "NARIN-nalepky-bile-A4.pdf"), ("bile-vanoce", xmas, "NARIN-nalepky-bile-vanoce-A4.pdf")):
+        p = HERE / f"nalepky-{stem}.svg"
+        p.write_text(svg, encoding="utf-8")
+        if topdf:
+            subprocess.run(["node", topdf, str(p.resolve()), str((HERE / name).resolve()), "210", "297"], check=True)
     print("ok")
 
 
