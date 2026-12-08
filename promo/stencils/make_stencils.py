@@ -1,55 +1,158 @@
-"""Printable colourless stencils (A4) of the Christmas star shapes, for the shop's customers to download, cut out
-and trace onto coloured paper. Shapes are traced from zdroj-hvezdy.jpg into vector outlines; the NARIN logo on top,
-a short Czech how-to, the web address at the bottom.
-Run: python make_stencils.py -> NARIN-vanocni-sablony-A4.svg (then PDF via topdf.js, 210 x 297)."""
+"""Printable colourless Christmas stencils (A4, 4 pages) after the shop's star sticker sheet (zdroj-hvezdy.jpg).
+Every shape is drawn as clean geometry (not traced), so all edges are perfectly straight or smooth, and sized to be
+easy to cut: big stars 2 per row, medium 3 per row, shooting stars, icicles and small garland stars.
+Each shape sits in its own cell, separated by fine dotted lines. NARIN logo + page title on top, web address below.
+Run: python make_stencils.py -> sablony-1..4.svg + NARIN-vanocni-sablony-A4.pdf (needs node + topdf.js path as arg)."""
+import math
 import pathlib
+import subprocess
 import sys
-
-import cv2
-import numpy as np
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "cards"))
 import make_cards as MC                                      # noqa: E402  (logo, shaped outlined text)
 
 W, H = 210.0, 297.0
-INK, BLUE = "#2B2B2B", "#336AD9"
+INK, BLUE, GUIDE = "#222222", "#336AD9", "#B8B8B8"
+LINE = 0.5
+TOP, BOTTOM, SIDE = 40.0, 16.0, 10.0
 
 
-def shapes():
-    im = cv2.imread(str(HERE / "zdroj-hvezdy.jpg")).astype(int)
-    m = (((255 - im).sum(axis=2)) > 40).astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    m = cv2.resize(m, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)        # smooth the JPEG edge
-    m = ((cv2.GaussianBlur(m, (0, 0), 3.5) > 127) * 255).astype(np.uint8)
-    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    cs = [cv2.approxPolyDP(c, 4.5, True)[:, 0, :].astype(float) / 3 for c in cs if cv2.contourArea(c) > 3600]
-    pts = np.vstack(cs)
-    return cs, pts.min(axis=0), pts.max(axis=0)
+def poly(pts):
+    return "M" + " L".join(f"{x:.3f} {y:.3f}" for x, y in pts) + "Z"
+
+
+def star(cx, cy, R, n, inner, rot=0.0):
+    """Regular star: n points, outer radius R, inner radius inner*R; first point straight up."""
+    pts = []
+    for i in range(2 * n):
+        r = R if i % 2 == 0 else R * inner
+        a = math.radians(rot) + math.pi * i / n - math.pi / 2
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return poly(pts)
+
+
+def star_alt(cx, cy, R, n, short, inner, rot=0.0):
+    """Star with n long rays and n short rays in between (compass-rose style)."""
+    pts = []
+    for i in range(4 * n):
+        k = i % 4
+        r = R if k == 0 else (short * R if k == 2 else inner * R)
+        a = math.radians(rot) + 2 * math.pi * i / (4 * n) - math.pi / 2
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return poly(pts)
+
+
+def shooting(cx, cy, s):
+    """Shooting star: an 8-point star at the top right and a smooth curved tail tapering to a rounded end.
+    (cx, cy) = centre of the cell, s = scale (1 ~ 60 mm tall)."""
+    sx, sy = cx + 14 * s, cy - 18 * s                         # star centre
+    head = star(sx, sy, 11 * s, 8, 0.5, 10)
+    # tail: two curves from the star down-left, width 7 -> 2.5, rounded end
+    a0, a1 = (sx - 4 * s, sy + 3.5 * s), (sx + 2.5 * s, sy + 5 * s)
+    e0, e1 = (cx - 19 * s, cy + 27 * s), (cx - 15 * s, cy + 28.5 * s)
+    tail = (f"M{a0[0]:.3f} {a0[1]:.3f} C{cx - 8 * s:.3f} {cy - 6 * s:.3f} {cx - 17 * s:.3f} {cy + 8 * s:.3f} {e0[0]:.3f} {e0[1]:.3f} "
+            f"A{2.2 * s:.3f} {2.2 * s:.3f} 0 0 0 {e1[0]:.3f} {e1[1]:.3f} "
+            f"C{cx - 11 * s:.3f} {cy + 12 * s:.3f} {cx - 4 * s:.3f} {cy + 1 * s:.3f} {a1[0]:.3f} {a1[1]:.3f}Z")
+    return [tail, head]
+
+
+def icicle(cx, top, length, width):
+    """Long tapering drop: pointed top, rounded bottom."""
+    b = top + length
+    r = width / 2
+    return (f"M{cx:.3f} {top:.3f} C{cx + r * 0.35:.3f} {top + length * 0.35:.3f} {cx + r:.3f} {top + length * 0.6:.3f} {cx + r:.3f} {b - r:.3f} "
+            f"A{r:.3f} {r:.3f} 0 0 1 {cx - r:.3f} {b - r:.3f} "
+            f"C{cx - r:.3f} {top + length * 0.6:.3f} {cx - r * 0.35:.3f} {top + length * 0.35:.3f} {cx:.3f} {top:.3f}Z")
+
+
+def grid(cols, rows, x0=SIDE, y0=TOP, x1=W - SIDE, y1=H - BOTTOM):
+    cw, ch = (x1 - x0) / cols, (y1 - y0) / rows
+    cells = [(x0 + cw * (i + 0.5), y0 + ch * (j + 0.5)) for j in range(rows) for i in range(cols)]
+    lines = [f"M{x0 + cw * i:.2f} {y0:.2f} V{y1:.2f}" for i in range(1, cols)]
+    lines += [f"M{x0:.2f} {y0 + ch * j:.2f} H{x1:.2f}" for j in range(1, rows)]
+    return cells, cw, ch, lines
+
+
+def page(title, subtitle, shapes, guides):
+    body = [f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>']
+    if guides:
+        body.append(f'<path d="{" ".join(guides)}" fill="none" stroke="{GUIDE}" stroke-width="0.3" stroke-dasharray="0.6 1.6" stroke-linecap="round"/>')
+    # each shape its own white-filled path: where shapes overlap (shooting star head over its tail) the hidden
+    # part of the outline disappears and only the outer cutting line is left
+    for d in shapes:
+        body.append(f'<path d="{d}" fill="#FFFFFF" stroke="{INK}" stroke-width="{LINE}" stroke-linejoin="miter" stroke-miterlimit="10"/>')
+    lw = 34
+    body.append(MC.logo(SIDE + 2, 11, lw, BLUE))
+    t, _ = MC.text(title, "Fraunces-SoftItalic.ttf", 7.5, W - SIDE - 2, 19.5, INK, "end")
+    body.append(t)
+    t, _ = MC.text(subtitle, "HankenGrotesk-Regular.ttf", 3.0, W - SIDE - 2, 26, INK, "end", 0.01)
+    body.append(t)
+    body.append(f'<path d="M{SIDE} 33 H{W - SIDE}" stroke="{BLUE}" stroke-width="0.3"/>')
+    t, _ = MC.text("vezminarin.cz  ·  Veselé Vánoce přeje NARIN", "HankenGrotesk-Medium.ttf", 3.0, W / 2, H - 7, BLUE, "middle", 0.04)
+    body.append(t)
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" '
+            f'viewBox="0 0 {W} {H}"><title>NARIN – vánoční šablony</title>{"".join(body)}</svg>\n')
+
+
+HOW = "Vytiskni, vystřihni a obkresli na barevný papír."
+
+
+def pages():
+    out = []
+    # 1 – big stars, 2 x 2, ~85 mm
+    cells, cw, ch, g = grid(2, 2)
+    R = min(cw, ch) / 2 - 5
+    big = [star_alt(*cells[0], R, 4, 0.55, 0.2),              # north star: 4 long, 4 short rays
+           star(*cells[1], R, 5, 0.45, -6),                   # classic five-point
+           star_alt(*cells[2], R, 4, 0.72, 0.26, 22.5),       # eight rays, alternating
+           star_alt(*cells[3], R, 6, 0.62, 0.2)]              # twelve rays
+    out.append(page("Velké hvězdy", HOW, big, g))
+    # 2 – medium stars and suns, 2 x 3
+    cells, cw, ch, g = grid(2, 3)
+    R = min(cw, ch) / 2 - 5
+    med = [star(*cells[0], R, 8, 0.45), star(*cells[1], R, 9, 0.68), star(*cells[2], R, 10, 0.72),
+           star(*cells[3], R, 12, 0.62), star(*cells[4], R, 30, 0.84), star(*cells[5], R, 20, 0.8)]
+    out.append(page("Hvězdy a sluníčka", HOW, med, g))
+    # 3 – shooting stars (2 x 2) and a row of icicles
+    cells, cw, ch, g = grid(2, 2, y1=H - BOTTOM - 70)
+    sh = []
+    for c in cells:
+        sh += shooting(*c, min(cw, ch) / 66)
+    y_ice = H - BOTTOM - 64
+    g.append(f"M{SIDE:.2f} {y_ice - 4:.2f} H{W - SIDE:.2f}")
+    n = 6
+    step = (W - 2 * SIDE) / n
+    for i in range(n):
+        sh.append(icicle(SIDE + step * (i + 0.5), y_ice, 58 - (i % 2) * 10, 9))
+    out.append(page("Padající hvězdy a rampouchy", HOW, sh, g))
+    # 4 – small stars for a garland, 4 x 5
+    cells, cw, ch, g = grid(4, 5)
+    R = min(cw, ch) / 2 - 4
+    kinds = [lambda c: star(*c, R, 8, 0.5), lambda c: star(*c, R, 6, 0.55), lambda c: star(*c, R, 5, 0.45),
+             lambda c: star(*c, R, 9, 0.7), lambda c: star(*c, R, 16, 0.78)]
+    small = [kinds[(i + i // 4) % len(kinds)](c) for i, c in enumerate(cells)]
+    out.append(page("Hvězdičky na girlandu", HOW + " Navlékni na provázek.", small, g))
+    return out
 
 
 def main():
-    cs, lo, hi = shapes()
-    top, bottom, side = 44.0, 20.0, 12.0
-    k = min((W - 2 * side) / (hi[0] - lo[0]), (H - top - bottom) / (hi[1] - lo[1]))
-    ox = (W - (hi[0] - lo[0]) * k) / 2 - lo[0] * k
-    oy = top - lo[1] * k
-    d = " ".join("M" + " L".join(f"{x * k + ox:.2f} {y * k + oy:.2f}" for x, y in c) + "Z" for c in cs)
-    body = [f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>',
-            f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="0.45" stroke-linejoin="round"/>']
-    lw = 46
-    body.append(MC.logo(W / 2 - lw / 2, 10, lw, BLUE))
-    t, _ = MC.text("Vánoční šablony", "Fraunces-SoftItalic.ttf", 7.5, W / 2, 32, INK, "middle")
-    body.append(t)
-    t, _ = MC.text("Vytiskni, vystřihni a obkresli na barevný papír. Ozdob si okno, dárky nebo stromeček.",
-                   "HankenGrotesk-Regular.ttf", 3.2, W / 2, 38.5, INK, "middle", 0.01)
-    body.append(t)
-    t, _ = MC.text("vezminarin.cz  ·  Veselé Vánoce přeje NARIN", "HankenGrotesk-Medium.ttf", 3.0, W / 2, H - 8, BLUE, "middle", 0.04)
-    body.append(t)
-    svg = (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" '
-           f'viewBox="0 0 {W} {H}"><title>NARIN – vánoční šablony A4</title>{"".join(body)}</svg>\n')
-    (HERE / "NARIN-vanocni-sablony-A4.svg").write_text(svg, encoding="utf-8")
-    print(len(cs), "shapes, scale", round(k, 4))
+    topdf = sys.argv[1] if len(sys.argv) > 1 else None
+    files = []
+    for i, svg in enumerate(pages(), 1):
+        p = HERE / f"sablony-{i}.svg"
+        p.write_text(svg, encoding="utf-8")
+        files.append(p)
+    if topdf:
+        pdfs = []
+        for p in files:
+            q = p.with_suffix(".pdf")
+            subprocess.run(["node", topdf, str(p.resolve()), str(q.resolve()), "210", "297"], check=True)
+            pdfs.append(str(q))
+        subprocess.run(["pdfunite", *pdfs, str(HERE / "NARIN-vanocni-sablony-A4.pdf")], check=True)
+        for q in pdfs:
+            pathlib.Path(q).unlink()
+    print(len(files), "pages")
 
 
 if __name__ == "__main__":
