@@ -1,0 +1,201 @@
+<!--
+  NARIN: Christmas popup on the home page (page 118819546). Shows once, 1.5 s after load,
+  then not again for 3 days after closing; switches itself off on 27 Dec 2026.
+  Products come live from the Tilda store parts Vanoce + Darky/Vanoce; a tap opens the shared product popup.
+  Main button opens the Vanoce tab of the catalog. Small tile links to the cut-out templates in NARIN Stickers.
+  Test: add ?vanocepop=1 to the URL to show it again.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,700;1,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.nvp, .nvp *, .nvp *::before, .nvp *::after { box-sizing:border-box; }
+.nvp { position:fixed; inset:0; z-index:2147482000; display:flex; align-items:flex-end; justify-content:center; font-family:'Rubik',sans-serif; color:#16181d; -webkit-font-smoothing:antialiased; visibility:hidden; }
+.nvp.on { visibility:visible; }
+.nvp-bg { position:absolute; inset:0; background:rgba(8,24,18,.55); opacity:0; transition:opacity .35s ease; }
+.nvp.on .nvp-bg { opacity:1; }
+.nvp-box { position:relative; width:100%; max-width:460px; max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; background:#fff; border-radius:28px 28px 0 0; transform:translateY(105%); transition:transform .55s cubic-bezier(.22,1.2,.36,1); -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.nvp-box::-webkit-scrollbar { display:none; }
+.nvp.on .nvp-box { transform:none; }
+@media (min-width:640px) { .nvp { align-items:center; } .nvp-box { border-radius:28px; transform:translateY(30px) scale(.96); opacity:0; transition:transform .5s cubic-bezier(.22,1.2,.36,1), opacity .3s ease; } .nvp.on .nvp-box { opacity:1; } }
+
+.nvp-top { position:relative; overflow:hidden; padding:26px 22px 22px; min-height:340px; display:flex; flex-direction:column; color:#fff; background:radial-gradient(110% 90% at 85% 10%,#1f6a50 0%,#0f3b2e 55%,#09271e 100%); }
+.nvp-snow { position:absolute; inset:0; pointer-events:none; }
+.nvp-f { position:absolute; top:-20px; color:rgba(255,255,255,.6); animation:nvpFall linear infinite; }
+.nvp-f svg { display:block; width:100%; height:100%; }
+@keyframes nvpFall { 0% { transform:translateY(-20px) rotate(0); } 100% { transform:translateY(420px) rotate(260deg); } }
+.nvp-x { position:absolute; z-index:3; top:14px; right:14px; width:34px; height:34px; border:none; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.nvp-x svg { width:14px; height:14px; }
+.nvp-kick { position:relative; z-index:2; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#ffd36b; }
+.nvp-h { position:relative; z-index:2; font-family:'Gelasio',serif; font-weight:700; font-size:27px; line-height:1.08; letter-spacing:-.01em; margin:10px 0 0; max-width:200px; }
+.nvp-h em { display:block; font-style:italic; color:#ffd36b; }
+.nvp-tree { position:absolute; z-index:1; right:-22px; bottom:-6px; width:236px; height:auto; filter:drop-shadow(0 14px 22px rgba(0,0,0,.35)); transform-origin:50% 100%; animation:nvpSway 5s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes nvpSway { from { transform:rotate(-1.2deg); } to { transform:rotate(1.2deg); } }
+.nvp-label { position:relative; z-index:2; margin-top:auto; padding-top:14px; max-width:150px; font-family:'Gelasio',serif; font-style:italic; font-weight:700; font-size:15px; line-height:1.2; color:#fff; }
+.nvp-label svg { display:block; width:62px; height:30px; margin:4px 0 0 76px; color:#ffd36b; }
+.nvp-p { position:relative; z-index:2; font-size:13.5px; line-height:1.45; color:rgba(255,255,255,.82); margin:10px 0 0; max-width:170px; }
+
+.nvp-body { padding:20px 0 20px; }
+.nvp-sec { display:flex; align-items:baseline; justify-content:space-between; padding:0 22px; margin-bottom:10px; }
+.nvp-sec b { font-size:17px; font-weight:600; }
+.nvp-sec span { font-size:12.5px; color:#8a8f98; }
+.nvp-rail { display:flex; gap:10px; overflow-x:auto; padding:2px 22px 6px; scroll-padding:0 22px; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.nvp-rail::-webkit-scrollbar { display:none; }
+.nvp-it { flex:0 0 124px; scroll-snap-align:start; border:none; padding:0; background:none; text-align:left; cursor:pointer; font-family:inherit; color:inherit; }
+.nvp-it-img { width:124px; height:124px; border-radius:16px; background:#f3f5f2 center/cover no-repeat; transition:transform .2s ease; }
+.nvp-it:active .nvp-it-img { transform:scale(.96); }
+.nvp-it-n { font-size:13px; line-height:1.25; margin:7px 2px 2px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; min-height:32px; }
+.nvp-it-p { font-size:13px; font-weight:600; color:#0f3b2e; margin:0 2px; }
+.nvp-it.sk .nvp-it-img { background:linear-gradient(90deg,#eef1ee 25%,#f6f8f6 37%,#eef1ee 63%); background-size:400% 100%; animation:nvpShim 1.4s ease infinite; }
+@keyframes nvpShim { 0% { background-position:100% 50%; } 100% { background-position:0 50%; } }
+
+.nvp-cta { display:flex; align-items:center; justify-content:center; gap:8px; width:calc(100% - 44px); margin:14px 22px 0; height:52px; border:none; border-radius:16px; background:#0f3b2e; color:#fff; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; box-shadow:0 8px 20px rgba(15,59,46,.25); }
+.nvp-cta:active { transform:scale(.98); }
+.nvp-cta svg { width:18px; height:18px; }
+
+.nvp-tpl { display:flex; align-items:center; gap:12px; margin:12px 22px 0; padding:12px 14px; border-radius:16px; background:#fbf6e6; text-decoration:none !important; color:#16181d; }
+.nvp-tpl-ic { flex-shrink:0; width:42px; height:42px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; color:#0f3b2e; box-shadow:0 2px 6px rgba(0,0,0,.06); }
+.nvp-tpl-ic svg { width:24px; height:24px; }
+.nvp-tpl-t { flex:1; min-width:0; font-size:13px; line-height:1.35; color:#4a505b; }
+.nvp-tpl-t b { display:block; font-size:14px; color:#16181d; font-weight:600; margin-bottom:1px; }
+.nvp-tpl-go { flex-shrink:0; color:#0f3b2e; }
+.nvp-tpl-go svg { width:18px; height:18px; display:block; }
+.nvp-later { display:block; margin:10px auto 0; padding:8px 14px; border:none; background:none; font-family:inherit; font-size:13.5px; color:#8a8f98; cursor:pointer; }
+@media (max-width:360px) { .nvp-h { font-size:24px; } .nvp-tree { width:206px; } }
+@media (prefers-reduced-motion: reduce) { .nvp-f { display:none; } .nvp-tree { animation:none; } .nvp-box, .nvp-bg { transition:none; } }
+</style>
+
+<div class="nvp" id="nvp" role="dialog" aria-modal="true" aria-labelledby="nvpH" hidden>
+  <div class="nvp-bg" id="nvpBg"></div>
+  <div class="nvp-box">
+    <div class="nvp-top">
+      <div class="nvp-snow" id="nvpSnow"></div>
+      <button class="nvp-x" id="nvpX" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <div class="nvp-kick">Vánoce s NARIN</div>
+      <h2 class="nvp-h" id="nvpH">Vánoce klepou na dveře. <em>Oslavme je spolu.</em></h2>
+      <p class="nvp-p">Věnce, amarylisy ve vosku, ozdoby a drobné dárky pod stromeček.</p>
+      <img class="nvp-tree" src="https://narin-work.vercel.app/vanoce/stromek.webp" alt="Větve ozdobené papírovými hvězdami z šablon NARIN" decoding="async">
+      <div class="nvp-label">Hvězdy z našich šablon<svg viewBox="0 0 62 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c14 22 34 26 54 18"/><path d="M48 18l8 6-9 4"/></svg></div>
+    </div>
+    <div class="nvp-body">
+      <div class="nvp-sec"><b>Vánoční nabídka</b><span>klepněte pro detail</span></div>
+      <div class="nvp-rail" id="nvpRail">
+        <div class="nvp-it sk"><div class="nvp-it-img"></div></div><div class="nvp-it sk"><div class="nvp-it-img"></div></div><div class="nvp-it sk"><div class="nvp-it-img"></div></div>
+      </div>
+      <button class="nvp-cta" id="nvpCta" type="button">Celá vánoční nabídka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+      <a class="nvp-tpl" id="nvpTpl" href="https://vezminarin.cz/members/collection#sablony">
+        <span class="nvp-tpl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z"/></svg></span>
+        <span class="nvp-tpl-t"><b>Hvězdy jako na fotce? Vystřihněte si je.</b>Šablony ozdob zdarma pro členy NARIN v NARIN Stickers.</span>
+        <span class="nvp-tpl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <button class="nvp-later" id="nvpLater" type="button">Teď ne</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+    var UNTIL = new Date(2026, 11, 27);
+    var KEY = 'narin_vanoce_pop_closed';
+    var PAUSE_MS = 3 * 24 * 3600 * 1000;
+    var PARTS = ['358159892734', '993821239224'];
+    var root = document.getElementById('nvp');
+    if (!root || window.__narinVanocePop) return;
+    window.__narinVanocePop = 1;
+    var force = /[?&]vanocepop=1/.test(location.search);
+    if (!force) {
+        if (new Date() >= UNTIL) return;
+        try { var c = +localStorage.getItem(KEY); if (c && Date.now() - c < PAUSE_MS) return; } catch (e) {}
+    }
+    // keep the popup out of the page flow so Tilda block wrappers do not matter
+    document.body.appendChild(root);
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+
+    var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z"/></svg>';
+    var lockY = 0, prevOverflow = '';
+    function open() {
+        root.hidden = false;
+        prevOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('on'); }); });
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var w = $('nvpSnow');
+            for (var i = 0; i < 16; i++) {
+                var f = document.createElement('span'), sz = 7 + Math.random() * 11;
+                f.className = 'nvp-f';
+                f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (0.2 + Math.random() * 0.45) +
+                    ';animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 12) + 's';
+                f.innerHTML = STAR; w.appendChild(f);
+            }
+        }
+        loadProducts();
+    }
+    function close(remember, then) {
+        if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+        root.classList.remove('on');
+        document.documentElement.style.overflow = prevOverflow;
+        setTimeout(function () { root.hidden = true; if (then) then(); }, 380);
+    }
+    $('nvpX').addEventListener('click', function () { close(true); });
+    $('nvpLater').addEventListener('click', function () { close(true); });
+    $('nvpBg').addEventListener('click', function () { close(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('on')) close(true); });
+    $('nvpTpl').addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+
+    function goVanoce() {
+        var tabs = document.querySelectorAll('.narin-cat-tab'), hit = null;
+        for (var i = 0; i < tabs.length; i++) if (/^Vánoce/.test(tabs[i].textContent.trim()) && tabs[i].offsetParent) hit = tabs[i];
+        if (hit) hit.click();
+        var target = hit ? document.querySelector('.narin-cat-nav') : document.querySelector('.narin-cat-promo-section.theme-xmas');
+        if (!target) target = document.querySelector('.narin-cat-nav');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $('nvpCta').addEventListener('click', function () { close(true, goVanoce); });
+
+    function loadProducts() {
+        Promise.all(PARTS.map(function (uid) {
+            return fetch('https://store.tildaapi.one/api/getproductslist/?storepartuid=' + uid + '&recid=1&c=1&getparts=false&getoptions=false&slice=1&size=50')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (j) { return (j && j.products) || []; })
+                .catch(function () { return []; });
+        })).then(function (lists) {
+            var seen = {}, items = [];
+            lists.forEach(function (l, li) {
+                l.forEach(function (p) {
+                    var uid = String(p.uid), price = Number(p.price) || 0;
+                    if (seen[uid] || !price) return;
+                    if (p.quantity !== undefined && p.quantity !== '' && Number(p.quantity) === 0) return;
+                    var img = null;
+                    try { var g = JSON.parse(p.gallery || '[]'); img = g && g[0] && g[0].img; } catch (e) {}
+                    if (!img) return;
+                    seen[uid] = 1;
+                    items.push({ uid: uid, title: String(p.title || ''), price: price, img: img, rank: li * 1e13 + (Number(p.sort) || 0) });
+                });
+            });
+            items.sort(function (a, b) { return a.rank - b.rank; });
+            render(items.slice(0, 14));
+        });
+    }
+    function money(n) { return (Math.round(n) + '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč'; }
+    function render(items) {
+        var rail = $('nvpRail');
+        if (!items.length) { rail.parentNode.querySelector('.nvp-sec').style.display = 'none'; rail.style.display = 'none'; return; }
+        rail.innerHTML = '';
+        items.forEach(function (it) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'nvp-it';
+            b.innerHTML = '<div class="nvp-it-img" style="background-image:url(\'' + esc(it.img) + '\')"></div><div class="nvp-it-n">' + esc(it.title) + '</div><div class="nvp-it-p">' + money(it.price) + '</div>';
+            b.addEventListener('click', function () {
+                close(true, function () {
+                    if (window.narinProduct && window.narinProduct.open) window.narinProduct.open(it.uid);
+                    else goVanoce();
+                });
+            });
+            rail.appendChild(b);
+        });
+    }
+
+    var t0 = force ? 300 : 1500;
+    if (document.readyState === 'complete') setTimeout(open, t0);
+    else window.addEventListener('load', function () { setTimeout(open, t0); });
+})();
+</script>
