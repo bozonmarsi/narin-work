@@ -29,6 +29,25 @@ STYLES = [  # background, logo, script, snow
 ]
 
 
+EVERYDAY = [  # background, logo, tagline, (no snow)
+    ("#336AD9", "#FFFFFF", "#FFFFFF", None),
+    ("#FBF6EC", "#336AD9", "#336AD9", None),
+    ("#FFFFFF", "#336AD9", "#336AD9", None),
+    ("#F6D6E4", "#336AD9", "#336AD9", None),
+]
+
+
+def label_everyday(x, y, style, seed):
+    """Everyday sticker: big logo, 'Květiny · Dárky · Rostliny' under it, nothing seasonal."""
+    bg, logo_c, tag_c, _ = style
+    out = [f'<rect x="{x:.3f}" y="{y:.3f}" width="{LW}" height="{LH}" fill="{bg}"/>']
+    lx, ly = x + (LW - LOGO_W) / 2, y + 4.6
+    out.append(MC.logo(lx, ly, LOGO_W, logo_c))
+    t, _ = MC.text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, x + LW / 2, y + LH - 4.4, tag_c, "middle", 0.04)
+    out.append(t)
+    return "".join(out)
+
+
 def label(x, y, style, seed):
     bg, logo_c, script_c, snow = style
     out = [f'<rect x="{x:.3f}" y="{y:.3f}" width="{LW}" height="{LH}" fill="{bg}"/>']
@@ -62,22 +81,21 @@ def crop_marks():
     return f'<path d="{" ".join(m)}" stroke="#000000" stroke-width="0.2"/>'
 
 
-def sheet(pick):
+def sheet(pick, styles=STYLES, draw=None):
+    draw = draw or label
     body = [f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>']
     for j in range(ROWS):
         for i in range(COLS):
-            body.append(label(X0 + i * LW, Y0 + j * LH, STYLES[pick(i, j)], j * 10 + i))
+            body.append(draw(X0 + i * LW, Y0 + j * LH, styles[pick(i, j)], j * 10 + i))
     body.append(crop_marks())
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" '
             f'viewBox="0 0 {W} {H}"><title>NARIN – vánoční nálepky</title>{"".join(body)}</svg>\n')
 
 
-def main():
-    topdf = sys.argv[1] if len(sys.argv) > 1 else None
-    pages = [sheet(lambda i, j: (i + j) % 4)] + [sheet(lambda i, j, k=k: k) for k in range(4)]
+def build(pages, stem, topdf):
     files = []
     for n, svg in enumerate(pages, 1):
-        p = HERE / f"nalepky-{n}.svg"
+        p = HERE / f"{stem}-{n}.svg"
         p.write_text(svg, encoding="utf-8")
         files.append(p)
     if topdf:
@@ -86,10 +104,20 @@ def main():
             q = p.with_suffix(".pdf")
             subprocess.run(["node", topdf, str(p.resolve()), str(q.resolve()), "210", "297"], check=True)
             pdfs.append(str(q))
-        subprocess.run(["pdfunite", *pdfs, str(HERE / "NARIN-nalepky-vanoce-A4.pdf")], check=True)
+        name = {"nalepky": "NARIN-nalepky-vanoce-A4.pdf", "nalepky-bezne": "NARIN-nalepky-A4.pdf"}[stem]
+        subprocess.run(["pdfunite", *pdfs, str(HERE / name)], check=True)
         for q in pdfs:
             pathlib.Path(q).unlink()
-    print(len(files), "sheets")
+
+
+def main():
+    topdf = sys.argv[1] if len(sys.argv) > 1 else None
+    xmas = [sheet(lambda i, j: (i + j) % 4)] + [sheet(lambda i, j, k=k: k) for k in range(4)]
+    build(xmas, "nalepky", topdf)
+    every = ([sheet(lambda i, j: (i + j) % 4, EVERYDAY, label_everyday)]
+             + [sheet(lambda i, j, k=k: k, EVERYDAY, label_everyday) for k in range(4)])
+    build(every, "nalepky-bezne", topdf)
+    print("ok")
 
 
 if __name__ == "__main__":
