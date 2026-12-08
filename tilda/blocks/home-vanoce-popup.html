@@ -21,10 +21,10 @@
 @media (min-width:640px) { .nvp { align-items:center; } .nvp-box { border-radius:28px; transform:translateY(40px) scale(.94); opacity:0; transition:transform .6s cubic-bezier(.22,1.15,.36,1), opacity .35s ease; } .nvp.on .nvp-box { opacity:1; } }
 
 .nvp-top { position:relative; overflow:hidden; padding:26px 22px 24px; min-height:392px; display:flex; flex-direction:column; color:#fff; background:radial-gradient(120% 90% at 90% 20%,#1f6a50 0%,#0f3b2e 50%,#09271e 100%); }
-.nvp-tree { position:absolute; z-index:1; right:-34px; top:0; height:100%; width:auto; max-width:none; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); }
+.nvp-tree { position:absolute; z-index:1; right:-78px; top:0; height:100%; width:auto; max-width:none; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); }
 .nvp.on .nvp-tree { animation:nvpTreeIn 1s cubic-bezier(.22,1,.36,1) both .15s; }
 @keyframes nvpTreeIn { from { transform:translateX(40px); opacity:0; } to { transform:none; opacity:1; } }
-.nvp-shade { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(9,39,30,.92) 0%,rgba(9,39,30,.7) 38%,rgba(9,39,30,0) 62%); pointer-events:none; }
+.nvp-shade { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(9,39,30,.95) 0%,rgba(9,39,30,.8) 42%,rgba(9,39,30,.15) 62%,rgba(9,39,30,0) 72%); pointer-events:none; }
 .nvp-drift { position:absolute; z-index:2; inset:0; pointer-events:none; }
 .nvp-drift > span { position:absolute; animation:nvpDrift ease-in-out infinite alternate; }
 .nvp-drift svg { display:block; width:100%; height:100%; filter:drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
@@ -36,8 +36,10 @@
 .nvp-h { font-family:'Gelasio',serif; font-weight:700; font-size:28px; line-height:1.08; letter-spacing:-.01em; margin:10px 0 0; max-width:200px; text-shadow:0 2px 12px rgba(0,0,0,.35); }
 .nvp-h em { display:block; font-style:italic; color:#ffd36b; }
 .nvp-p { font-size:13.5px; line-height:1.45; color:rgba(255,255,255,.86); margin:10px 0 0; max-width:178px; text-shadow:0 1px 8px rgba(0,0,0,.4); }
-.nvp-label { margin-top:auto; padding-top:14px; max-width:150px; font-family:'Gelasio',serif; font-style:italic; font-weight:700; font-size:15px; line-height:1.2; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.4); }
-.nvp-label svg { display:block; width:70px; height:30px; margin:4px 0 0 70px; color:#ffd36b; }
+.nvp-label { margin-top:auto; padding-top:14px; max-width:190px; text-decoration:none !important; color:#fff; display:block; }
+.nvp-label span { display:block; font-family:'Gelasio',serif; font-style:italic; font-weight:700; font-size:14.5px; line-height:1.2; text-shadow:0 1px 8px rgba(0,0,0,.4); margin-bottom:8px; }
+.nvp-label b { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px 0 12px; border-radius:12px; background:#ffd36b; color:#0f3b2e; font-size:13.5px; font-weight:600; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+.nvp-label b svg { width:17px; height:17px; }
 
 .nvp-body { padding:20px 0 18px; }
 .nvp-sec { display:flex; align-items:baseline; justify-content:space-between; padding:0 22px; margin-bottom:10px; }
@@ -91,7 +93,7 @@
       <div class="nvp-kick">Vánoce s NARIN</div>
       <h2 class="nvp-h" id="nvpH">Vánoce klepou na dveře. <em>Oslavme je spolu.</em></h2>
       <p class="nvp-p">Věnce, amarylisy ve vosku, ozdoby a drobné dárky pod stromeček.</p>
-      <div class="nvp-label">Hvězdy z našich šablon<svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4c14 20 36 24 62 14"/><path d="M56 10l8 8-10 4"/></svg></div>
+      <a class="nvp-label" id="nvpLabel" href="https://vezminarin.cz/members/collection#sablony"><span>Hvězdy na fotce jsou z našich šablon</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Šablony zdarma</b></a>
     </div>
     <div class="nvp-body">
       <div class="nvp-sec"><b>Vánoční nabídka</b><span>klepněte pro detail</span></div>
@@ -216,7 +218,7 @@
     function drift() {
         if (reduce) return;
         var box = $('nvpDrift');
-        var spots = [[52, 6, 28], [6, 44, 20], [40, 60, 16], [84, 74, 24], [28, 90, 14], [66, 34, 18]];
+        var spots = [[56, 4, 26], [88, 40, 18], [62, 58, 16], [84, 78, 24], [6, 92, 14], [70, 24, 18]];
         spots.forEach(function (s, i) {
             var el = document.createElement('span');
             el.style.cssText = 'left:' + s[0] + '%;top:' + s[1] + '%;width:' + s[2] + 'px;height:' + s[2] + 'px;animation-duration:' + rnd(2.6, 4.2) + 's;animation-delay:-' + rnd(0, 3) + 's';
@@ -246,7 +248,7 @@
     $('nvpLater').addEventListener('click', function () { close(true); });
     $('nvpBg').addEventListener('click', function () { close(true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('on')) close(true); });
-    $('nvpTpl').addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+    [$('nvpTpl'), $('nvpLabel')].forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }); });
 
     function goVanoce() {
         var tabs = document.querySelectorAll('.narin-cat-tab'), hit = null;
