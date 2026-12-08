@@ -92,6 +92,60 @@
 .nkl-bg { width:40px; height:40px; border-radius:50%; border:2.5px solid transparent; background-size:cover; background-position:center; padding:0; cursor:pointer; box-shadow:0 0 0 1px #e9ebef; }
 .nkl-bg.on { border-color:#186ce0; }
 @media (prefers-reduced-motion: reduce) { .nkl-spark, .nkl-jar-msg .d, .nkl-pop { animation:none; } }
+
+/* tabs: collection vs templates */
+.nkl { position:relative; }
+.nkl-tabs { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:0; margin:12px auto 4px; max-width:360px; padding:4px; border-radius:999px; background:var(--tint); }
+.nkl-tabs-pill { position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:999px; background:#fff; box-shadow:0 2px 8px rgba(20,40,70,.12); transition:transform .35s cubic-bezier(.34,1.3,.64,1); }
+.nkl-tabs.tpl .nkl-tabs-pill { transform:translateX(100%); }
+.nkl-tab { position:relative; z-index:1; height:38px; border:none; background:none; border-radius:999px; font-size:14px; font-weight:500; color:var(--ink-2); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; -webkit-tap-highlight-color:transparent; }
+.nkl-tab.on { color:var(--ink); font-weight:600; }
+.nkl-tab i { font-style:normal; font-size:10px; font-weight:700; color:#fff; background:#f6405a; border-radius:999px; padding:2px 6px; letter-spacing:.02em; }
+.nkl-pane.off { height:0; overflow:hidden; visibility:hidden; pointer-events:none; }
+.nkl-pane-in { animation:nklIn .35s ease; }
+@keyframes nklIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* templates pane */
+.nkt-hero { position:relative; overflow:hidden; border-radius:26px; margin-top:12px; padding:26px 22px 22px; color:#fff; background:radial-gradient(120% 90% at 85% 0%,#1d5c47 0%,#0f3b2e 55%,#0a2c22 100%); }
+.nkt-snow { position:absolute; inset:0; pointer-events:none; }
+.nkt-flake { position:absolute; top:-20px; color:rgba(255,255,255,.75); animation:nktFall linear infinite; }
+.nkt-flake svg { display:block; width:100%; height:100%; }
+@keyframes nktFall { 0% { transform:translateY(-20px) rotate(0); } 100% { transform:translateY(340px) rotate(260deg); } }
+.nkt-kicker { position:relative; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#ffd36b; }
+.nkt-title { position:relative; font-size:26px; font-weight:700; letter-spacing:-.02em; line-height:1.12; margin:8px 0 8px; max-width:330px; }
+.nkt-text { position:relative; font-size:14.5px; line-height:1.5; color:rgba(255,255,255,.82); max-width:360px; }
+.nkt-all { position:relative; margin-top:18px; display:inline-flex; align-items:center; gap:10px; height:48px; padding:0 22px 0 18px; border-radius:999px; border:none; background:#fff; color:#0f3b2e; font-size:15px; font-weight:600; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.18); transition:transform .15s ease; }
+.nkt-all:active { transform:scale(.97); }
+.nkt-all svg { width:20px; height:20px; flex-shrink:0; }
+.nkt-all small { font-size:12px; font-weight:500; color:#5d7a70; }
+.nkt-safe { position:relative; display:flex; align-items:center; gap:6px; margin-top:12px; font-size:12px; color:rgba(255,255,255,.66); }
+.nkt-safe svg { width:14px; height:14px; flex-shrink:0; }
+
+.nkt-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media (min-width:560px) { .nkt-grid { grid-template-columns:repeat(3,1fr); } }
+.nkt-sheet { border:none; padding:0; background:none; text-align:left; cursor:pointer; font-family:inherit; min-width:0; -webkit-tap-highlight-color:transparent; }
+.nkt-paper { position:relative; aspect-ratio:210/297; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 1px 0 #e3e6ea, 0 6px 16px rgba(20,40,70,.10); transition:transform .3s cubic-bezier(.34,1.4,.64,1), box-shadow .3s ease; }
+.nkt-sheet:nth-child(odd) .nkt-paper { transform:rotate(-1.2deg); }
+.nkt-sheet:nth-child(even) .nkt-paper { transform:rotate(1.1deg); }
+.nkt-sheet:hover .nkt-paper, .nkt-sheet:focus-visible .nkt-paper { transform:rotate(0) translateY(-4px); box-shadow:0 1px 0 #e3e6ea, 0 14px 28px rgba(20,40,70,.16); }
+.nkt-sheet:active .nkt-paper { transform:scale(.97); }
+.nkt-paper img { width:100%; height:100%; object-fit:cover; display:block; }
+.nkt-dl { position:absolute; right:8px; bottom:8px; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(24,108,224,.35); }
+.nkt-dl svg { width:17px; height:17px; }
+.nkt-sheet.busy .nkt-dl { animation:nktPulse .8s ease-in-out infinite; }
+.nkt-sheet.done .nkt-dl { background:#1f9d55; }
+@keyframes nktPulse { 50% { transform:scale(.85); } }
+.nkt-name { font-size:14px; font-weight:600; margin:10px 2px 2px; line-height:1.25; }
+.nkt-meta { font-size:12px; color:var(--muted); margin:0 2px; }
+
+.nkt-steps { display:grid; gap:10px; }
+.nkt-step { display:flex; gap:14px; align-items:center; padding:14px 16px; border-radius:18px; background:var(--tint); }
+.nkt-step b { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:#fff; color:var(--blue); font-size:15px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.nkt-step span { font-size:14px; color:var(--ink-2); line-height:1.4; }
+.nkt-step strong { color:var(--ink); font-weight:600; }
+.nkt-toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; background:#16181d; color:#fff; font-family:'Rubik',sans-serif; font-size:14px; padding:12px 18px; border-radius:999px; z-index:9999; transition:all .3s ease; pointer-events:none; white-space:nowrap; }
+.nkt-toast.on { opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce) { .nkt-flake { display:none; } .nkl-tabs-pill { transition:none; } }
 </style>
 
 <div class="nkl" id="nkl">
@@ -105,7 +159,14 @@
     <div class="nkl-tag">vaše kouzelná sbírka květin</div>
   </div>
 
-  <div class="nkl-stats" id="nklStats"><span class="nkl-stat sk"></span><span class="nkl-stat sk"></span></div>
+  <div class="nkl-tabs" id="nklTabs" role="tablist">
+    <span class="nkl-tabs-pill"></span>
+    <button class="nkl-tab on" type="button" role="tab" data-tab="sb" aria-selected="true">Moje sbírka</button>
+    <button class="nkl-tab" type="button" role="tab" data-tab="tpl" aria-selected="false">Šablony <i>NOVÉ</i></button>
+  </div>
+
+  <div class="nkl-pane" id="nklPaneSb">
+    <div class="nkl-stats" id="nklStats"><span class="nkl-stat sk"></span><span class="nkl-stat sk"></span></div>
 
   <div id="nklMain">
     <div class="nkl-jar" id="nklJar">
@@ -130,6 +191,28 @@
     <h2 id="nklEmptyTitle">Sbírka zatím čeká na první nálepku</h2>
     <p id="nklEmptyText">Ke každé objednávce dostanete nálepku květiny, kterou jste si vybrali. Tady se vám budou sypat do sklenice.</p>
     <a class="nkl-cta" id="nklEmptyCta" href="https://vezminarin.cz/page118819546.html">Vybrat květiny</a>
+  </div>
+  </div>
+
+  <div class="nkl-pane off" id="nklPaneTpl">
+    <div class="nkt-hero">
+      <div class="nkt-snow" id="nktSnow"></div>
+      <div class="nkt-kicker">Vánoce s NARIN</div>
+      <h2 class="nkt-title">Vystřihněte si vlastní Vánoce</h2>
+      <p class="nkt-text">Hvězdy, rampouchy, ptáčci a ozdoby na stromeček, do okna i na dárek. Pět listů A4 – stačí vytisknout, vystřihnout a pověsit.</p>
+      <button class="nkt-all" id="nktAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Stáhnout vše <small>PDF · 5 listů</small></button>
+      <div class="nkt-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Čisté PDF z našeho serveru, bez registrace jinde a bez reklam.</div>
+    </div>
+
+    <div class="nkl-sec"><h2>Jednotlivé listy</h2><span>klepnutím stáhnete</span></div>
+    <div class="nkt-grid" id="nktGrid"></div>
+
+    <div class="nkl-sec"><h2>Jak na to</h2></div>
+    <div class="nkt-steps">
+      <div class="nkt-step"><b>1</b><span><strong>Vytiskněte</strong> na A4, nejlépe na barevný nebo třpytivý papír. Bílé můžete pak vybarvit s dětmi.</span></div>
+      <div class="nkt-step"><b>2</b><span><strong>Vystřihněte</strong> podél čáry. Tečkované čáry jen oddělují jednotlivé tvary.</span></div>
+      <div class="nkt-step"><b>3</b><span><strong>Zavěste</strong> na nit nebo stužku – na stromeček, do okna, nebo jako visačku na dárek s kyticí.</span></div>
+    </div>
   </div>
 </div>
 
@@ -763,5 +846,102 @@
     dataTimer = setTimeout(showError, 20000);
     if (window.narinOnMemberData) window.narinOnMemberData(render);
     else document.addEventListener('narin:memberdata', function (e) { render(e.detail); });
+})();
+</script>
+
+<script>
+/* NARIN: tab Sablony on the sticker collection page. Files live on narin-work.vercel.app/sablony (CORS open), downloaded as blob so the file name is nice; fallback opens the PDF. */
+(function () {
+    var BASE = 'https://narin-work.vercel.app/sablony/';
+    var SHEETS = [
+        { n: 1, name: 'Velké hvězdy', meta: '4 hvězdy na špičku i do okna', file: 'narin-sablona-1-velke-hvezdy.pdf' },
+        { n: 2, name: 'Hvězdy a sluníčka', meta: '6 tvarů', file: 'narin-sablona-2-hvezdy-a-slunicka.pdf' },
+        { n: 3, name: 'Padající hvězdy a rampouchy', meta: '4 komety + 6 rampouchů', file: 'narin-sablona-3-padajici-hvezdy-a-rampouchy.pdf' },
+        { n: 4, name: 'Hvězdičky na girlandu', meta: '20 malých hvězdiček', file: 'narin-sablona-4-hvezdicky-na-girlandu.pdf' },
+        { n: 5, name: 'Ptáčci, ozdoby a girlandy', meta: '9 tvarů, i na visačku', file: 'narin-sablona-5-ptacci-ozdoby-girlandy.pdf' }
+    ];
+    var ALL = 'narin-vanocni-sablony-A4.pdf';
+    var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
+    function $(id) { return document.getElementById(id); }
+    if (!$('nklTabs')) return;
+
+    var grid = $('nktGrid');
+    SHEETS.forEach(function (s) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'nkt-sheet';
+        b.setAttribute('aria-label', 'Stáhnout šablonu ' + s.name);
+        b.innerHTML = '<div class="nkt-paper"><img src="' + BASE + 'nahled-' + s.n + '.webp" alt="" loading="lazy" decoding="async"><span class="nkt-dl">' + DL + '</span></div>' +
+            '<div class="nkt-name">' + s.name + '</div><div class="nkt-meta">' + s.meta + '</div>';
+        b.addEventListener('click', function () { get(s.file, b); });
+        grid.appendChild(b);
+    });
+    $('nktAll').addEventListener('click', function () { get(ALL, $('nktAll')); });
+
+    var toastEl = null, toastT = 0;
+    function toast(t) {
+        if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'nkt-toast'; document.body.appendChild(toastEl); }
+        toastEl.textContent = t; toastEl.classList.add('on');
+        clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+    }
+    function get(file, el) {
+        var url = BASE + file;
+        if (el.classList.contains('busy')) return;
+        el.classList.add('busy');
+        // iOS opens blobs badly, so there the PDF simply opens in a new tab (Share - Save to Files / Print)
+        var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (ios || !window.fetch || !window.URL || !URL.createObjectURL) {
+            window.open(url, '_blank', 'noopener');
+            el.classList.remove('busy'); return;
+        }
+        fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (blob) {
+            var a = document.createElement('a'), u = URL.createObjectURL(blob);
+            a.href = u; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+            el.classList.remove('busy'); el.classList.add('done');
+            toast('Staženo. Hezké stříhání!');
+            setTimeout(function () { el.classList.remove('done'); }, 2500);
+        }).catch(function () {
+            el.classList.remove('busy');
+            window.open(url, '_blank', 'noopener');
+        });
+    }
+
+    // falling paper stars in the hero, only while the tab is open
+    var snowDone = false;
+    function snow() {
+        if (snowDone || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        snowDone = true;
+        var w = $('nktSnow');
+        var star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z"/></svg>';
+        for (var i = 0; i < 14; i++) {
+            var f = document.createElement('span'), sz = 8 + Math.random() * 12;
+            f.className = 'nkt-flake';
+            f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (0.35 + Math.random() * 0.5) +
+                ';animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 12) + 's';
+            f.innerHTML = star; w.appendChild(f);
+        }
+    }
+
+    var tabs = $('nklTabs'), sb = $('nklPaneSb'), tp = $('nklPaneTpl');
+    function show(which, push) {
+        var t = which === 'tpl';
+        tabs.classList.toggle('tpl', t);
+        [].forEach.call(tabs.querySelectorAll('.nkl-tab'), function (b) {
+            var on = b.getAttribute('data-tab') === which;
+            b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        sb.classList.toggle('off', t); tp.classList.toggle('off', !t);
+        var cur = t ? tp : sb;
+        cur.classList.remove('nkl-pane-in'); void cur.offsetWidth; cur.classList.add('nkl-pane-in');
+        if (t) snow();
+        if (push && window.history && history.replaceState) history.replaceState(null, '', t ? '#sablony' : location.pathname + location.search);
+    }
+    tabs.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.nkl-tab') : null;
+        if (b) show(b.getAttribute('data-tab'), true);
+    });
+    function fromHash() { if (/sablony/i.test(location.hash)) show('tpl', false); }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
 })();
 </script>
