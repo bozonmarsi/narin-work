@@ -84,6 +84,105 @@ def icicle(cx, top, length, width):
             f"C{cx - r:.3f} {top + length * 0.6:.3f} {cx - r * 0.35:.3f} {top + length * 0.35:.3f} {cx:.3f} {top:.3f}Z")
 
 
+# ---------- page 5 shapes: drawn as unions of simple shapes with shapely (one clean outer outline each)
+def _geom_path(g):
+    from shapely.geometry import Polygon
+    polys = [g] if isinstance(g, Polygon) else list(g.geoms)
+    out = []
+    for p in polys:
+        for ring in [p.exterior, *p.interiors]:
+            out.append(poly(list(ring.coords)[:-1]))
+    return " ".join(out)
+
+
+def _star_geom(cx, cy, R, n, inner, rot=0.0):
+    from shapely.geometry import Polygon
+    pts = []
+    for i in range(2 * n):
+        r = R if i % 2 == 0 else R * inner
+        a = math.radians(rot) + math.pi * i / n - math.pi / 2
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return Polygon(pts)
+
+
+def sparkle(cx, cy, R, rot=0.0):
+    """Four-point sparkle with concave sides (smooth curves)."""
+    from shapely.geometry import Polygon
+    pts, k = [], 0.16
+    for q in range(4):
+        a0 = math.radians(rot + 90 * q - 90)
+        a1 = math.radians(rot + 90 * (q + 1) - 90)
+        p0 = (cx + R * math.cos(a0), cy + R * math.sin(a0))
+        p1 = (cx + R * math.cos(a1), cy + R * math.sin(a1))
+        c = (cx + k * R * (math.cos(a0) + math.cos(a1)), cy + k * R * (math.sin(a0) + math.sin(a1)))
+        for i in range(24):
+            t = i / 24
+            pts.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
+                        (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]))
+    return poly(pts)
+
+
+def dove(cx, cy, s=1.0, flip=False):
+    """A flying dove, own simple silhouette: small head with beak, one raised wing, fanned tail."""
+    import cute as C
+    pts = [(33, -4), (28, -8), (23, -12), (18, -11.5), (15, -7.5), (11, -7.5), (8, -16), (2, -24), (-6, -30),
+           (-8, -24), (-12, -25.5), (-12, -19.5), (-16.5, -19.5), (-13, -12.5), (-8, -7.5), (-16, -6), (-26, -10),
+           (-34, -10.5), (-30, -4.5), (-36, -1), (-30, 2), (-34, 7), (-24, 6.5), (-12, 10.5), (0, 12.5), (10, 10.5),
+           (18, 5.5), (23, 0.5), (27, -2)]
+    k = -1 if flip else 1
+    pts = [(cx + k * x * s, cy + y * s) for x, y in pts]
+    eye = (cx + k * 22 * s, cy - 7 * s)
+    return [C.smooth(pts), f"M{eye[0] + 0.9 * s:.2f} {eye[1]:.2f} A{0.9 * s:.2f} {0.9 * s:.2f} 0 1 0 {eye[0] - 0.9 * s:.2f} {eye[1]:.2f} "
+            f"A{0.9 * s:.2f} {0.9 * s:.2f} 0 1 0 {eye[0] + 0.9 * s:.2f} {eye[1]:.2f}Z"]
+
+
+def beads(cx, top, radii, gap=-1.2):
+    """Bead drop ornament: circles stacked downwards (touching), ending in a little point."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    parts, y = [], top
+    for r in radii:
+        y += r
+        parts.append(Point(cx, y).buffer(r, 64))
+        y += r + gap
+    r = radii[-1]
+    parts.append(Polygon([(cx - r * 0.55, y - r * 0.4), (cx + r * 0.55, y - r * 0.4), (cx, y + r * 1.4)]))
+    return _geom_path(unary_union(parts))
+
+
+def star_garland(cx, top, R, n, kind=(8, 0.5)):
+    """A strip of stars tip to tip, cut as one piece."""
+    from shapely.ops import unary_union
+    from shapely.geometry import box
+    stars = [_star_geom(cx, top + R + i * (2 * R - 1.2), R, *kind) for i in range(n)]
+    link = box(cx - 0.9, top + R, cx + 0.9, top + R + (n - 1) * (2 * R - 1.2))
+    return _geom_path(unary_union(stars + [link]))
+
+
+def moon(cx, cy, R):
+    from shapely.geometry import Point
+    return _geom_path(Point(cx, cy).buffer(R, 96).difference(Point(cx + R * 0.45, cy - R * 0.25).buffer(R * 0.82, 96)))
+
+
+def tri_tree(cx, top, w, h):
+    from shapely.geometry import Polygon, box
+    from shapely.ops import unary_union
+    parts, th = [], h * 0.36
+    for i, f in enumerate((0.62, 0.82, 1.0)):
+        y0 = top + i * th * 0.78
+        parts.append(Polygon([(cx, y0), (cx + w * f / 2, y0 + th), (cx - w * f / 2, y0 + th)]))
+    parts.append(box(cx - w * 0.07, top + 2 * th * 0.78 + th - 1, cx + w * 0.07, top + h))
+    return _geom_path(unary_union(parts))
+
+
+def bauble(cx, cy, R):
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    ring = Point(cx, cy - R - R * 0.42).buffer(R * 0.22, 48).difference(Point(cx, cy - R - R * 0.42).buffer(R * 0.11, 48))
+    g = unary_union([Point(cx, cy).buffer(R, 96), box(cx - R * 0.28, cy - R - R * 0.25, cx + R * 0.28, cy - R * 0.85), ring])
+    return _geom_path(g)
+
+
 def grid(cols, rows, x0=SIDE, y0=TOP, x1=W - SIDE, y1=H - BOTTOM):
     cw, ch = (x1 - x0) / cols, (y1 - y0) / rows
     cells = [(x0 + cw * (i + 0.5), y0 + ch * (j + 0.5)) for j in range(rows) for i in range(cols)]
@@ -151,6 +250,24 @@ def pages():
              lambda c: star(*c, R, 9, 0.7), lambda c: star(*c, R, 16, 0.78)]
     small = [kinds[(i + i // 4) % len(kinds)](c) for i, c in enumerate(cells)]
     out.append(page("Hvězdičky na girlandu", HOW + " Navlékni na provázek.", small, g))
+    # 5 – doves, sparkles, bead drops, star strips, moon, tree, bauble (3 x 3, after the tree photo)
+    cells, cw, ch, g = grid(3, 3)
+    R = min(cw, ch) / 2 - 5
+    sh = []
+    sh += dove(cells[0][0], cells[0][1] + 4, R / 31)
+    sh.append(sparkle(*cells[1], R))
+    sh += dove(cells[2][0], cells[2][1] + 4, R / 31, flip=True)
+    x, y = cells[3]
+    sh.append(beads(x, y - ch / 2 + 6, [3.5, 6, 8.5, 6.5, 9.5, 5.5]))
+    x, y = cells[4]
+    sh.append(star_garland(x, y - ch / 2 + 6, 7.4, 5))
+    sh.append(star(*cells[5], R, 12, 0.25))
+    sh.append(moon(*cells[6], R * 0.92))
+    x, y = cells[7]
+    sh.append(tri_tree(x, y - R, R * 1.7, 2 * R))
+    x, y = cells[8]
+    sh.append(bauble(x, y + R * 0.2, R * 0.75))
+    out.append(page("Ptáčci, ozdoby a girlandy", HOW + " Zavěs na nitku.", sh, g))
     return out
 
 
