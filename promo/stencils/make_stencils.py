@@ -44,16 +44,34 @@ def star_alt(cx, cy, R, n, short, inner, rot=0.0):
 
 
 def shooting(cx, cy, s):
-    """Shooting star: an 8-point star at the top right and a smooth curved tail tapering to a rounded end.
-    (cx, cy) = centre of the cell, s = scale (1 ~ 60 mm tall)."""
-    sx, sy = cx + 14 * s, cy - 18 * s                         # star centre
-    head = star(sx, sy, 11 * s, 8, 0.5, 10)
-    # tail: two curves from the star down-left, width 7 -> 2.5, rounded end
-    a0, a1 = (sx - 4 * s, sy + 3.5 * s), (sx + 2.5 * s, sy + 5 * s)
-    e0, e1 = (cx - 19 * s, cy + 27 * s), (cx - 15 * s, cy + 28.5 * s)
-    tail = (f"M{a0[0]:.3f} {a0[1]:.3f} C{cx - 8 * s:.3f} {cy - 6 * s:.3f} {cx - 17 * s:.3f} {cy + 8 * s:.3f} {e0[0]:.3f} {e0[1]:.3f} "
-            f"A{2.2 * s:.3f} {2.2 * s:.3f} 0 0 0 {e1[0]:.3f} {e1[1]:.3f} "
-            f"C{cx - 11 * s:.3f} {cy + 12 * s:.3f} {cx - 4 * s:.3f} {cy + 1 * s:.3f} {a1[0]:.3f} {a1[1]:.3f}Z")
+    """Shooting star as on the sticker sheet: an 8-point star top right, and a curved tail that leaves the star
+    narrow, bends down-left and gets wider towards its flat, slanted end. (cx, cy) = cell centre, s ~ 1 for 60 mm."""
+    sx, sy = cx + 12 * s, cy - 19 * s
+    head = star(sx, sy, 12.5 * s, 8, 0.5, 12)
+    # centre line: cubic from inside the star down to the bottom left
+    P = [(sx - 2 * s, sy + 2 * s), (sx - 13 * s, sy + 8 * s), (cx - 18 * s, cy + 6 * s), (cx - 17 * s, cy + 29 * s)]
+
+    def bez(t):
+        u = 1 - t
+        x = u ** 3 * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t ** 3 * P[3][0]
+        y = u ** 3 * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t ** 3 * P[3][1]
+        return x, y
+    n = 60
+    pts = [bez(i / n) for i in range(n + 1)]
+    left, right = [], []
+    for i, (x, y) in enumerate(pts):
+        x0, y0 = pts[max(i - 1, 0)]
+        x1, y1 = pts[min(i + 1, n)]
+        dx, dy = x1 - x0, y1 - y0
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        w = (1.6 + 2.6 * (i / n)) * s                    # half width: narrow at the star, wide at the end
+        left.append((x + nx * w, y + ny * w))
+        right.append((x - nx * w, y - ny * w))
+    # slanted flat end: lift the outer corner a little
+    lx, ly = left[-1]
+    left[-1] = (lx, ly - 2.0 * s)
+    tail = poly(left + right[::-1])
     return [tail, head]
 
 
