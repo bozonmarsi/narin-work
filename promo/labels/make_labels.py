@@ -1,6 +1,5 @@
-"""Christmas bouquet stickers on the same A4 label sheet as NARIN-nalepky-bile-A4 (4 x 11 labels, 48.5 x 25.4 mm,
-gapless). Bigger logo (38 mm), a little Santa hat on the I (as on the Christmas box sticker), 'Veselé Vánoce' under it.
-Four colourways: burgundy, fir green, cream, NARIN blue. Backgrounds run edge to edge across the grid, so a slightly
+"""Christmas bouquet stickers on the same A4 label sheet as NARIN-nalepky-bile-A4 (4 x 14 labels, 48.5 x 20 mm, gapless). Bigger logo (38 mm), a little Santa hat on the I (as on the Christmas box sticker), 'Veselé Vánoce' under it.
+Always the blue NARIN logo, on four soft light grounds (cream, white, pink, ice blue). Backgrounds run edge to edge across the grid, so a slightly
 shifted print never shows a white border on a label.
 Run: python make_labels.py <topdf.js> -> NARIN-nalepky-vanoce-A4.pdf (page 1 mixed, pages 2-5 one colourway each)."""
 import pathlib
@@ -15,25 +14,26 @@ import make_cards as MC                                      # noqa: E402
 from make_box import santa_hat                               # noqa: E402
 
 W, H = 210.0, 297.0
-COLS, ROWS, LW, LH = 4, 11, 48.5, 25.4
+COLS, ROWS, LW, LH = 4, 14, 48.5, 20.0
 X0, Y0 = (W - COLS * LW) / 2, (H - ROWS * LH) / 2
 PT = 72 / 25.4
 LOGO_W = 38.0
 LOGO_H = LOGO_W * 317 / 1181
 
-STYLES = [  # background, logo, script, snow
-    ("#7A1C2B", "#FFFFFF", "#F6E9D4", "#FFFFFF"),
-    ("#1F4D3A", "#FFFFFF", "#E9C46A", "#F4EBD8"),
-    ("#FBF6EC", "#336AD9", "#C8324A", None),
-    ("#336AD9", "#FFFFFF", "#FFFFFF", "#FFFFFF"),
+BLUE = "#336AD9"
+STYLES = [  # background, logo (always the blue NARIN), script, snow dots
+    ("#FBF6EC", BLUE, "#C8324A", "#9DB8E3"),
+    ("#FFFFFF", BLUE, "#C8324A", "#9DB8E3"),
+    ("#F6D6E4", BLUE, "#B0243A", "#FFFFFF"),
+    ("#E3EDFB", BLUE, "#C8324A", "#FFFFFF"),
 ]
 
 
-EVERYDAY = [  # background, logo, tagline, (no snow)
-    ("#336AD9", "#FFFFFF", "#FFFFFF", None),
-    ("#FBF6EC", "#336AD9", "#336AD9", None),
-    ("#FFFFFF", "#336AD9", "#336AD9", None),
-    ("#F6D6E4", "#336AD9", "#336AD9", None),
+EVERYDAY = [  # background, logo, tagline, (no snow) – blue logo on soft light grounds
+    ("#FBF6EC", BLUE, BLUE, None),
+    ("#FFFFFF", BLUE, BLUE, None),
+    ("#F6D6E4", BLUE, BLUE, None),
+    ("#E3EDFB", BLUE, BLUE, None),
 ]
 
 
@@ -41,9 +41,10 @@ def label_everyday(x, y, style, seed):
     """Everyday sticker: big logo, 'Květiny · Dárky · Rostliny' under it, nothing seasonal."""
     bg, logo_c, tag_c, _ = style
     out = [f'<rect x="{x:.3f}" y="{y:.3f}" width="{LW}" height="{LH}" fill="{bg}"/>']
-    lx, ly = x + (LW - LOGO_W) / 2, y + 4.6
+    lx, ly = x + (LW - LOGO_W) / 2, y + 3.0
     out.append(MC.logo(lx, ly, LOGO_W, logo_c))
-    t, _ = MC.text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, x + LW / 2, y + LH - 4.4, tag_c, "middle", 0.04)
+    base = ly + 299 / 317 * LOGO_H + 3.4                       # right under the letters
+    t, _ = MC.text("Květiny · Dárky · Rostliny", "HankenGrotesk-Medium.ttf", 3.0, x + LW / 2, base, tag_c, "middle", 0.04)
     out.append(t)
     return "".join(out)
 
@@ -54,9 +55,9 @@ def label(x, y, style, seed):
     if snow:
         rnd = random.Random(seed)
         for _ in range(9):
-            sx, sy = rnd.uniform(x + 1.5, x + LW - 1.5), rnd.choice([rnd.uniform(y + 1.2, y + 3.4), rnd.uniform(y + LH - 3.0, y + LH - 1.2)])
+            sx, sy = rnd.choice([rnd.uniform(x + 1.2, x + 4.2), rnd.uniform(x + LW - 4.2, x + LW - 1.2)]), rnd.uniform(y + 1.5, y + LH - 1.5)
             out.append(f'<circle cx="{sx:.2f}" cy="{sy:.2f}" r="{rnd.uniform(0.25, 0.5):.2f}" fill="{snow}" fill-opacity="0.85"/>')
-    lx, ly = x + (LW - LOGO_W) / 2, y + 4.4
+    lx, ly = x + (LW - LOGO_W) / 2, y + 2.5
     out.append(MC.logo(lx, ly, LOGO_W, logo_c))
     # Santa hat on the I (I centre at 0.7257 of the logo width, letter top at 44/317 of its height)
     hx, hy = lx + 0.7257 * LOGO_W, ly + 44 / 317 * LOGO_H + 0.25
@@ -65,7 +66,7 @@ def label(x, y, style, seed):
     w2, a2 = MC.text("Vánoce", "GreatVibes-Regular.ttf", 5.6, 0, 0, script_c)
     gap = 1.6
     sx = x + LW / 2 - (a1 + gap + a2) / 2
-    by = y + LH - 3.6
+    by = ly + 299 / 317 * LOGO_H + 5.3                         # right under the letters
     out.append(f'<g transform="translate({sx:.3f} {by:.3f})">{w1}</g><g transform="translate({sx + a1 + gap:.3f} {by:.3f})">{w2}</g>')
     return "".join(out)
 
