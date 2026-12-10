@@ -1,6 +1,6 @@
 <!--
   NARIN: kytice na hlavni strance. HTML blok T123 mezi bannery a katalogem.
-  Pruvodce vyberem: vidna je cast velkeho kola se sektory, v kazdem kytice, znacka vlevo; kolo se otaci, lehce rozmazane s kyticemi (asi 70 procent kytice, stejna velikost).
+  Pruvodce vyberem: vidna je cast velkeho kola se sektory, v kazdem kytice, znacka nahore; kolo se otaci, lehce rozmazane s kyticemi (asi 70 procent kytice, stejna velikost).
   V klidu buben sam cvaka pres vsechny kytice a kovky, ktere jsme kdy meli. Po kazde odpovedi se roztoci a zastavi
   na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci ukaze kytici s popisem.
   Klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
@@ -23,24 +23,24 @@
 .nbs-bulbs{display:none}
 .nbs-bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7e1410;transition:background .12s,box-shadow .12s}
 .nbs-bulb.on{background:#fff4c9;box-shadow:0 0 6px 2px rgba(255,214,102,.95),0 0 14px 4px rgba(255,190,60,.45)}
-.nbs-win{position:relative;height:250px;border-radius:22px;overflow:hidden;background:#fff}
-@media (min-width:900px){.nbs-win{height:300px}}
+.nbs-win{position:relative;height:240px;border-radius:22px;overflow:hidden;background:#fff}
+@media (min-width:900px){.nbs-win{height:290px}}
 .nbs-strip{position:absolute;inset:0}
 .nbs-strip{position:absolute;inset:0}
-.nbs-wheel{position:absolute;border-radius:50%;will-change:transform;background:repeating-conic-gradient(from -15deg,rgba(22,24,29,.1) 0 .35deg,transparent .35deg 30deg),repeating-conic-gradient(from -15deg,#fff 0 30deg,#fdf1f0 30deg 60deg);box-shadow:0 0 0 1px rgba(22,24,29,.08),inset 0 0 0 7px #fff,inset 0 0 0 8.5px rgba(232,50,46,.55),0 18px 40px -24px rgba(22,24,29,.4)}
+.nbs-wheel{position:absolute;border-radius:50%;will-change:transform;background:repeating-conic-gradient(from -18deg,rgba(22,24,29,.1) 0 .35deg,transparent .35deg 36deg),repeating-conic-gradient(from -18deg,#fff 0 36deg,#fdf1f0 36deg 72deg);box-shadow:0 0 0 1px rgba(22,24,29,.08),inset 0 0 0 7px #fff,inset 0 0 0 8.5px rgba(232,50,46,.55),0 18px 40px -24px rgba(22,24,29,.4)}
 .nbs-hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,24,29,.08),0 6px 18px -8px rgba(22,24,29,.35)}
 .nbs-node{position:absolute;left:50%;top:50%;border-radius:50%;background-color:#fff;background-repeat:no-repeat;box-shadow:0 6px 18px -8px rgba(22,24,29,.35),0 0 0 3px #fff;transition:filter .9s ease,opacity .6s ease,box-shadow .6s;will-change:transform}
 .nbs.veil .nbs-node{filter:blur(2.5px)}
 .nbs.picked .nbs-node{opacity:.35}
 .nbs.picked .nbs-node.hi{opacity:1;box-shadow:0 14px 30px -12px rgba(22,24,29,.45),0 0 0 2px #fff;z-index:2}
-.nbs-win::after{content:'';position:absolute;left:6px;top:50%;z-index:3;width:0;height:0;margin-top:-9px;border:9px solid transparent;border-left:13px solid var(--red);border-right:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
-.nbs-hint{position:absolute;right:12px;bottom:10px;z-index:4;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px -8px rgba(22,24,29,.3);display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .6s}
+.nbs-win::after{content:'';position:absolute;left:50%;top:6px;z-index:3;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--red);border-bottom:0}
+.nbs-hint{position:absolute;left:50%;bottom:10px;z-index:4;transform:translateX(-50%);padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px -8px rgba(22,24,29,.3);display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .6s}
 .nbs-hint i{font-size:15px}
 .nbs.veil .nbs-hint{opacity:1}
 .nbs-glass{display:none}
 .nbs-pay{display:none}
-.nbs-tag{position:absolute;right:12px;bottom:12px;z-index:5;transform:translateY(8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
-.nbs-tag.on{opacity:1;transform:none}
+.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
+.nbs-tag.on{opacity:1;transform:translate(-50%,0)}
 .nbs-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .nbs-tag em{font-style:normal;color:var(--muted);font-weight:500}
 .nbs-petals{position:absolute;inset:-20px;z-index:6;pointer-events:none;overflow:visible}
@@ -418,7 +418,7 @@
 
 
   // ----- kolo: kytice po obvodu, otaci se cele kolo (jen transform, plynule) -----
-  var SLOTS = 12, nx = 0, lock = -1, seq = [], nodes = [], wheel = null, ang = 0, vel = 10, base = 10, raf = 0, last = 0, tw = null, visible = true, busy = false, S = 86, R = 330, topY = 90, hi = -1;
+  var SLOTS = 10, nx = 0, lock = -1, seq = [], nodes = [], wheel = null, ang = 0, vel = 10, base = 10, raf = 0, last = 0, tw = null, visible = true, busy = false, S = 86, R = 330, topY = 90, hi = -1;
   function cropCss(src, w) {
     var c = FILL[String(src).replace(CDN, '')] || [-0.05, -0.02, 1.1, 0.8];
     var bw = w / c[2], bh = bw / c[3], dy = (w - w / 1.1) / 2;
@@ -434,10 +434,10 @@
   var RW = 250;
   function geom() {
     var desk = win.clientWidth > 460;
-    S = desk ? 96 : 80; RW = desk ? 300 : 250; R = Math.round(RW * 0.68);
+    S = desk ? 92 : 76; RW = desk ? 240 : 200; R = Math.round(RW * 0.68);
     wheel.style.width = wheel.style.height = (2 * RW) + 'px';
     wheel.style.margin = (-RW) + 'px 0 0 ' + (-RW) + 'px';
-    wheel.style.left = (30 + RW) + 'px'; wheel.style.top = Math.round(win.clientHeight / 2) + 'px';
+    wheel.style.left = Math.round(win.clientWidth / 2) + 'px'; wheel.style.top = (26 + RW) + 'px';
     nodes.forEach(function (n) { n.style.width = n.style.height = S + 'px'; n.style.margin = (-S / 2) + 'px 0 0 ' + (-S / 2) + 'px'; n.style.cssText += ';' + cropCss(n.__src, S); });
   }
   function build() {
@@ -449,8 +449,8 @@
   }
   function paint() {
     var N = nodes.length, step = 360 / N;
-    // znacka je vlevo: kolo je otocene o 90 stupnu
-    var W = ang - 90;
+    // znacka je nahore
+    var W = ang;
     wheel.style.transform = 'rotate(' + W.toFixed(2) + 'deg)';
     for (var i = 0; i < N; i++) {
       var th = i * step;
