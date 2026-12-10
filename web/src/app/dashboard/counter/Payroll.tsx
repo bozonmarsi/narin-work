@@ -149,8 +149,11 @@ export function Payroll({ data }: { data: CounterData }) {
                 {list.map((x) => {
                   const name = staff.find((s) => s.id === x.staff_id)?.name ?? "?";
                   return (
-                    <div key={x.id} className={`mt-0.5 truncate rounded px-1 text-[10px] ${color.get(x.staff_id)}`}>
-                      {name} {h1(paidHours(x))}
+                    <div key={x.id} className={`mt-0.5 rounded px-1 text-[10px] leading-tight ${color.get(x.staff_id)}`}>
+                      <div className="truncate font-medium">{name}</div>
+                      <div className="truncate">
+                        {hhmm(x.started_at)}–{x.ended_at ? hhmm(x.ended_at) : "…"}
+                      </div>
                     </div>
                   );
                 })}
@@ -164,12 +167,63 @@ export function Payroll({ data }: { data: CounterData }) {
       {payFor && <PayPanel s={payFor} rpc={rpc} onClose={() => setPayFor(null)} />}
       {msg && <p className="text-xs text-rose-600">{msg}</p>}
 
+      <ShiftList staff={staff} shifts={shifts.filter((x) => inMonth(x.started_at))} color={color} onDay={setDay} />
+
       <Payments staff={staff} payments={payments.filter((p) => p.paid_on.startsWith(month))} rpc={rpc} />
     </section>
   );
 }
 
 type Rpc = (fn: string, args: Record<string, unknown>) => Promise<boolean>;
+
+// Подробно: каждая смена месяца - день, со скольки до скольки, перерывы, часы. Фильтр по человеку.
+function ShiftList({ staff, shifts, color, onDay }: { staff: Staff[]; shifts: Shift[]; color: Map<string, string>; onDay: (d: string) => void }) {
+  const [who, setWho] = useState<string>("all");
+  const people = staff.filter((s) => shifts.some((x) => x.staff_id === s.id));
+  const list = shifts.filter((x) => who === "all" || x.staff_id === who);
+  const total = list.reduce((a, x) => a + paidHours(x), 0);
+  if (shifts.length === 0) return null;
+  return (
+    <div className={`${card} p-3`}>
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-sm font-medium">Все смены за месяц</span>
+        {[{ id: "all", name: "Все" }, ...people].map((p) => (
+          <button
+            key={p.id}
+            onClick={() => setWho(p.id)}
+            className={`rounded-full px-2.5 py-0.5 text-xs ${who === p.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "bg-zinc-100 dark:bg-zinc-800"}`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+        {list.map((x) => {
+          const d = new Date(x.started_at);
+          const brks = (x.staff_breaks ?? []).filter((b) => b.ended_at);
+          return (
+            <button key={x.id} onClick={() => onDay(dayKey(d))} className="flex w-full flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1.5 text-left text-sm">
+              <span className="w-24 text-zinc-500 first-letter:uppercase">{d.toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "short" })}</span>
+              <span className={`rounded-full px-2 text-xs font-medium ${color.get(x.staff_id)}`}>{staff.find((s) => s.id === x.staff_id)?.name ?? "?"}</span>
+              <span className="font-medium tabular-nums">
+                {hhmm(x.started_at)}–{x.ended_at ? hhmm(x.ended_at) : "сейчас"}
+              </span>
+              <span className="tabular-nums">{h1(paidHours(x))}</span>
+              {brks.length > 0 && (
+                <span className="text-xs text-zinc-500">перерыв {brks.map((b) => `${hhmm(b.started_at)}–${hhmm(b.ended_at!)}`).join(", ")}</span>
+              )}
+              {!x.ended_at && <span className="text-xs text-amber-600">смена не закрыта</span>}
+              {x.note && <span className="text-xs text-zinc-400">{x.note}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-2 border-t border-zinc-100 pt-2 text-right text-sm dark:border-zinc-800">
+        Итого: <b>{h1(total)}</b>
+      </div>
+    </div>
+  );
+}
 
 function DayPanel({ day, staff, shifts, rpc, onClose }: { day: string; staff: Staff[]; shifts: Shift[]; rpc: Rpc; onClose: () => void }) {
   const [who, setWho] = useState(staff.find((s) => s.active)?.id ?? "");
