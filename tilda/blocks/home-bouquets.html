@@ -425,16 +425,15 @@
     return 'background-image:url(' + JSON.stringify(src) + ');background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c[0] * bw).toFixed(1) + 'px ' + (-c[1] * bh + dy).toFixed(1) + 'px';
   }
   function buildSeq() {
-    var srcs = Object.keys(FILL).map(function (k) { return CDN + k; });
-    items.forEach(function (it) { var s = imgOf(it); if (s && srcs.indexOf(s) < 0) srcs.push(s); });
-    var a = srcs.slice(), r = 7;
+    // na kole jen fotky kytic (bez vencu, kovek a vanocnich kompozic)
+    var a = Object.keys(FILL).filter(function (k) { return /kytice/.test(k); }).map(function (k) { return CDN + k; }), r = 7;
     for (var i = a.length - 1; i > 0; i--) { r = (r * 16807) % 2147483647; var j = r % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
     seq = a;
   }
   var RW = 250;
   function geom() {
     var desk = win.clientWidth > 460;
-    S = desk ? 92 : 76; RW = desk ? 240 : 200; R = Math.round(RW * 0.68);
+    S = desk ? 120 : 100; RW = desk ? 300 : 250; R = Math.round(RW * 0.68);
     wheel.style.width = wheel.style.height = (2 * RW) + 'px';
     wheel.style.margin = (-RW) + 'px 0 0 ' + (-RW) + 'px';
     wheel.style.left = Math.round(win.clientWidth / 2) + 'px'; wheel.style.top = (26 + RW) + 'px';
@@ -455,7 +454,7 @@
     for (var i = 0; i < N; i++) {
       var th = i * step;
       var t = 'rotate(' + th + 'deg) translateY(' + (-R) + 'px) rotate(' + (-th - W).toFixed(2) + 'deg)';
-      if (i === hi) t += ' scale(1.75)';
+      if (i === hi) t += ' scale(1.6)';
       // dole (mimo okno) ceka bunka na dalsi kytici: tak se kolem protoci vsechny kytice
       var lap = Math.floor((th + ang + 180) / 360);
       if (nodes[i].__lap !== null && lap !== nodes[i].__lap && i !== lock) setSrc(i, seq[nx++ % seq.length]);
