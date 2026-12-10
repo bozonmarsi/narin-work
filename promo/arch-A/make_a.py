@@ -20,6 +20,8 @@ HERE = pathlib.Path(__file__).parent
 CARDS = HERE.parent / "cards"
 TOOLS = pathlib.Path(sys.argv[1])
 A_MARK = (CARDS / "a_mark.svgfrag").read_text(encoding="utf-8")
+DAISY = (HERE.parent / "shop" / "daisy_path.txt").read_text().strip()      # the label daisy, 100 x 100 centred
+HOLE = "M8.5 0A8.5 8.5 0 1 0 -8.5 0A8.5 8.5 0 1 0 8.5 0Z"
 BOX = (528.5, 172.5, 690.0, 356.5)
 AW, AH = 1440.0, 700.0
 A_H = 380.0
@@ -43,6 +45,21 @@ def sparkle(cx, cy, R, rot=0.0):
             pts.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
                         (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]))
     return "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z"
+
+
+# label daisies round the A: (dx, dy) relative to the A box, diameter, colour, rotation
+DAISIES = [(-150, 300, 110, "#FFD84A", 10), (-55, 352, 66, "#F3CDF6", 35), (A_W + 150, 315, 96, "#FF3B2F", 20),
+           (A_W + 62, 362, 58, "#8B55F6", 5), (A_W + 205, 200, 46, "#2A9A4B", 40), (-215, 190, 42, "#FF3B2F", 15)]
+
+
+def daisy(cx, cy, d, color, rot, cut=False):
+    """A label daisy on a round white sticker (a circle is the easiest shape to cut), cream centre instead of the hole."""
+    k = d / 100
+    stroke = ' stroke="#9A9A9A" stroke-width="0.6" stroke-dasharray="3 2"' if cut else ""
+    centre = "#FFFFFF" if color == "#FFD84A" else "#FFD84A"
+    return (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{d / 2 + 6:.2f}" fill="#FFFFFF"{stroke}/>'
+            f'<path transform="translate({cx:.2f} {cy:.2f}) rotate({rot}) scale({k:.4f})" fill="{color}" d="{DAISY}"/>'
+            f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{d * 0.085:.2f}" fill="{centre}"/>')
 
 
 def a_group(x, y):
@@ -112,6 +129,7 @@ def main():
             f'<path d="M{-fr} {AH} A{AW / 2 + fr} {AH + fr} 0 0 1 {AW + fr} {AH} Z" fill="#B88A55"/>'
             f'<defs><clipPath id="arch"><path d="{arch}"/></clipPath></defs>'
             f'<g clip-path="url(#arch)"><rect width="{AW}" height="{AH}" fill="{CURTAIN}"/>{folds}</g>'
+            + "".join(daisy(ox + dx, oy + dy, dd, c, r) for dx, dy, dd, c, r in DAISIES)
             + pieces(ox, oy, d, cut=False) + sparkles(ox, oy, cut=False))
     (HERE / "nahled.svg").write_text(svg(AW + 160, AH + 120, f'<g transform="translate(80 80)">{body}</g>', "preview"), encoding="utf-8")
     # ---- full-size cut sheet: the A alone (sparkles get their own page)
@@ -145,6 +163,12 @@ def main():
                  f'<path d="{sparkle(cx, cy, R, rot)}" fill="{GOLD}"/>')
     body += f'<text x="{pw - m}" y="{ph - 3}" font-family="sans-serif" font-size="5" text-anchor="end" fill="#888">hvězdičky</text>'
     pages.append(("hvezdicky", body))
+    slots = [(72, 72), (140, 165), (45, 180), (170, 60), (60, 255), (150, 255)]   # largest first, no overlaps
+    body = f'<rect width="{pw}" height="{ph}" fill="#FFFFFF"/>'
+    for (cx, cy), (dx, dy, dd, c, r) in zip(slots, sorted(DAISIES, key=lambda q: -q[2])):
+        body += daisy(cx, cy, dd, c, r, cut=True)
+    body += f'<text x="{pw - m}" y="{ph - 3}" font-family="sans-serif" font-size="5" text-anchor="end" fill="#888">kopretiny</text>'
+    pages.append(("kopretiny", body))
     tiles = []
     for lab, body in pages:
         p = HERE / f"_tile-{lab}.svg"
