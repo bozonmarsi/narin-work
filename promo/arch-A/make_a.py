@@ -152,10 +152,12 @@ def main():
             pages.append((lab, f'<rect width="{pw}" height="{ph}" fill="#FFFFFF"/>'
                           f'<defs><clipPath id="c"><rect x="{m}" y="{m}" width="{sw}" height="{sh}"/></clipPath></defs>'
                           f'<g clip-path="url(#c)"><g transform="translate({m - tx} {m - ty})">{full}</g></g>'
-                          f'<rect x="{m}" y="{m}" width="{sw}" height="{sh}" fill="none" stroke="#CCCCCC" stroke-width="0.3"/>'
-                          f'<path d="M{m + ov} {m} V{m + sh} M{m} {m + ov} H{m + sw}" stroke="#E0A0A0" stroke-width="0.3" stroke-dasharray="2 2"/>'
+                          # overlap marks only in the white page margin, never over the artwork:
+                          # short ticks where the 10 mm overlap starts (left and top edge of the printed area)
+                          f'<path d="M{m + ov} {m - 6} V{m - 1} M{m + ov} {m + sh + 1} V{m + sh + 6} '
+                          f'M{m - 6} {m + ov} H{m - 1} M{m + sw + 1} {m + ov} H{m + sw + 6}" stroke="#C04060" stroke-width="0.4"/>'
                           f'<text x="{pw - m}" y="{ph - 3}" font-family="sans-serif" font-size="5" text-anchor="end" fill="#888">{lab}  ·  '
-                          f'řada {j + 1}/{ny}, sloupec {i + 1}/{nx}  ·  překryv 10 mm (čárkovaná čára)</text>'))
+                          f'řada {j + 1}/{ny}, sloupec {i + 1}/{nx}  ·  překryv 10 mm (podle značek na okraji)</text>'))
     sp = [(105, 85, SPARKS[0][2], 8), (70, 215, SPARKS[1][2], -10), (160, 210, SPARKS[2][2], 15)]
     body = f'<rect width="{pw}" height="{ph}" fill="#FFFFFF"/>'
     for cx, cy, R, rot in sp:
