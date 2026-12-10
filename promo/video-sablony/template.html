@@ -1,0 +1,168 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NARIN – vánoční šablony (story)</title>
+<style>
+@font-face{font-family:Fr;src:url(%%Fraunces-SoftItalic.ttf%%)}
+@font-face{font-family:GV;src:url(%%GreatVibes-Regular.ttf%%)}
+@font-face{font-family:HG;src:url(%%HankenGrotesk-Medium.ttf%%)}
+html,body{margin:0;background:#000}canvas{display:block}
+#bar{position:fixed;left:0;bottom:0;color:#fff;font:14px sans-serif;padding:4px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="bar"></div>
+<script>
+// Instagram story, 1080 x 1920, 15 s. Key text kept inside the story safe zone (y 260 .. 1580).
+const W = 1080, H = 1920, DUR = 15;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const IMG = {};
+const SRC = {logoW: '%%logo_white.svg%%', logoB: '%%logo_blue.svg%%', p1: '%%page1.png%%', p2: '%%page2.png%%', p5: '%%page5.png%%'};
+const BURG = '#7A1C2B', BURG_D = '#5E1220', CREAM = '#F6E9D4', GOLD = '#E9C46A', GREEN = '#1F4D3A', BLUE = '#336AD9';
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const easeIO = t => t < 0 ? 0 : t > 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const win = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const fade = (t, a, b, c, d) => Math.min(win(t, a, b), 1 - win(t, c, d));
+
+// deterministic random
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const SNOW = Array.from({length: 120}, () => ({x: rnd() * W, y: rnd() * H, r: 2 + rnd() * 5, v: 40 + rnd() * 70, w: rnd() * 6.28, a: .35 + rnd() * .5}));
+const STARCOL = ['#F2C14E', '#E8604C', '#F4A6C0', '#8FC1E8', '#A8C77F', CREAM];
+const FLY = Array.from({length: 14}, (_, i) => ({x: 120 + rnd() * 840, y0: -200 - rnd() * 900, s: 30 + rnd() * 45, n: [4, 5, 8, 8, 6][i % 5], c: STARCOL[i % 6], rot: rnd() * 6.28, vr: (rnd() - .5) * 1.2, v: 230 + rnd() * 160}));
+
+function starPath(cx, cy, R, n, inner, rot = 0) {
+  g.beginPath();
+  for (let i = 0; i < 2 * n; i++) {
+    const r = i % 2 ? R * inner : R, a = rot + Math.PI * i / n - Math.PI / 2;
+    i ? g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)) : g.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+  }
+  g.closePath();
+}
+function sparkle(cx, cy, R, rot = 0) {
+  g.beginPath();
+  for (let q = 0; q < 4; q++) {
+    const a0 = rot + q * Math.PI / 2 - Math.PI / 2, a1 = a0 + Math.PI / 2;
+    const p0 = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)];
+    const c = [cx + .16 * R * (Math.cos(a0) + Math.cos(a1)), cy + .16 * R * (Math.sin(a0) + Math.sin(a1))];
+    q ? g.lineTo(...p0) : g.moveTo(...p0); g.quadraticCurveTo(c[0], c[1], p1[0], p1[1]);
+  }
+  g.closePath();
+}
+function text(s, x, y, font, col, align = 'center', alpha = 1, track = 0) {
+  g.save(); g.globalAlpha *= alpha; g.fillStyle = col; g.font = font; g.textAlign = align; g.textBaseline = 'alphabetic';
+  if (track) g.letterSpacing = track + 'px';
+  g.fillText(s, x, y); g.restore();
+}
+function drawImg(im, cx, cy, w, alpha = 1, rot = 0, shadow = 0) {
+  const h = w * im.height / im.width;
+  g.save(); g.globalAlpha *= alpha; g.translate(cx, cy); g.rotate(rot);
+  if (shadow) { g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = shadow; g.shadowOffsetY = shadow * .4; }
+  g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
+}
+
+function background(t) {
+  const gr = g.createRadialGradient(W / 2, H * .38, 100, W / 2, H * .5, H * .75);
+  gr.addColorStop(0, '#8E2334'); gr.addColorStop(1, BURG_D);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (const s of SNOW) {                       // gentle snow
+    const y = (s.y + s.v * t) % (H + 20) - 10, x = s.x + Math.sin(s.w + t * .9) * 18;
+    g.globalAlpha = s.a; g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+function garland(t, y, alpha) {                  // a string of paper stars across the top
+  g.save(); g.globalAlpha = alpha;
+  g.strokeStyle = 'rgba(246,233,212,.55)'; g.lineWidth = 3; g.beginPath();
+  for (let x = -20; x <= W + 20; x += 10) { const yy = y + 60 * Math.sin(Math.PI * x / W); x === -20 ? g.moveTo(x, yy) : g.lineTo(x, yy); }
+  g.stroke();
+  for (let i = 0; i < 7; i++) {
+    const x = 90 + i * 150, yy = y + 60 * Math.sin(Math.PI * x / W), sw = Math.sin(t * 1.6 + i) * .18;
+    g.save(); g.translate(x, yy); g.rotate(sw);
+    g.strokeStyle = 'rgba(246,233,212,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 30); g.stroke();
+    g.fillStyle = STARCOL[i % 6]; starPath(0, 62, 32, [5, 8, 4][i % 3], [.45, .5, .3][i % 3]); g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+
+function scene(t) {
+  background(t);
+  // ---- 0–3.2 s: logo + title
+  const a1 = fade(t, .2, 1.0, 2.8, 3.3);
+  if (a1 > 0) {
+    garland(t, 150 - 120 * (1 - ease(win(t, 0, 1.2))), a1);
+    drawImg(IMG.logoW, W / 2, 760 - 30 * (1 - ease(win(t, .2, 1.1))), 560, a1);
+    text('Vánoční šablony', W / 2, 1010, '120px GV', CREAM, 'center', fade(t, .7, 1.5, 2.8, 3.3));
+    text('ZDARMA KE STAŽENÍ', W / 2, 1110, '40px HG', GOLD, 'center', fade(t, 1.1, 1.8, 2.8, 3.3), 10);
+    g.save(); g.globalAlpha = fade(t, 1.3, 2, 2.8, 3.3); g.fillStyle = GOLD; sparkle(W / 2 + 330, 930, 34, t * .6); g.fill(); sparkle(W / 2 - 340, 1040, 22, -t * .5); g.fill(); g.restore();
+  }
+  // ---- 3–7.2 s: the stencil pages fan in
+  const a2 = fade(t, 3.0, 3.5, 6.9, 7.4);
+  if (a2 > 0) {
+    text('Hvězdy, ptáčci,', W / 2, 430, '84px Fr', CREAM, 'center', a2);
+    text('rampouchy a girlandy', W / 2, 530, '84px Fr', CREAM, 'center', a2);
+    const pages = [[IMG.p1, -0.16, -170], [IMG.p5, 0.12, 170], [IMG.p2, 0, 0]];
+    pages.forEach(([im, rot, dx], i) => {
+      const k = ease(win(t, 3.3 + i * .35, 4.3 + i * .35));
+      drawImg(im, W / 2 + dx * k, 1060 + 500 * (1 - k), 560, a2 * k, rot * k, 40);
+    });
+    text('5 stránek A4 k vytištění', W / 2, 1580, '40px HG', GOLD, 'center', fade(t, 4.6, 5.2, 6.9, 7.4), 2);
+  }
+  // ---- 7–11.6 s: where to find them
+  const a3 = fade(t, 7.1, 7.6, 11.3, 11.8);
+  if (a3 > 0) {
+    text('Kde je najdeš?', W / 2, 420, '96px GV', CREAM, 'center', a3);
+    // phone
+    const k = ease(win(t, 7.3, 8.2));
+    const px = W / 2, py = 1020 + 400 * (1 - k), pw = 520, ph = 900;
+    g.save(); g.globalAlpha = a3 * k;
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 50; g.shadowOffsetY = 20;
+    g.fillStyle = '#16161A'; g.beginPath(); g.roundRect(px - pw / 2, py - ph / 2, pw, ph, 70); g.fill();
+    g.shadowColor = 'transparent';
+    g.fillStyle = '#FBF6EC'; g.beginPath(); g.roundRect(px - pw / 2 + 18, py - ph / 2 + 18, pw - 36, ph - 36, 54); g.fill();
+    // url bar
+    g.fillStyle = '#ECE4D6'; g.beginPath(); g.roundRect(px - 200, py - ph / 2 + 70, 400, 62, 31); g.fill();
+    const url = 'vezminarin.cz/tap', typed = Math.floor(url.length * win(t, 8.0, 9.0));
+    text(url.slice(0, typed), px, py - ph / 2 + 112, '30px HG', '#333333', 'center');
+    drawImg(IMG.logoB, px, py - 220, 330);
+    // buttons
+    const btn = [['Objednat kytici', '#E3EDFB', BLUE], ['Vánoční šablony', BURG, '#FFFFFF'], ['Instagram', '#E3EDFB', BLUE]];
+    btn.forEach(([lab, bg, fg], i) => {
+      const by = py - 70 + i * 120, kk = ease(win(t, 8.9 + i * .15, 9.4 + i * .15));
+      const hi = i === 1 ? 1 + .05 * Math.sin(clamp((t - 9.9) * 6, 0, Math.PI)) : 1;
+      g.save(); g.globalAlpha *= kk; g.translate(px, by); g.scale(hi, hi);
+      g.fillStyle = bg; g.beginPath(); g.roundRect(-200, -42, 400, 84, 42); g.fill();
+      text(lab, 0, 13, '34px HG', fg, 'center');
+      if (i === 1) { g.fillStyle = GOLD; sparkle(-160, 0, 16, t); g.fill(); sparkle(160, 0, 16, -t); g.fill(); }
+      g.restore();
+    });
+    // tap
+    const tp = win(t, 9.7, 10.4);
+    if (tp > 0 && tp < 1) {
+      g.globalAlpha = a3 * (1 - tp); g.strokeStyle = '#FFFFFF'; g.lineWidth = 6;
+      g.beginPath(); g.arc(px + 110, py + 50, 20 + 70 * tp, 0, 6.283); g.stroke();
+    }
+    g.restore();
+    text('stáhni · vytiskni · vystřihni', W / 2, 1585, '44px HG', GOLD, 'center', fade(t, 10.0, 10.5, 11.3, 11.8), 1);
+  }
+  // ---- 11.4–15 s: stars fall, end card
+  if (t > 11.4) {
+    for (const s of FLY) {
+      const tt = t - 11.4, y = s.y0 + s.v * tt;
+      g.save(); g.globalAlpha = clamp(1.6 - tt * .25, 0, 1) * .95; g.fillStyle = s.c;
+      if (s.n === 4) sparkle(s.x, y, s.s, s.rot + s.vr * tt); else starPath(s.x, y, s.s, s.n, s.n === 8 ? .5 : .45, s.rot + s.vr * tt);
+      g.fill(); g.restore();
+    }
+    const a4 = ease(win(t, 11.7, 12.5));
+    drawImg(IMG.logoW, W / 2, 760, 520, a4);
+    text('Šablony najdeš na', W / 2, 960, '46px HG', CREAM, 'center', a4, 1);
+    text('vezminarin.cz/tap', W / 2, 1060, '78px Fr', '#FFFFFF', 'center', ease(win(t, 12.0, 12.8)));
+    text('Veselé Vánoce', W / 2, 1260, '110px GV', GOLD, 'center', ease(win(t, 12.6, 13.5)));
+  }
+}
+
+let t0 = performance.now(), paused = false, cur = 0;
+function frame() { if (!paused) { cur = ((performance.now() - t0) / 1000) % DUR; scene(cur); document.getElementById('bar').textContent = cur.toFixed(2); } requestAnimationFrame(frame); }
+Promise.all([...Object.entries(SRC).map(([k, s]) => new Promise(r => { const im = new Image(); im.onload = r; im.src = s; IMG[k] = im; })),
+  document.fonts.load('80px GV'), document.fonts.load('80px Fr'), document.fonts.load('40px HG')]).then(() => {
+  window.__kovka = {dur: DUR, pause() { paused = true; }, seek(s) { seed = 7; scene(s); }};
+  frame();
+});
+</script></body></html>
