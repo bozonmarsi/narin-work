@@ -1,6 +1,6 @@
 <!--
   NARIN: kytice na hlavni strance. HTML blok T123 mezi bannery a katalogem.
-  Pruvodce vyberem: vidna je cast velkeho kola se sektory, v kazdem kytice, znacka nahore; kolo se otaci, lehce rozmazane s kyticemi (asi 70 procent kytice, stejna velikost).
+  Pruvodce vyberem: horni cast velkeho kola se sektory a kyticemi (bez ramu, pres celou sirku), znacka nahore; v rozich krok a tlacitka; vse na jednu obrazovku s kyticemi (asi 70 procent kytice, stejna velikost).
   V klidu buben sam cvaka pres vsechny kytice a kovky, ktere jsme kdy meli. Po kazde odpovedi se roztoci a zastavi
   na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci ukaze kytici s popisem.
   Klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
@@ -10,49 +10,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-/* ===== pruvodce jako hraci automat: buben s vrsky kytic ===== */
-.nbs{padding:22px 0 30px}
-.nbs-wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.nbs-head{text-align:center;margin-bottom:16px}
-.nbs-head h2{font-size:clamp(22px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:6px 0 0}
+/* ===== pruvodce: kolo s kyticemi, vse na jednu obrazovku ===== */
+.nbs{padding:18px 0 24px;overflow:hidden}
+.nbs-wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.nbs-head{text-align:center;margin-bottom:2px}
+.nbs-head h2{font-size:clamp(23px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:6px 0 0}
 .nbs-head h2 b{font-weight:600;color:var(--red)}
-.nbs-head p{font-size:14px;color:var(--ink2);margin-top:6px}
-.nbs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-@media (min-width:900px){.nbs-grid{grid-template-columns:420px minmax(0,1fr);gap:36px;align-items:center}}
-.nbs-frame{position:relative;border-radius:28px;padding:8px;background:#fff;box-shadow:0 24px 60px -34px rgba(22,24,29,.35),inset 0 0 0 1px var(--line)}
-.nbs-bulbs{display:none}
-.nbs-bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7e1410;transition:background .12s,box-shadow .12s}
-.nbs-bulb.on{background:#fff4c9;box-shadow:0 0 6px 2px rgba(255,214,102,.95),0 0 14px 4px rgba(255,190,60,.45)}
-.nbs-win{position:relative;height:240px;border-radius:22px;overflow:hidden;background:#fff}
-@media (min-width:900px){.nbs-win{height:290px}}
+.nbs-frame{position:relative;margin:0 -16px}
+.nbs-win{position:relative;height:262px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+@media (min-width:700px){.nbs-frame{margin:0}.nbs-win{height:320px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}}
 .nbs-strip{position:absolute;inset:0}
-.nbs-strip{position:absolute;inset:0}
+.nbs-cl{position:absolute;left:16px;top:14px;z-index:4;text-align:left}
+.nbs-stepn{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.nbs-stepn small{font-size:15px;font-weight:500;color:var(--muted);margin-left:1px}
+.nbs-lamps{display:flex;gap:4px;margin:8px 0 8px}
+.nbs-lamps span{width:12px;height:4px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}
+.nbs-lamps span.on{background:var(--ink)}
+.nbs-lamps span.cur{background:var(--red);width:22px}
+.nbs-hint{font-size:12px;line-height:1.35;color:var(--muted);transition:opacity .5s}
+.nbs:not(.veil) .nbs-hint{opacity:0}
+@media (max-width:699px){.nbs-hint{display:none}}
+.nbs-cr{position:absolute;right:16px;top:14px;z-index:4;display:flex;gap:8px}
+.nbs-cr button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;visibility:hidden;opacity:0;transition:opacity .3s,border-color .2s}
+.nbs-cr button.on{visibility:visible;opacity:1}
+.nbs-cr button:hover{border-color:var(--ink2)}
+@media (min-width:700px){.nbs-cl{left:0}.nbs-cr{right:0}}
 .nbs-wheel{position:absolute;border-radius:50%;will-change:transform;background:repeating-conic-gradient(from -18deg,rgba(22,24,29,.1) 0 .35deg,transparent .35deg 36deg),repeating-conic-gradient(from -18deg,#fff 0 36deg,#fdf1f0 36deg 72deg);box-shadow:0 0 0 1px rgba(22,24,29,.08),inset 0 0 0 7px #fff,inset 0 0 0 8.5px rgba(232,50,46,.55),0 18px 40px -24px rgba(22,24,29,.4)}
 .nbs-hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,24,29,.08),0 6px 18px -8px rgba(22,24,29,.35)}
 .nbs-node{position:absolute;left:50%;top:50%;border-radius:50%;background-color:#fff;background-repeat:no-repeat;box-shadow:0 6px 18px -8px rgba(22,24,29,.35),0 0 0 3px #fff;transition:filter .9s ease,opacity .6s ease,box-shadow .6s;will-change:transform}
 .nbs.veil .nbs-node{filter:blur(2.5px)}
 .nbs.picked .nbs-node{opacity:.35}
 .nbs.picked .nbs-node.hi{opacity:1;box-shadow:0 14px 30px -12px rgba(22,24,29,.45),0 0 0 2px #fff;z-index:2}
-.nbs-win::after{content:'';position:absolute;left:50%;top:6px;z-index:3;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--red);border-bottom:0}
-.nbs-hint{position:absolute;left:50%;bottom:10px;z-index:4;transform:translateX(-50%);padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px -8px rgba(22,24,29,.3);display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .6s}
-.nbs-hint i{font-size:15px}
-.nbs.veil .nbs-hint{opacity:1}
-.nbs-glass{display:none}
-.nbs-pay{display:none}
-.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
+.nbs-tag{display:none!important;position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
 .nbs-tag.on{opacity:1;transform:translate(-50%,0)}
 .nbs-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .nbs-tag em{font-style:normal;color:var(--muted);font-weight:500}
-.nbs-petals{position:absolute;inset:-20px;z-index:6;pointer-events:none;overflow:visible}
-.nbs-petal{position:absolute;top:0;width:12px;height:16px;border-radius:70% 0 70% 0;opacity:0}
 
-.nbs-panel{min-width:0}
-.nbs-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.nbs-stepn{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.nbs-lamps{display:flex;gap:6px}
-.nbs-lamps span{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}
-.nbs-lamps span.on{background:var(--ink)}
-.nbs-lamps span.cur{background:var(--red);width:34px}
 .nbs-stage{transition:opacity .22s ease,transform .22s ease}
 .nbs-stage.out{opacity:0;transform:translateY(8px)}
 .nbs-q{font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
@@ -65,9 +58,6 @@
 .nbs-chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
 .nbs-chip.sel i{color:#fff}
 .nbs-chips.busy{pointer-events:none}
-.nbs-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;min-height:22px}
-.nbs-nav button{border:none;background:none;padding:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--ink2);visibility:hidden}
-.nbs-nav button.on{visibility:visible}
 .nbs-res{animation:nbsUp .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nbsUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .nbs-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -85,6 +75,20 @@
 .nbs-again button i{font-size:18px;color:var(--ink2)}
 .nbs-again button:hover{border-color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.nbs *{transition:none!important;animation:none!important}}
+
+.nbs-strip::after{content:'';position:absolute;left:50%;top:8px;z-index:3;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--red);border-bottom:0}
+.nbs-panel{max-width:520px;margin:-14px auto 0;position:relative;z-index:2;text-align:center}
+.nbs-q{font-size:clamp(19px,2.2vw,23px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
+.nbs-chips{justify-content:center}
+.nbs-chip{height:42px;font-size:14.5px;padding:0 15px 0 11px}
+.nbs-name{margin:2px 0 8px}
+.nbs-why{justify-content:center}
+.nbs-text{margin:0 auto 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nbs-res .nbq-sizes{justify-content:center}
+.nbs-res p.nbq-when{text-align:center}
+.nbs-res .nbq-add{max-width:420px;margin:0 auto}
+.nbs-again{max-width:420px;margin:8px auto 0}
+.nbs-again button{height:42px}
 
 .nbq{--blue:#186ce0;--blue-d:#1257b8;--sky:#f3f7fd;--sky2:#e4edfb;--red:#e8322e;--red-soft:#fdeceb;--ink:#16181d;--ink2:#4a505b;--muted:#8a8f98;--line:#e9ebef;
   font-family:'Rubik',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;display:none;padding:8px 0 28px}
@@ -198,20 +202,13 @@
     <div class="nbs-head">
       <span class="nbq-eyebrow"><i></i>Kytice na míru</span>
       <h2>Najdeme kytici, <b>která sedí</b></h2>
-      <p>Čtyři krátké otázky a vybereme tu pravou.</p>
     </div>
-    <div class="nbs-grid">
-      <div class="nbs-frame">
-        <div class="nbs-bulbs"></div>
-        <div class="nbs-win"><div class="nbs-strip"></div><div class="nbs-glass"></div><div class="nbs-pay"></div><div class="nbs-tag"></div><div class="nbs-hint"><i class="ti ti-gift"></i>Kytici odhalíme na konci</div></div>
-        <div class="nbs-petals"></div>
-      </div>
-      <div class="nbs-panel">
-        <div class="nbs-top"><span class="nbs-stepn"></span><div class="nbs-lamps"></div></div>
-        <div class="nbs-stage"></div>
-        <div class="nbs-nav"><button type="button" class="nbs-back"><i class="ti ti-arrow-left"></i>Zpět</button><button type="button" class="nbs-reset"><i class="ti ti-refresh"></i>Začít znovu</button></div>
-      </div>
+    <div class="nbs-frame">
+      <div class="nbs-win"><div class="nbs-strip"></div><div class="nbs-tag"></div></div>
+      <div class="nbs-cl"><span class="nbs-stepn"></span><div class="nbs-lamps"></div><p class="nbs-hint">Kytici odhalíme<br>až na konci</p></div>
+      <div class="nbs-cr nbs-nav"><button type="button" class="nbs-back" aria-label="Zpět"><i class="ti ti-arrow-left"></i></button><button type="button" class="nbs-reset" aria-label="Začít znovu"><i class="ti ti-refresh"></i></button></div>
     </div>
+    <div class="nbs-panel"><div class="nbs-stage"></div></div>
   </div>
 </section>
 
@@ -432,11 +429,11 @@
   }
   var RW = 250;
   function geom() {
-    var desk = win.clientWidth > 460;
-    S = desk ? 120 : 100; RW = desk ? 300 : 250; R = Math.round(RW * 0.68);
+    var desk = win.clientWidth > 600;
+    S = desk ? 124 : 104; RW = desk ? 330 : 260; R = Math.round(RW * 0.68);
     wheel.style.width = wheel.style.height = (2 * RW) + 'px';
     wheel.style.margin = (-RW) + 'px 0 0 ' + (-RW) + 'px';
-    wheel.style.left = Math.round(win.clientWidth / 2) + 'px'; wheel.style.top = (26 + RW) + 'px';
+    wheel.style.left = Math.round(win.clientWidth / 2) + 'px'; wheel.style.top = (24 + RW) + 'px';
     nodes.forEach(function (n) { n.style.width = n.style.height = S + 'px'; n.style.margin = (-S / 2) + 'px 0 0 ' + (-S / 2) + 'px'; n.style.cssText += ';' + cropCss(n.__src, S); });
   }
   function build() {
@@ -483,7 +480,9 @@
     for (var i = 0; i < SLOTS; i++) { var p = mod(i * st + ang, 360), dd = Math.abs(p - 180); if (dd < bd) { bd = dd; best = i; } }
     lock = best; setSrc(best, src);
     var want = -best * st, a = ang + turns * 360 + 40;
-    tw = { a0: ang, a1: want + Math.ceil((a - want) / 360) * 360, t0: performance.now(), d: d, done: done };
+    var me = tw = { a0: ang, a1: want + Math.ceil((a - want) / 360) * 360, t0: performance.now(), d: d, done: done };
+    // pojistka: kdyz prohlizec zastavi animace (skryta karta), dokoncit i tak
+    setTimeout(function () { if (tw === me) { ang = me.a1; tw = null; vel = 0; paint(); if (me.done) me.done(); } }, d + 400);
   }
   // po odpovedi: kolo se roztoci a zase zpomali
   function shuffle(n, done) { vel = 260; setTimeout(function () { if (done) done(); }, 450); }
@@ -518,7 +517,7 @@
   }
 
   function renderLamps() {
-    stepn.textContent = step < qs.length ? 'Krok ' + (step + 1) + ' z ' + qs.length : 'Vaše kytice';
+    stepn.innerHTML = step < qs.length ? (step + 1) + '<small>/' + qs.length + '</small>' : '<i class="ti ti-check" style="font-size:26px;color:var(--red)"></i>';
     lamps.innerHTML = qs.map(function (q, i) { return '<span class="' + (i < step ? 'on' : i === step ? 'cur' : '') + '"></span>'; }).join('');
     back.classList.toggle('on', step > 0 && step < qs.length);
     reset.classList.toggle('on', step > 0);
