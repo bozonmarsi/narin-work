@@ -27,7 +27,7 @@ type Product = {
   order_unit_size: number | null;
   price_markup_multiplier: number | null;
 };
-type Kept = { product_sticker_id: string; action: string; suggested: number | null; old_price: number | null; at: string };
+type Kept = { product_sticker_id: string; action: string; suggested: number | null; old_price: number | null; new_price?: number | null; at: string };
 type Alias = {
   id: string;
   alias: string;
@@ -109,7 +109,7 @@ export default function MatchingPage() {
         .select("id, alias, product_sticker_id, status, source, note, reviewed_at")
         .eq("supplier_id", sup?.id ?? "00000000-0000-0000-0000-000000000000"),
       supabase.from("vv_variant_blocks").select("sig, product_sticker_id"),
-      supabase.from("price_changes").select("product_sticker_id, action, suggested, old_price, at").order("at", { ascending: false }).limit(1000),
+      supabase.from("price_changes").select("product_sticker_id, action, suggested, old_price, new_price, at").order("at", { ascending: false }).limit(1000),
     ]);
     if (p.error || a.error) {
       setError((p.error || a.error)?.message ?? "load_failed");
@@ -170,11 +170,14 @@ export default function MatchingPage() {
       const diff = suggested != null && p.price ? (suggested - p.price) / p.price : null;
       // «оставить» гасит предложение, пока расчёт не уйдёт ещё больше чем на 10 % от того, что было отклонено
       const dec = lastDecision.get(p.id);
+      // своя цена («Поставить» с другой суммой) гасит предложение так же, как «оставить»
+      const decidedPrice = dec?.action === "kept" ? dec.old_price : dec?.action === "applied" ? (dec.new_price ?? null) : null;
       const keptAway =
-        dec?.action === "kept" &&
+        dec != null &&
+        decidedPrice != null &&
         dec.suggested != null &&
         suggested != null &&
-        Number(dec.old_price) === Number(p.price) &&
+        Number(decidedPrice) === Number(p.price) &&
         Math.abs(suggested - Number(dec.suggested)) / Number(dec.suggested) <= THRESHOLD;
       const proposal = suggested != null && diff != null && Math.abs(diff) > THRESHOLD && !keptAway;
       return {
@@ -297,7 +300,7 @@ export default function MatchingPage() {
     const at = new Date().toISOString();
     if (action === "apply" && price) setProducts((list) => list.map((x) => (x.id === p.id ? { ...x, price } : x)));
     setLastDecision((m) =>
-      new Map(m).set(p.id, { product_sticker_id: p.id, action: action === "apply" ? "applied" : "kept", suggested: i.suggested, old_price: action === "apply" ? (price ?? null) : p.price, at }),
+      new Map(m).set(p.id, { product_sticker_id: p.id, action: action === "apply" ? "applied" : "kept", suggested: i.suggested, old_price: action === "apply" ? (price ?? null) : p.price, new_price: action === "apply" ? (price ?? null) : p.price, at }),
     );
     setCustom((c) => ({ ...c, [p.id]: "" }));
   }
