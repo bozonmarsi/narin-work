@@ -1,89 +1,89 @@
 <!--
   NARIN: kytice na hlavni strance. HTML blok T123 mezi bannery a katalogem.
-  Pruvodce vyberem (4 otazky): nahore kytice, ktera prave nejlepe odpovida, v ostrem fokusu, za ni rozmazane pozadi z jeji fotky. Kytice maji v katalogu svou cervenou promo polosu (katalogovy blok),
-  klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
-  Data: Tilda obchod, cast Kytice (varianty S M L) a cast Kovky (jen co je skladem).
-  Moznosti otazek i rozpocet se skladaji z toho, co realne je na kartach.
-  Tagy (prilezitost, komu, nalada) jsou v poli TAGS podle uid produktu.
+  Pruvodce vyberem jako hraci automat: cerveny ram se svetly, v okne buben s kyticemi (asi 70 procent kytice, stejna velikost).
+  V klidu buben sam cvaka pres vsechny kytice a kovky, ktere jsme kdy meli. Po kazde odpovedi se roztoci a zastavi
+  na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci vyhra: okviti se a ukaze popis.
+  Klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
+  Data: Tilda obchod, cast Kytice a Vanoce a cast Kovky (jen co je skladem). Tagy v poli TAGS podle uid.
   Kdyz zadna kytice ani kovka neni, cely blok zustane skryty.
 -->
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-/* ===== pruvodce: rozmazane pozadi + kytice v ostrem fokusu ===== */
-.nbg{position:relative;overflow:hidden;padding:20px 0 24px;background:#fff;isolation:isolate}
-.nbg-bg{display:none}
-.nbg-bg i{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(64px) saturate(1.5);opacity:0;transform:scale(1.15);transition:opacity 1.1s ease,transform 2.4s cubic-bezier(.2,.8,.2,1)}
-.nbg-bg i.on{opacity:.45;transform:scale(1.25)}
+/* ===== pruvodce jako hraci automat: buben s vrsky kytic ===== */
+.nbs{padding:22px 0 30px}
+.nbs-wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.nbs-head{text-align:center;margin-bottom:16px}
+.nbs-head h2{font-size:clamp(22px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:6px 0 0}
+.nbs-head h2 b{font-weight:600;color:var(--red)}
+.nbs-head p{font-size:14px;color:var(--ink2);margin-top:6px}
+.nbs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:900px){.nbs-grid{grid-template-columns:420px minmax(0,1fr);gap:36px;align-items:center}}
+.nbs-frame{position:relative;border-radius:30px;padding:18px;background:linear-gradient(155deg,#f24a43 0%,#d5251f 55%,#b8170f 100%);box-shadow:0 26px 50px -26px rgba(200,31,27,.75),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18)}
+.nbs-bulbs{position:absolute;inset:0;pointer-events:none}
+.nbs-bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7e1410;transition:background .12s,box-shadow .12s}
+.nbs-bulb.on{background:#fff4c9;box-shadow:0 0 6px 2px rgba(255,214,102,.95),0 0 14px 4px rgba(255,190,60,.45)}
+.nbs-win{position:relative;height:330px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 3px #9e130d;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:900px){.nbs-win{height:400px}}
+.nbs.rev .nbs-win{height:350px}
+@media (min-width:900px){.nbs.rev .nbs-win{height:420px}}
+.nbs-strip{position:absolute;inset:0}
+.nbs-tile{position:absolute;left:12px;right:12px;top:0;border-radius:16px;background-color:#fff;background-repeat:no-repeat;will-change:transform}
+.nbs-win::before,.nbs-win::after{content:'';position:absolute;left:0;right:0;height:14%;z-index:2;pointer-events:none}
+.nbs-win::before{top:0;background:linear-gradient(#fff 8%,rgba(255,255,255,0))}
+.nbs-win::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 92%)}
+.nbs.rev .nbs-win::before,.nbs.rev .nbs-win::after{height:12%}
+.nbs-glass{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:20px;background:linear-gradient(115deg,rgba(255,255,255,.35) 0 18%,rgba(255,255,255,0) 32%);mix-blend-mode:soft-light}
+.nbs-pay{position:absolute;left:-1px;right:-1px;top:50%;z-index:4;pointer-events:none}
+.nbs-pay::before,.nbs-pay::after{content:'';position:absolute;top:-9px;border:9px solid transparent}
+.nbs-pay::before{left:0;border-left:11px solid #ffcf4a;filter:drop-shadow(0 0 4px rgba(255,190,60,.9))}
+.nbs-pay::after{right:0;border-right:11px solid #ffcf4a;filter:drop-shadow(0 0 4px rgba(255,190,60,.9))}
+.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(22,24,29,.82);color:#fff;font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
+.nbs-tag.on{opacity:1;transform:translate(-50%,0)}
+.nbs-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.nbs-tag em{font-style:normal;color:#ffd36b;font-weight:600}
+.nbs-petals{position:absolute;inset:-20px;z-index:6;pointer-events:none;overflow:visible}
+.nbs-petal{position:absolute;top:0;width:12px;height:16px;border-radius:70% 0 70% 0;opacity:0}
 
-.nbg-wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.nbg-head{text-align:center;margin-bottom:14px}
-.nbg-head h2{font-size:clamp(21px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:6px 0 0}
-.nbg-head h2 b{font-weight:600;color:var(--red)}
-.nbg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;max-width:980px;margin:0 auto}
-@media (min-width:900px){.nbg-grid{grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}}
-.nbg-focus{position:relative;width:100%;margin:0 auto}
-.nbg-photo{position:relative;height:196px;border-radius:24px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:height .9s cubic-bezier(.2,.8,.2,1)}
-.nbg.rev .nbg-photo{height:375px}
-@media (max-width:899px){.nbg-photo{height:132px}.nbg.rev .nbg-photo{height:min(360px,48vh)}.nbg-meta{margin-top:8px;min-height:0}}
-.nbg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.06);filter:blur(9px) saturate(1.15);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter 1s ease}
-.nbg-photo img.on{opacity:1}
-.nbg.rev .nbg-photo img{object-fit:contain;object-position:50% 50%}
-.nbg.rev .nbg-photo img.on{filter:none;transform:none}
-.nbg-veil{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);background:linear-gradient(180deg,rgba(22,24,29,.06),rgba(22,24,29,.28));transition:opacity .6s ease}
-.nbg-veil b{font-size:clamp(18px,2vw,22px);font-weight:600}
-.nbg-veil span{font-size:13px;opacity:.95}
-.nbg-veil i{font-size:22px}
-.nbg.rev .nbg-veil{opacity:0;pointer-events:none}
-.nbg-badge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12.5px;font-weight:600;box-shadow:0 6px 16px -6px rgba(232,50,46,.6);transform:translateY(-6px);opacity:0;transition:opacity .35s ease,transform .35s ease}
-.nbg.rev .nbg-badge.on{opacity:1;transform:none}
-.nbg-badge i{font-size:15px}
-.nbg-meta{text-align:center;margin-top:10px;min-height:0;display:none}
-.nbg.rev .nbg-meta{display:block;animation:nbgUp .6s ease both}
-@keyframes nbgUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.nbg-name{font-size:22px;font-weight:600;letter-spacing:-.01em}
-.nbg-price{font-size:14.5px;color:var(--ink2);margin-top:3px}
-.nbg-why{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:9px}
-.nbg-why span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:var(--sky);box-shadow:inset 0 0 0 1px var(--sky2);font-size:12.5px;color:var(--blue);font-weight:500}
-.nbg-why span i{font-size:14px}
-.nbg-others{display:none;justify-content:center;gap:8px;margin-top:10px}
-.nbg.rev .nbg-others{display:flex}
-.nbg-th{width:48px;height:48px;border-radius:14px;border:2px solid transparent;background:#fff;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px -6px rgba(22,24,29,.3);transition:transform .2s ease,border-color .2s ease}
-.nbg-th img{width:100%;height:100%;object-fit:contain;display:block}
-.nbg-th.sel{border-color:var(--red)}
-.nbg-th:hover{transform:translateY(-2px)}
-.nbg-panel{background:var(--sky);border-radius:24px;padding:16px 14px 14px}
-@media (min-width:900px){.nbg-panel{padding:22px 24px 18px}}
-.nbg-step{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.nbg-stepn{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.nbg-dots{display:flex;gap:5px}
-.nbg-dots span{width:22px;height:5px;border-radius:3px;background:#dbe6f6;transition:background .3s ease,width .3s ease}
-.nbg-dots span.done{background:var(--blue)}
-.nbg-dots span.cur{background:var(--red);width:34px}
-.nbg-stage{transition:opacity .22s ease,transform .22s ease}
-.nbg-stage.out{opacity:0;transform:translateY(8px)}
-.nbg-q{font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:-.01em;margin:0 0 10px;line-height:1.2}
-.nbg-intro{display:none}
-.nbg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (min-width:560px){.nbg-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.nbg-tile{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 10px;border-radius:16px;border:1.5px solid #fff;background:#fff;color:var(--ink);text-align:left;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;transition:transform .14s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
-.nbg-tile:hover{border-color:var(--blue);box-shadow:0 8px 20px -14px rgba(24,108,224,.6)}
-.nbg-tile:active{transform:scale(.97)}
-.nbg-tile.sel{border-color:var(--red);background:#fff6f5}
-.nbg-tile[disabled]{opacity:.38;cursor:default;box-shadow:none;border-color:var(--line)}
-.nbg-ico{width:30px;height:30px;flex-shrink:0;border-radius:11px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px}
-.nbg-tile.sel .nbg-ico{background:var(--red);color:#fff}
-.nbg-sw{width:30px;height:30px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.12)}
-.nbg-tl{flex:1;min-width:0;line-height:1.2}
-.nbg-tl small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
-.nbg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;min-height:20px}
-.nbg-nav button{border:none;background:none;padding:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--blue);visibility:hidden}
-.nbg-nav button.on{visibility:visible}
-.nbg-nav .nbg-reset{color:var(--muted)}
-.nbg-done p:not(.nbg-q){font-size:14.5px;color:var(--ink2);line-height:1.5;margin:0 0 14px}
-.nbg-done .nbq-sizes{margin-bottom:12px}
-.nbg-done .nbq-add{width:100%}
-@media (prefers-reduced-motion:reduce){.nbg *{transition:none!important}}
+.nbs-panel{min-width:0}
+.nbs-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.nbs-stepn{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.nbs-lamps{display:flex;gap:6px}
+.nbs-lamps span{width:26px;height:8px;border-radius:4px;background:#f1e4e3;transition:background .3s,box-shadow .3s}
+.nbs-lamps span.on{background:#ffc43a;box-shadow:0 0 10px rgba(255,180,40,.75)}
+.nbs-lamps span.cur{background:var(--red)}
+.nbs-stage{transition:opacity .22s ease,transform .22s ease}
+.nbs-stage.out{opacity:0;transform:translateY(8px)}
+.nbs-q{font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
+.nbs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nbs-chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:transform .12s ease,border-color .2s,background .2s,color .2s,box-shadow .2s}
+.nbs-chip i{font-size:19px;color:var(--red)}
+.nbs-chip .nbg-sw{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 1px 4px rgba(0,0,0,.15)}
+.nbs-chip:hover{border-color:var(--red);box-shadow:0 8px 18px -12px rgba(232,50,46,.6)}
+.nbs-chip:active{transform:scale(.96)}
+.nbs-chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+.nbs-chip.sel i{color:#fff}
+.nbs-chips.busy{pointer-events:none}
+.nbs-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;min-height:22px}
+.nbs-nav button{border:none;background:none;padding:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--ink2);visibility:hidden}
+.nbs-nav button.on{visibility:visible}
+.nbs-res{animation:nbsUp .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nbsUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.nbs-kick{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c88a00}
+.nbs-kick i{font-size:16px}
+.nbs-name{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:4px 0 8px}
+.nbs-why{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.nbs-why span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#fff3f2;color:var(--red);font-size:12.5px;font-weight:500}
+.nbs-why span i{font-size:14px}
+.nbs-text{font-size:14.5px;color:var(--ink2);line-height:1.55;margin:0 0 14px}
+.nbs-res .nbq-sizes{margin-bottom:12px}
+.nbs-res .nbq-add{width:100%}
+.nbs-res p.nbq-when{margin:-2px 0 12px;font-size:13px;text-align:left}
+.nbs-again{display:flex;gap:8px;margin-top:10px}
+.nbs-again button{flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.nbs-again button i{font-size:18px;color:var(--red)}
+.nbs-again button:hover{border-color:var(--red)}
+@media (prefers-reduced-motion:reduce){.nbs *{transition:none!important;animation:none!important}}
 
 .nbq{--blue:#186ce0;--blue-d:#1257b8;--sky:#f3f7fd;--sky2:#e4edfb;--red:#e8322e;--red-soft:#fdeceb;--ink:#16181d;--ink2:#4a505b;--muted:#8a8f98;--line:#e9ebef;
   font-family:'Rubik',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;display:none;padding:8px 0 28px}
@@ -192,23 +192,23 @@
 @media (prefers-reduced-motion:reduce){.nbq *{transition:none!important}}
 </style>
 
-<section class="nbq nbg" id="kytice" aria-label="Kytice na míru">
-  <div class="nbg-bg"><i></i><i></i></div>
-  <div class="nbg-wrap">
-    <div class="nbg-head">
+<section class="nbq nbs" id="kytice" aria-label="Kytice na míru">
+  <div class="nbs-wrap">
+    <div class="nbs-head">
       <span class="nbq-eyebrow"><i></i>Kytice na míru</span>
-      <h2>Najdeme kytici, <b>která sedí</b></h2>
+      <h2>Zatočte si o <b>svou kytici</b></h2>
+      <p>Čtyři otázky a automat vám vybere tu pravou.</p>
     </div>
-    <div class="nbg-grid">
-      <div class="nbg-focus">
-        <div class="nbg-photo"><img alt=""><img alt=""><span class="nbg-badge"><i class="ti ti-sparkles"></i><span>Naše kytice</span></span><div class="nbg-veil"><i class="ti ti-sparkles"></i><b class="nbg-cnt"></b><span>Kytici odhalíme na konci</span></div></div>
-        <div class="nbg-meta"><div class="nbg-name"></div><div class="nbg-price"></div><div class="nbg-why"></div></div>
-        <div class="nbg-others"></div>
+    <div class="nbs-grid">
+      <div class="nbs-frame">
+        <div class="nbs-bulbs"></div>
+        <div class="nbs-win"><div class="nbs-strip"></div><div class="nbs-glass"></div><div class="nbs-pay"></div><div class="nbs-tag"></div></div>
+        <div class="nbs-petals"></div>
       </div>
-      <div class="nbg-panel">
-        <div class="nbg-step"><span class="nbg-stepn"></span><div class="nbg-dots"></div></div>
-        <div class="nbg-stage"></div>
-        <div class="nbg-nav"><button type="button" class="nbg-back"><i class="ti ti-arrow-left"></i>Zpět</button><button type="button" class="nbg-reset"><i class="ti ti-refresh"></i>Začít znovu</button></div>
+      <div class="nbs-panel">
+        <div class="nbs-top"><span class="nbs-stepn"></span><div class="nbs-lamps"></div></div>
+        <div class="nbs-stage"></div>
+        <div class="nbs-nav"><button type="button" class="nbs-back"><i class="ti ti-arrow-left"></i>Zpět</button><button type="button" class="nbs-reset"><i class="ti ti-refresh"></i>Začít znovu</button></div>
       </div>
     </div>
   </div>
@@ -234,7 +234,19 @@
     '370679130724': { o: ['narozeniny', 'jentak', 'podekovani'], k: ['kamaradka', 'dcera', 'kolegyne'], n: ['vesela'] },
     '852946763324': { o: ['narozeniny', 'jentak', 'podekovani'], k: ['dcera', 'kamaradka', 'kolegyne'], n: ['hrava'] },
     '338915278194': { o: ['laska', 'omluva', 'narozeniny'], k: ['partnerka', 'maminka'], n: ['elegantni'] },
-    '820957205954': { o: ['narozeniny', 'podekovani', 'jentak'], k: ['kamaradka', 'kolegyne', 'maminka'], n: ['slunecna'] }
+    '820957205954': { o: ['narozeniny', 'podekovani', 'jentak'], k: ['kamaradka', 'kolegyne', 'maminka'], n: ['slunecna'] },
+    '911552306424': { o: ['vanoce', 'podekovani', 'jentak'], k: ['maminka', 'babicka', 'kolegyne'], n: ['elegantni'] },
+    '526362660404': { o: ['narozeniny', 'jentak', 'podekovani'], k: ['kamaradka', 'dcera', 'kolegyne'], n: ['vesela'] },
+    '312269199264': { o: ['laska', 'narozeniny', 'omluva'], k: ['partnerka', 'maminka', 'kamaradka'], n: ['jemna'] },
+    '921331431684': { o: ['vanoce', 'podekovani', 'narozeniny'], k: ['maminka', 'babicka', 'kolegyne', 'sebe'], n: ['slavnostni'] },
+    '824913911474': { o: ['laska', 'narozeniny', 'omluva'], k: ['partnerka', 'maminka', 'kamaradka'], n: ['elegantni'] },
+    '503972712614': { o: ['narozeniny', 'podekovani', 'jentak'], k: ['maminka', 'babicka', 'kamaradka'], n: ['jemna'] },
+    '287033433074': { o: ['laska', 'narozeniny', 'omluva'], k: ['partnerka', 'kamaradka'], n: ['elegantni'] },
+    '628307720814': { o: ['narozeniny', 'jentak', 'podekovani'], k: ['kamaradka', 'kolegyne', 'dcera'], n: ['slunecna'] },
+    '915582521484': { o: ['laska', 'narozeniny', 'omluva'], k: ['partnerka', 'dcera', 'maminka'], n: ['jemna'] },
+    '275038651144': { o: ['laska', 'omluva', 'narozeniny'], k: ['partnerka', 'maminka'], n: ['elegantni'] },
+    '755843448924': { o: ['podekovani', 'jentak', 'narozeniny'], k: ['maminka', 'babicka', 'kolegyne', 'sebe'], n: ['jemna'] },
+    '562702781814': { o: ['narozeniny', 'jentak', 'podekovani'], k: ['kamaradka', 'kolegyne', 'sebe'], n: ['vesela'] }
   };
   var DEF_KOVKA = { o: ['jentak', 'podekovani', 'narozeniny'], k: ['kolegyne', 'kamaradka', 'sebe'], n: ['hrava'] };
   var L = {
@@ -353,7 +365,13 @@
     return list.map(function (v) { return [v, L[k][v] || v]; });
   }
 
-  // ---------- pruvodce: kytice ve fokusu, rozmazane pozadi ----------
+  // ---------- pruvodce jako hraci automat ----------
+  // Buben ukazuje jen vrsek kytice zblizka. Toci se pres VSECHNY kytice, ktere jsme kdy meli (FILL),
+  // aby byl buben plny; zastavi se ale jen na kytici, kterou lze koupit.
+  // FILL: obrazek -> [x, y, sirka vyrezu, pomer stran obrazku] jako podil sirky a vysky obrazku.
+  // Vyrez ukazuje asi 70 procent kytice, vsechny kytice ve stejne velikosti a bez oriznuti.
+  var CDN = 'https://static.tildacdn.com/';
+  var FILL = {'tila6434-3432-4238-a532-366636653637/kytice-emma.webp':[-0.0115,-0.0181,1.0264,0.9139],'tila6563-3166-4537-b963-393538353130/kytice-scarlett.webp':[0.0215,-0.0043,0.9778,0.9139],'tila3032-3033-4565-b162-376639626361/kytice-pollyanna.webp':[0.0715,-0.0175,0.8704,0.9139],'tila3331-3634-4239-a562-323961326633/kytice-juliet.webp':[0.0403,0.02,0.9345,0.9139],'tila3231-3937-4664-b664-343330336261/kytice-catherine.webp':[0.0145,-0.0122,0.9628,0.9139],'tila6138-3835-4461-b833-386533613164/kytice-wendy.webp':[0.0362,0.0018,0.9327,0.9139],'tila3530-3964-4163-b264-653566363733/kytice-dorothy.webp':[0.0007,0.0123,1.0061,0.9139],'tila3465-3864-4636-b463-333332393337/kytice-broskev.webp':[0.0306,0.0795,0.8957,0.8],'tila6434-3932-4865-b462-353462326536/kytice-bile-ruze.webp':[0.0352,0.0733,0.9466,0.8],'tila6539-3336-4063-b366-623734333738/kytice-pastel-M.webp':[0.0607,0.147,0.8597,0.8],'tila3662-3534-4664-b661-353664306366/kytice-ruzova-M.webp':[0.05,0.2732,0.9201,0.8],'tila6261-3139-4336-a430-383331336430/kytice-bordo-M.webp':[0.0641,0.1065,0.8478,0.8],'tila3861-3964-4963-b239-326464343161/kytice-zima_bila-M.webp':[0.0806,0.1658,0.7918,0.8],'tila3337-3038-4264-a333-373635356536/kytice-carmen.webp':[0.002,0.0426,0.9893,0.9139],'tila3961-3966-4261-a435-626234383435/kytice-jo.webp':[0.0108,-0.008,0.9751,0.9139],'tila6335-3932-4134-b864-323834376661/kytice-elizabeth.webp':[0.0266,-0.0162,0.9451,0.9139],'tila3935-3433-4232-a235-303633626239/kytice-anna.webp':[0.0258,-0.01,0.9442,0.9139],'tila6565-6335-4638-a263-633434366131/kytice-alice.webp':[-0.0187,-0.0228,0.9849,0.9139],'tila3332-3664-4639-b232-383130396431/kovka-1-2026-12.webp':[0.0113,0.0411,0.9543,1.0],'tila3065-6136-4561-b339-663134363030/kovka-2.webp':[0.0418,-0.0086,0.9171,1.0]};
   var ICON = {
     narozeniny: 'ti-cake', laska: 'ti-heart', vanoce: 'ti-christmas-tree', podekovani: 'ti-heart-handshake', omluva: 'ti-mood-smile', jentak: 'ti-sparkles',
     maminka: 'ti-heart', babicka: 'ti-flower', partnerka: 'ti-hearts', kamaradka: 'ti-users', kolegyne: 'ti-briefcase', dcera: 'ti-balloon', sebe: 'ti-user'
@@ -363,13 +381,8 @@
     elegantni: 'linear-gradient(135deg,#7b1e3a,#c9758f)', vesela: 'linear-gradient(135deg,#ffd23f 0 50%,#ff5ea8 50%)',
     hrava: 'linear-gradient(135deg,#8ec5ff,#c9b6ff)', slunecna: 'linear-gradient(135deg,#ffb547,#ffe08a)'
   };
-  var showToken = 0, qs = [], step = 0, focus = null, focusSize = null, cycleT = null, cycleI = 0, picks = [];
-  var photo = root.querySelector('.nbg-photo'), imgs = photo.querySelectorAll('img'), imgOn = 0;
-  var bgs = root.querySelectorAll('.nbg-bg i'), bgOn = 0;
-  var badge = root.querySelector('.nbg-badge'), nameEl = root.querySelector('.nbg-name'), priceEl = root.querySelector('.nbg-price');
-  var whyEl = root.querySelector('.nbg-why'), othersEl = root.querySelector('.nbg-others');
-  var stage = root.querySelector('.nbg-stage'), stepn = root.querySelector('.nbg-stepn'), dots = root.querySelector('.nbg-dots');
-  var back = root.querySelector('.nbg-back'), reset = root.querySelector('.nbg-reset');
+  var PETALS = ['#e8322e', '#ff8fb1', '#ffd36b', '#ffffff', '#f6c3a8', '#c9758f'];
+  var qs = [], step = 0, focus = null, focusSize = null, picks = [], pickI = 0;
 
   function budget(a) { a = a || ans; return budgets.filter(function (b) { return b.id === a.b; })[0] || null; }
   function inBudget(s, b) { return s.price >= b.lo && s.price <= b.hi; }
@@ -397,79 +410,157 @@
     return (b ? ok[ok.length - 1] : (m || ok[0])).size;
   }
   function sz(it, size) { return it.sizes.filter(function (s) { return s.size === size; })[0] || it.sizes[0]; }
+  function imgOf(it) { var s = sz(it, sizeFor(it)); return s.img || (it.sizes[0] && it.sizes[0].img) || ''; }
 
-  function show(it, size, mode) {
-    var changed = focus !== it;
-    focus = it; focusSize = size || sizeFor(it);
-    var s = sz(it, focusSize), src = s.img || '';
-    var token = ++showToken;
-    function meta() { if (token === showToken) paintMeta(it, s, mode); }
-    if (changed || imgs[imgOn].getAttribute('src') !== src) {
-      var nx = imgs[1 - imgOn], cur = imgs[imgOn], done = false;
-      var swap = function () {
-        if (done || token !== showToken) return; done = true; nx.onload = null;
-        nx.classList.add('on'); cur.classList.remove('on'); imgOn = 1 - imgOn;
-        var bn = bgs[1 - bgOn]; bn.style.backgroundImage = src ? 'url("' + src + '")' : 'none';
-        bn.classList.add('on'); bgs[bgOn].classList.remove('on'); bgOn = 1 - bgOn;
-        meta();
-      };
-      nx.classList.remove('on'); nx.alt = it.name; nx.onload = swap; nx.onerror = swap; nx.src = src;
-      if (nx.complete && nx.naturalWidth) swap();
-      setTimeout(swap, 1500);
-    } else meta();
-  }
-  function paintMeta(it, s, mode) {
-    var n = Object.keys(ans).some(function (k) { return ans[k]; }) ? items.filter(function (x) { return fits(x); }).length : items.length;
-    root.querySelector('.nbg-cnt').textContent = 'Hledáme vaši kytici';
-    badge.querySelector('span').textContent = mode === 'cycle' ? 'Naše kytice' : 'Nejlépe odpovídá';
-    badge.classList.add('on');
-    nameEl.textContent = it.name;
-    var prices = it.sizes.map(function (x) { return x.price; });
-    priceEl.textContent = mode === 'cycle'
-      ? (it.sizes.length > 1 ? 'od ' + kc(Math.min.apply(null, prices)) : kc(prices[0]))
-      : (s.size ? 'Velikost ' + s.size + ' · ' : '') + kc(s.price);
-    whyEl.innerHTML = mode === 'cycle' ? '' : ['o', 'k', 'n'].filter(function (k) { return ans[k] && (it.tags[k] || []).indexOf(ans[k]) >= 0; }).map(function (k) {
-      return '<span><i class="ti ' + (ICON[ans[k]] || 'ti-check') + '"></i>' + esc(L[k][ans[k]]) + '</span>';
-    }).join('');
-  }
-  function drawOthers() {
-    othersEl.innerHTML = picks.length > 1 ? picks.map(function (it, i) {
-      var s = sz(it, sizeFor(it));
-      return '<button type="button" class="nbg-th' + (it === focus ? ' sel' : '') + '" data-i="' + i + '" aria-label="' + esc(it.name) + '"><img src="' + esc(s.img || '') + '" alt=""></button>';
-    }).join('') : '';
-  }
-  othersEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.nbg-th'); if (!b) return;
-    show(picks[+b.getAttribute('data-i')], null, 'pick'); drawOthers();
-    if (step >= qs.length) renderDone();
-  });
+  var win = root.querySelector('.nbs-win'), strip = root.querySelector('.nbs-strip'), tag = root.querySelector('.nbs-tag');
+  var bulbsEl = root.querySelector('.nbs-bulbs'), petalsEl = root.querySelector('.nbs-petals'), frame = root.querySelector('.nbs-frame');
+  var stage = root.querySelector('.nbs-stage'), stepn = root.querySelector('.nbs-stepn'), lamps = root.querySelector('.nbs-lamps');
+  var back = root.querySelector('.nbs-back'), reset = root.querySelector('.nbs-reset');
 
-  function stopCycle() { if (cycleT) { clearInterval(cycleT); cycleT = null; } }
-  function startCycle() {
-    stopCycle();
-    var list = items.filter(function (it) { return it.kind === 'kytice'; }); if (!list.length) list = items;
-    if (!startCycle.pre) { startCycle.pre = 1; items.forEach(function (it) { it.sizes.forEach(function (x) { if (x.img) { var im = new Image(); im.src = x.img; } }); }); }
-    cycleI = 0; show(list[0], null, 'cycle');
-    if (list.length > 1) cycleT = setInterval(function () { if (document.hidden) return; cycleI = (cycleI + 1) % list.length; show(list[cycleI], null, 'cycle'); }, 3200);
+  // ----- buben -----
+  var seq = [], pos = 0, tiles = [], anim = null, idleT = null, visible = true, lastPos = 0;
+  function cropCss(src, w) {
+    var c = FILL[String(src).replace(CDN, '')] || [-0.05, -0.02, 1.1, 0.8];
+    var bw = w / c[2], bh = bw / c[3];
+    return 'background-image:url(' + JSON.stringify(src) + ');background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c[0] * bw).toFixed(1) + 'px ' + (-c[1] * bh).toFixed(1) + 'px';
   }
-  function refreshFocus() {
-    if (!Object.keys(ans).some(function (k) { return ans[k]; })) { picks = []; drawOthers(); startCycle(); return; }
-    stopCycle();
-    var r = ranked(), strict = r.filter(function (it) { return fits(it); });
-    picks = (strict.length ? strict : r).slice(0, 4);
-    show(picks[0], null, 'match'); drawOthers();
+  function buildSeq() {
+    var srcs = Object.keys(FILL).map(function (k) { return CDN + k; });
+    items.forEach(function (it) { var s = imgOf(it); if (s && srcs.indexOf(s) < 0) srcs.push(s); });
+    // pevne zamichani, at po sobe nejdou podobne fotky
+    var a = srcs.slice(), r = 7;
+    for (var i = a.length - 1; i > 0; i--) { r = (r * 16807) % 2147483647; var j = r % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    seq = a;
+    a.forEach(function (s) { var im = new Image(); im.src = s; });
+  }
+  function itemBySrc(src) { for (var i = 0; i < items.length; i++) if (imgOf(items[i]) === src) return items[i]; return null; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function layout() {
+    var H = win.clientHeight, tw = win.clientWidth - 24, th = Math.round(tw / 1.1), gap = 12;
+    return { H: H, tw: tw, th: th, step: th + gap };
+  }
+  function paint() {
+    if (!seq.length) return;
+    var L = layout(), base = Math.floor(pos);
+    for (var k = 0; k < tiles.length; k++) {
+      var idx = base - 1 + k, el = tiles[k], src = seq[mod(idx, seq.length)];
+      if (el.__src !== src || el.__w !== L.tw) { el.style.cssText = cropCss(src, L.tw); el.__src = src; el.__w = L.tw; }
+      el.style.height = L.th + 'px';
+      el.style.transform = 'translateY(' + (L.H / 2 - L.th / 2 + (idx - pos) * L.step).toFixed(1) + 'px)';
+    }
+    var v = Math.abs(pos - lastPos); lastPos = pos;
+    strip.style.filter = v > 0.06 ? 'blur(' + Math.min(7, v * 22).toFixed(1) + 'px)' : 'none';
+  }
+  function ease(x, over) { var c = over || 0, c3 = c + 1; return x >= 1 ? 1 : 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+  function spinTo(idx, dur, over, done) {
+    if (anim) cancelAnimationFrame(anim.raf);
+    var p0 = pos, t0 = performance.now();
+    anim = { raf: 0 };
+    (function tick(now) {
+      var u = Math.min(1, (now - t0) / dur);
+      pos = p0 + (idx - p0) * ease(u, over); paint();
+      if (u < 1) anim.raf = requestAnimationFrame(tick);
+      else { pos = idx; anim = null; lastPos = pos; paint(); if (done) done(); }
+    })(t0);
+  }
+  function targetIdx(src, minAhead) {
+    var start = Math.round(pos) + minAhead, n = seq.length, i = seq.indexOf(src);
+    if (i < 0) { seq.push(src); n = seq.length; i = n - 1; }
+    var k = Math.ceil((start - i) / n);
+    return i + Math.max(0, k) * n;
+  }
+  function showTag(it) {
+    if (!it) { tag.classList.remove('on'); return; }
+    var s = sz(it, sizeFor(it));
+    tag.innerHTML = '<b>' + esc(it.name) + '</b><em>' + (it.sizes.length > 1 && !step ? 'od ' : '') + kc(s.price) + '</em>';
+    tag.classList.add('on');
   }
 
-  function word(n) { return n === 1 ? 'kytice' : n < 5 ? 'kytice' : 'kytic'; }
-  function renderStep() {
-    root.classList.toggle('rev', step >= qs.length);
-    stepn.textContent = step < qs.length ? 'Krok ' + (step + 1) + ' z ' + qs.length : 'Naše doporučení';
-    dots.innerHTML = qs.map(function (q, i) { return '<span class="' + (i < step ? 'done' : i === step ? 'cur' : '') + '"></span>'; }).join('');
-    back.classList.toggle('on', step > 0);
+  // ----- svetla kolem bubnu -----
+  var bulbs = [], lightMode = 'idle', lightT = 0, lightI = 0;
+  function placeBulbs() {
+    bulbsEl.innerHTML = ''; bulbs = [];
+    var W = frame.clientWidth, H = frame.clientHeight, m = 9, per = Math.max(10, Math.round(2 * (W + H) / 24));
+    var P = 2 * (W - 2 * m) + 2 * (H - 2 * m);
+    for (var i = 0; i < per; i++) {
+      var d = P * i / per, x, y;
+      if (d < W - 2 * m) { x = m + d; y = m; }
+      else if ((d -= W - 2 * m) < H - 2 * m) { x = W - m; y = m + d; }
+      else if ((d -= H - 2 * m) < W - 2 * m) { x = W - m - d; y = H - m; }
+      else { d -= W - 2 * m; x = m; y = H - m - d; }
+      var b = document.createElement('i'); b.className = 'nbs-bulb'; b.style.left = x + 'px'; b.style.top = y + 'px';
+      bulbsEl.appendChild(b); bulbs.push(b);
+    }
+  }
+  function lights() {
+    lightI++;
+    var n = bulbs.length;
+    for (var i = 0; i < n; i++) {
+      var on;
+      if (lightMode === 'spin') on = mod(i - lightI, 4) === 0;
+      else if (lightMode === 'win') on = lightI % 2 === 0;
+      else on = mod(i + Math.floor(lightI / 3), 2) === 0;
+      bulbs[i].classList.toggle('on', on);
+    }
+  }
+  function setLights(m, ms) {
+    lightMode = m; clearInterval(lightT);
+    lightT = setInterval(lights, m === 'spin' ? 55 : m === 'win' ? 130 : 160);
+    if (ms) setTimeout(function () { if (lightMode === m) setLights('idle'); }, ms);
+  }
+
+  function petals() {
+    var W = frame.clientWidth;
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement('i'); p.className = 'nbs-petal';
+      p.style.background = PETALS[i % PETALS.length]; p.style.left = (20 + Math.random() * W) + 'px';
+      if (PETALS[i % PETALS.length] === '#ffffff') p.style.boxShadow = '0 0 0 1px #f0d6d6';
+      petalsEl.appendChild(p);
+      var dx = (Math.random() - .5) * 140, rot = (Math.random() - .5) * 720, dur = 1400 + Math.random() * 1100, dl = Math.random() * 350;
+      p.animate([
+        { opacity: 0, transform: 'translate(0,-10px) rotate(0)' },
+        { opacity: 1, offset: .12 },
+        { opacity: 0, transform: 'translate(' + dx + 'px,' + (frame.clientHeight + 60) + 'px) rotate(' + rot + 'deg)' }
+      ], { duration: dur, delay: dl, easing: 'cubic-bezier(.3,.6,.5,1)', fill: 'both' }).onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
+
+  // ----- volnobeh: buben sam cvaka a ukazuje kytice -----
+  function idleStep() {
+    if (step > 0 || anim || !visible || document.hidden) return;
+    spinTo(Math.round(pos) + 1, 650, 0.9, function () { showTag(itemBySrc(seq[mod(Math.round(pos), seq.length)])); });
+    tag.classList.remove('on');
+  }
+  function startIdle() { stopIdle(); idleT = setInterval(idleStep, 2300); setLights('idle'); }
+  function stopIdle() { clearInterval(idleT); idleT = null; }
+
+  // ----- otazky -----
+  function land(it, big, done) {
+    stopIdle(); tag.classList.remove('on');
+    root.querySelector('.nbs-chips') && root.querySelector('.nbs-chips').classList.add('busy');
+    setLights('spin');
+    var idx = targetIdx(imgOf(it), big ? 22 : 9 + Math.floor(Math.random() * 4));
+    spinTo(idx, big ? 2600 : 1500, big ? 0.5 : 1.1, function () {
+      setLights('win', big ? 2600 : 900);
+      if (big) petals();
+      showTag(it);
+      if (done) done();
+    });
+  }
+  function renderLamps() {
+    stepn.textContent = step < qs.length ? 'Krok ' + (step + 1) + ' z ' + qs.length : 'Vaše kytice';
+    lamps.innerHTML = qs.map(function (q, i) { return '<span class="' + (i < step ? 'on' : i === step ? 'cur' : '') + '"></span>'; }).join('');
+    back.classList.toggle('on', step > 0 && step < qs.length);
     reset.classList.toggle('on', step > 0);
+  }
+  function renderStep() {
+    var wasRev = root.classList.contains('rev');
+    root.classList.toggle('rev', step >= qs.length);
+    if (wasRev !== root.classList.contains('rev')) { var t0 = performance.now(); (function f() { if (!anim) paint(); if (performance.now() - t0 < 900) requestAnimationFrame(f); })(); }
+    renderLamps();
     stage.classList.add('out');
     setTimeout(function () {
-      if (step >= qs.length) { renderDone(); stage.classList.remove('out'); return; }
+      if (step >= qs.length) { stage.classList.remove('out'); return; }
       var q = qs[step], before = {};
       for (var k in ans) if (k !== q.k) before[k] = ans[k];
       // komu: vzdy vsechny moznosti; ostatni otazky jen moznosti, pro ktere opravdu mame kytici
@@ -478,41 +569,66 @@
         return items.some(function (it) { return fits(it, a); });
       });
       if (!opts.length) opts = optionsFor(q.k);
-      stage.innerHTML = (step === 0 ? '<p class="nbg-intro">Odpovězte na pár otázek. Kytice se bude měnit podle toho, co vybíráte.</p>' : '') +
-        '<p class="nbg-q">' + q.q + '</p><div class="nbg-tiles">' + opts.map(function (o) {
-          var lead = q.k === 'n' ? '<span class="nbg-sw" style="background:' + (SWATCH[o[0]] || 'var(--sky2)') + '"></span>'
-            : '<span class="nbg-ico"><i class="ti ' + (q.k === 'b' ? 'ti-wallet' : (ICON[o[0]] || 'ti-flower')) + '"></i></span>';
-          return '<button type="button" class="nbg-tile' + (ans[q.k] === o[0] ? ' sel' : '') + '" data-k="' + q.k + '" data-v="' + esc(o[0]) + '">' + lead +
-            '<span class="nbg-tl">' + esc(o[1]) + '</span></button>';
-        }).join('') + '</div>';
+      stage.innerHTML = '<p class="nbs-q">' + q.q + '</p><div class="nbs-chips">' + opts.map(function (o) {
+        var lead = q.k === 'n' ? '<span class="nbg-sw" style="background:' + (SWATCH[o[0]] || '#f3f7fd') + '"></span>'
+          : '<i class="ti ' + (q.k === 'b' ? 'ti-wallet' : (ICON[o[0]] || 'ti-flower')) + '"></i>';
+        return '<button type="button" class="nbs-chip' + (ans[q.k] === o[0] ? ' sel' : '') + '" data-k="' + q.k + '" data-v="' + esc(o[0]) + '">' + lead + '<span>' + esc(o[1]) + '</span></button>';
+      }).join('') + '</div>';
       stage.classList.remove('out');
     }, 200);
   }
+  function computePicks() {
+    var r = ranked(), strict = r.filter(function (it) { return fits(it); });
+    // nejdriv co sedi na vse, pak dalsi podle skore, at je vzdy co zatocit znovu
+    picks = strict.concat(r.filter(function (it) { return strict.indexOf(it) < 0; })).slice(0, 4); pickI = 0;
+  }
   function renderDone() {
     var it = focus; if (!it) return;
-    var el = document.createElement('div'); el.className = 'nbg-done';
-    el.innerHTML = '<p class="nbg-q">' + esc(it.name) + '</p>' + (it.text ? '<p>' + esc(it.text) + '</p>' : '') +
+    var why = ['o', 'k', 'n'].filter(function (k) { return ans[k] && (it.tags[k] || []).indexOf(ans[k]) >= 0; });
+    var el = document.createElement('div'); el.className = 'nbs-res';
+    el.innerHTML = '<span class="nbs-kick"><i class="ti ti-sparkles"></i>Padla vám</span>' +
+      '<h3 class="nbs-name">' + esc(it.name) + '</h3>' +
+      (why.length ? '<div class="nbs-why">' + why.map(function (k) { return '<span><i class="ti ' + (ICON[ans[k]] || 'ti-check') + '"></i>' + esc(L[k][ans[k]]) + '</span>'; }).join('') + '</div>' : '') +
+      (it.text ? '<p class="nbs-text">' + esc(it.text) + '</p>' : '') +
       (it.sizes.length > 1 ? '<div class="nbq-sizes">' + it.sizes.map(function (x) {
         return '<button type="button" class="nbq-size' + (x.size === focusSize ? ' sel' : '') + '" data-s="' + esc(x.size) + '"><b>' + esc(x.size) + '</b><em>' + kc(x.price) + '</em></button>';
       }).join('') + '</div>' : '') + whenHtml(it, focusSize) +
-      '<button type="button" class="nbq-add"><i class="ti ti-shopping-bag" style="font-size:19px"></i>Do košíku · ' + kc(sz(it, focusSize).price) + '</button>';
+      '<button type="button" class="nbq-add"><i class="ti ti-shopping-bag" style="font-size:19px"></i>Do košíku · ' + kc(sz(it, focusSize).price) + '</button>' +
+      '<div class="nbs-again">' + (picks.length > 1 ? '<button type="button" class="nbs-spin"><i class="ti ti-refresh"></i>Zatočit znovu</button>' : '') +
+      '<button type="button" class="nbs-full"><i class="ti ti-photo"></i>Celá kytice</button></div>';
     el.addEventListener('click', function (e) {
       var t = e.target.closest('.nbq-size');
-      if (t) { show(it, t.getAttribute('data-s'), 'pick'); renderDone(); return; }
+      if (t) { focusSize = t.getAttribute('data-s'); renderDone(); return; }
       var a = e.target.closest('.nbq-add');
-      if (a && !a.classList.contains('ok')) { add(it, sz(it, focusSize)); a.classList.add('ok'); a.innerHTML = '<i class="ti ti-check" style="font-size:19px"></i>V košíku'; setTimeout(renderDone, 1600); }
+      if (a && !a.classList.contains('ok')) { add(it, sz(it, focusSize)); a.classList.add('ok'); a.innerHTML = '<i class="ti ti-check" style="font-size:19px"></i>V košíku'; setTimeout(renderDone, 1600); return; }
+      if (e.target.closest('.nbs-spin')) {
+        pickI = (pickI + 1) % picks.length; focus = picks[pickI]; focusSize = sizeFor(focus);
+        stage.innerHTML = '';
+        land(focus, true, function () { renderDone(); });
+        return;
+      }
+      if (e.target.closest('.nbs-full')) openOv(it);
     });
     stage.innerHTML = ''; stage.appendChild(el);
   }
   stage.addEventListener('click', function (e) {
-    var c = e.target.closest('.nbg-tile'); if (!c || c.disabled) return;
+    var c = e.target.closest('.nbs-chip'); if (!c || stage.querySelector('.nbs-chips.busy')) return;
     ans[c.getAttribute('data-k')] = c.getAttribute('data-v');
     c.classList.add('sel');
-    refreshFocus();
-    step++; renderStep();
+    computePicks(); focus = picks[0]; focusSize = sizeFor(focus);
+    var last = step + 1 >= qs.length;
+    land(focus, last, function () {
+      step++; renderStep();
+      if (last) setTimeout(renderDone, 230);
+    });
   });
-  back.addEventListener('click', function () { if (step > 0) { step--; delete ans[qs[step].k]; refreshFocus(); renderStep(); } });
-  reset.addEventListener('click', function () { ans = {}; step = 0; refreshFocus(); renderStep(); });
+  back.addEventListener('click', function () {
+    if (step > 0 && !anim) { step--; delete ans[qs[step].k]; if (step === 0) { startIdle(); tag.classList.remove('on'); } else { computePicks(); focus = picks[0]; land(focus, false); } renderStep(); }
+  });
+  reset.addEventListener('click', function () {
+    if (anim) return;
+    ans = {}; step = 0; picks = []; focus = null; tag.classList.remove('on'); renderStep(); startIdle();
+  });
 
   function start(kytice, kovky) {
     var all = kytice.concat(kovky).filter(function (it) { return it.sizes.length; });
@@ -524,8 +640,16 @@
     budgets = makeBudgets();
     qs = Q.filter(function (q) { return optionsFor(q.k).length > 1; });
     root.classList.add('on');
-    refreshFocus();
+    buildSeq();
+    for (var i = 0; i < 4; i++) { var t = document.createElement('div'); t.className = 'nbs-tile'; strip.appendChild(t); tiles.push(t); }
+    var first = items.filter(function (it) { return it.kind === 'kytice'; })[0] || items[0];
+    pos = targetIdx(imgOf(first), 0); lastPos = pos; paint(); showTag(first);
+    placeBulbs(); startIdle(); lights();
+    window.addEventListener('resize', function () { placeBulbs(); paint(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(win);
     renderStep();
+    // vyska okna se meni animaci: po ni prepocitat buben a svetla
+    win.addEventListener('transitionend', function () { placeBulbs(); paint(); });
   }
 
   // ---------- kytice v katalogu: okno s vyberem velikosti ----------
