@@ -1,8 +1,8 @@
 <!--
   NARIN: kytice na hlavni strance. HTML blok T123 mezi bannery a katalogem.
-  Pruvodce vyberem jako hraci automat: cerveny ram se svetly, v okne buben s kyticemi (asi 70 procent kytice, stejna velikost).
+  Pruvodce vyberem: v cistem okne buben s kyticemi (asi 70 procent kytice, stejna velikost).
   V klidu buben sam cvaka pres vsechny kytice a kovky, ktere jsme kdy meli. Po kazde odpovedi se roztoci a zastavi
-  na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci vyhra: okviti se a ukaze popis.
+  na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci ukaze kytici s popisem.
   Klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
   Data: Tilda obchod, cast Kytice a Vanoce a cast Kovky (jen co je skladem). Tagy v poli TAGS podle uid.
   Kdyz zadna kytice ani kovka neni, cely blok zustane skryty.
@@ -19,11 +19,11 @@
 .nbs-head p{font-size:14px;color:var(--ink2);margin-top:6px}
 .nbs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 @media (min-width:900px){.nbs-grid{grid-template-columns:420px minmax(0,1fr);gap:36px;align-items:center}}
-.nbs-frame{position:relative;border-radius:30px;padding:18px;background:linear-gradient(155deg,#f24a43 0%,#d5251f 55%,#b8170f 100%);box-shadow:0 26px 50px -26px rgba(200,31,27,.75),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18)}
-.nbs-bulbs{position:absolute;inset:0;pointer-events:none}
+.nbs-frame{position:relative;border-radius:28px;padding:8px;background:#fff;box-shadow:0 24px 60px -34px rgba(22,24,29,.35),inset 0 0 0 1px var(--line)}
+.nbs-bulbs{display:none}
 .nbs-bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7e1410;transition:background .12s,box-shadow .12s}
 .nbs-bulb.on{background:#fff4c9;box-shadow:0 0 6px 2px rgba(255,214,102,.95),0 0 14px 4px rgba(255,190,60,.45)}
-.nbs-win{position:relative;height:330px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 3px #9e130d;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.nbs-win{position:relative;height:330px;border-radius:22px;overflow:hidden;background:#fff;transition:height .8s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:900px){.nbs-win{height:400px}}
 .nbs.rev .nbs-win{height:350px}
 @media (min-width:900px){.nbs.rev .nbs-win{height:420px}}
@@ -33,15 +33,12 @@
 .nbs-win::before{top:0;background:linear-gradient(#fff 8%,rgba(255,255,255,0))}
 .nbs-win::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 92%)}
 .nbs.rev .nbs-win::before,.nbs.rev .nbs-win::after{height:12%}
-.nbs-glass{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:20px;background:linear-gradient(115deg,rgba(255,255,255,.35) 0 18%,rgba(255,255,255,0) 32%);mix-blend-mode:soft-light}
-.nbs-pay{position:absolute;left:-1px;right:-1px;top:50%;z-index:4;pointer-events:none}
-.nbs-pay::before,.nbs-pay::after{content:'';position:absolute;top:-9px;border:9px solid transparent}
-.nbs-pay::before{left:0;border-left:11px solid #ffcf4a;filter:drop-shadow(0 0 4px rgba(255,190,60,.9))}
-.nbs-pay::after{right:0;border-right:11px solid #ffcf4a;filter:drop-shadow(0 0 4px rgba(255,190,60,.9))}
-.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(22,24,29,.82);color:#fff;font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
+.nbs-glass{display:none}
+.nbs-pay{display:none}
+.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
 .nbs-tag.on{opacity:1;transform:translate(-50%,0)}
 .nbs-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.nbs-tag em{font-style:normal;color:#ffd36b;font-weight:600}
+.nbs-tag em{font-style:normal;color:var(--muted);font-weight:500}
 .nbs-petals{position:absolute;inset:-20px;z-index:6;pointer-events:none;overflow:visible}
 .nbs-petal{position:absolute;top:0;width:12px;height:16px;border-radius:70% 0 70% 0;opacity:0}
 
@@ -49,19 +46,19 @@
 .nbs-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .nbs-stepn{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .nbs-lamps{display:flex;gap:6px}
-.nbs-lamps span{width:26px;height:8px;border-radius:4px;background:#f1e4e3;transition:background .3s,box-shadow .3s}
-.nbs-lamps span.on{background:#ffc43a;box-shadow:0 0 10px rgba(255,180,40,.75)}
-.nbs-lamps span.cur{background:var(--red)}
+.nbs-lamps span{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}
+.nbs-lamps span.on{background:var(--ink)}
+.nbs-lamps span.cur{background:var(--red);width:34px}
 .nbs-stage{transition:opacity .22s ease,transform .22s ease}
 .nbs-stage.out{opacity:0;transform:translateY(8px)}
 .nbs-q{font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
 .nbs-chips{display:flex;flex-wrap:wrap;gap:8px}
 .nbs-chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:transform .12s ease,border-color .2s,background .2s,color .2s,box-shadow .2s}
-.nbs-chip i{font-size:19px;color:var(--red)}
+.nbs-chip i{font-size:19px;color:var(--muted)}
 .nbs-chip .nbg-sw{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 1px 4px rgba(0,0,0,.15)}
-.nbs-chip:hover{border-color:var(--red);box-shadow:0 8px 18px -12px rgba(232,50,46,.6)}
+.nbs-chip:hover{border-color:var(--ink2)}
 .nbs-chip:active{transform:scale(.96)}
-.nbs-chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+.nbs-chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
 .nbs-chip.sel i{color:#fff}
 .nbs-chips.busy{pointer-events:none}
 .nbs-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;min-height:22px}
@@ -69,11 +66,11 @@
 .nbs-nav button.on{visibility:visible}
 .nbs-res{animation:nbsUp .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nbsUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.nbs-kick{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c88a00}
+.nbs-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .nbs-kick i{font-size:16px}
 .nbs-name{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:4px 0 8px}
 .nbs-why{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.nbs-why span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#fff3f2;color:var(--red);font-size:12.5px;font-weight:500}
+.nbs-why span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:var(--sky);color:var(--ink2);font-size:12.5px;font-weight:500}
 .nbs-why span i{font-size:14px}
 .nbs-text{font-size:14.5px;color:var(--ink2);line-height:1.55;margin:0 0 14px}
 .nbs-res .nbq-sizes{margin-bottom:12px}
@@ -81,8 +78,8 @@
 .nbs-res p.nbq-when{margin:-2px 0 12px;font-size:13px;text-align:left}
 .nbs-again{display:flex;gap:8px;margin-top:10px}
 .nbs-again button{flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.nbs-again button i{font-size:18px;color:var(--red)}
-.nbs-again button:hover{border-color:var(--red)}
+.nbs-again button i{font-size:18px;color:var(--ink2)}
+.nbs-again button:hover{border-color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.nbs *{transition:none!important;animation:none!important}}
 
 .nbq{--blue:#186ce0;--blue-d:#1257b8;--sky:#f3f7fd;--sky2:#e4edfb;--red:#e8322e;--red-soft:#fdeceb;--ink:#16181d;--ink2:#4a505b;--muted:#8a8f98;--line:#e9ebef;
@@ -196,8 +193,8 @@
   <div class="nbs-wrap">
     <div class="nbs-head">
       <span class="nbq-eyebrow"><i></i>Kytice na míru</span>
-      <h2>Zatočte si o <b>svou kytici</b></h2>
-      <p>Čtyři otázky a automat vám vybere tu pravou.</p>
+      <h2>Najdeme kytici, <b>která sedí</b></h2>
+      <p>Čtyři krátké otázky a vybereme tu pravou.</p>
     </div>
     <div class="nbs-grid">
       <div class="nbs-frame">
@@ -365,7 +362,7 @@
     return list.map(function (v) { return [v, L[k][v] || v]; });
   }
 
-  // ---------- pruvodce jako hraci automat ----------
+  // ---------- pruvodce: buben s kyticemi ----------
   // Buben ukazuje jen vrsek kytice zblizka. Toci se pres VSECHNY kytice, ktere jsme kdy meli (FILL),
   // aby byl buben plny; zastavi se ale jen na kytici, kterou lze koupit.
   // FILL: obrazek -> [x, y, sirka vyrezu, pomer stran obrazku] jako podil sirky a vysky obrazku.
@@ -436,7 +433,7 @@
   function itemBySrc(src) { for (var i = 0; i < items.length; i++) if (imgOf(items[i]) === src) return items[i]; return null; }
   function mod(n, m) { return ((n % m) + m) % m; }
   function layout() {
-    var H = win.clientHeight, tw = win.clientWidth - 24, th = Math.round(tw / 1.1), gap = 12;
+    var H = win.clientHeight, tw = win.clientWidth - 24, th = Math.min(Math.round(tw / 1.1), H - 20), gap = Math.max(12, Math.round((H - th) / 2) + 6);
     return { H: H, tw: tw, th: th, step: th + gap };
   }
   function paint() {
@@ -449,7 +446,7 @@
       el.style.transform = 'translateY(' + (L.H / 2 - L.th / 2 + (idx - pos) * L.step).toFixed(1) + 'px)';
     }
     var v = Math.abs(pos - lastPos); lastPos = pos;
-    strip.style.filter = v > 0.06 ? 'blur(' + Math.min(7, v * 22).toFixed(1) + 'px)' : 'none';
+    strip.style.filter = v > 0.06 ? 'blur(' + Math.min(3, v * 10).toFixed(1) + 'px)' : 'none';
   }
   function ease(x, over) { var c = over || 0, c3 = c + 1; return x >= 1 ? 1 : 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
   function spinTo(idx, dur, over, done) {
@@ -528,10 +525,10 @@
   // ----- volnobeh: buben sam cvaka a ukazuje kytice -----
   function idleStep() {
     if (step > 0 || anim || !visible || document.hidden) return;
-    spinTo(Math.round(pos) + 1, 650, 0.9, function () { showTag(itemBySrc(seq[mod(Math.round(pos), seq.length)])); });
+    spinTo(Math.round(pos) + 1, 800, 0, function () { showTag(itemBySrc(seq[mod(Math.round(pos), seq.length)])); });
     tag.classList.remove('on');
   }
-  function startIdle() { stopIdle(); idleT = setInterval(idleStep, 2300); setLights('idle'); }
+  function startIdle() { stopIdle(); idleT = setInterval(idleStep, 3000); setLights('idle'); }
   function stopIdle() { clearInterval(idleT); idleT = null; }
 
   // ----- otazky -----
@@ -539,10 +536,9 @@
     stopIdle(); tag.classList.remove('on');
     root.querySelector('.nbs-chips') && root.querySelector('.nbs-chips').classList.add('busy');
     setLights('spin');
-    var idx = targetIdx(imgOf(it), big ? 22 : 9 + Math.floor(Math.random() * 4));
-    spinTo(idx, big ? 2600 : 1500, big ? 0.5 : 1.1, function () {
+    var idx = targetIdx(imgOf(it), big ? 12 : 6 + Math.floor(Math.random() * 3));
+    spinTo(idx, big ? 2200 : 1400, 0.25, function () {
       setLights('win', big ? 2600 : 900);
-      if (big) petals();
       showTag(it);
       if (done) done();
     });
@@ -586,7 +582,7 @@
     var it = focus; if (!it) return;
     var why = ['o', 'k', 'n'].filter(function (k) { return ans[k] && (it.tags[k] || []).indexOf(ans[k]) >= 0; });
     var el = document.createElement('div'); el.className = 'nbs-res';
-    el.innerHTML = '<span class="nbs-kick"><i class="ti ti-sparkles"></i>Padla vám</span>' +
+    el.innerHTML = '<span class="nbs-kick">Vybrali jsme pro vás</span>' +
       '<h3 class="nbs-name">' + esc(it.name) + '</h3>' +
       (why.length ? '<div class="nbs-why">' + why.map(function (k) { return '<span><i class="ti ' + (ICON[ans[k]] || 'ti-check') + '"></i>' + esc(L[k][ans[k]]) + '</span>'; }).join('') + '</div>' : '') +
       (it.text ? '<p class="nbs-text">' + esc(it.text) + '</p>' : '') +
@@ -594,7 +590,7 @@
         return '<button type="button" class="nbq-size' + (x.size === focusSize ? ' sel' : '') + '" data-s="' + esc(x.size) + '"><b>' + esc(x.size) + '</b><em>' + kc(x.price) + '</em></button>';
       }).join('') + '</div>' : '') + whenHtml(it, focusSize) +
       '<button type="button" class="nbq-add"><i class="ti ti-shopping-bag" style="font-size:19px"></i>Do košíku · ' + kc(sz(it, focusSize).price) + '</button>' +
-      '<div class="nbs-again">' + (picks.length > 1 ? '<button type="button" class="nbs-spin"><i class="ti ti-refresh"></i>Zatočit znovu</button>' : '') +
+      '<div class="nbs-again">' + (picks.length > 1 ? '<button type="button" class="nbs-spin"><i class="ti ti-arrows-shuffle"></i>Jiná kytice</button>' : '') +
       '<button type="button" class="nbs-full"><i class="ti ti-photo"></i>Celá kytice</button></div>';
     el.addEventListener('click', function (e) {
       var t = e.target.closest('.nbq-size');
