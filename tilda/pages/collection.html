@@ -136,6 +136,7 @@
 .nkt-sheet.done .nkt-dl { background:#1f9d55; }
 @keyframes nktPulse { 50% { transform:scale(.85); } }
 .nkt-name { font-size:14px; font-weight:600; margin:10px 2px 2px; line-height:1.25; }
+.nkt-new { display:inline-block; vertical-align:2px; margin-left:4px; padding:2px 6px; border-radius:999px; background:#e5363d; color:#fff; font-size:9px; font-style:normal; font-weight:700; letter-spacing:.06em; }
 .nkt-meta { font-size:12px; color:var(--muted); margin:0 2px; }
 
 .nkt-steps { display:grid; gap:10px; }
@@ -199,8 +200,8 @@
       <div class="nkt-snow" id="nktSnow"></div>
       <div class="nkt-kicker">Vánoce s NARIN</div>
       <h2 class="nkt-title">Vystřihněte si vlastní Vánoce</h2>
-      <p class="nkt-text">Hvězdy, rampouchy, ptáčci a ozdoby na stromeček, do okna i na dárek. Pět listů A4 – stačí vytisknout, vystřihnout a pověsit.</p>
-      <button class="nkt-all" id="nktAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Stáhnout vše <small>PDF · 5 listů</small></button>
+      <p class="nkt-text">Hvězdy, rampouchy, ptáčci, dárečky, domečky, stromky i perníček – na stromeček, do okna i na dárek. Sedm listů A4 – stačí vytisknout, vystřihnout a pověsit.</p>
+      <button class="nkt-all" id="nktAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Stáhnout vše <small>PDF · 7 listů</small></button>
       <div class="nkt-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Čisté PDF z našeho serveru, bez registrace jinde a bez reklam.</div>
     </div>
 
@@ -858,7 +859,9 @@
         { n: 2, name: 'Hvězdy a sluníčka', meta: '6 tvarů', file: 'narin-sablona-2-hvezdy-a-slunicka.pdf' },
         { n: 3, name: 'Padající hvězdy a rampouchy', meta: '4 komety + 6 rampouchů', file: 'narin-sablona-3-padajici-hvezdy-a-rampouchy.pdf' },
         { n: 4, name: 'Hvězdičky na girlandu', meta: '20 malých hvězdiček', file: 'narin-sablona-4-hvezdicky-na-girlandu.pdf' },
-        { n: 5, name: 'Ptáčci, ozdoby a girlandy', meta: '9 tvarů, i na visačku', file: 'narin-sablona-5-ptacci-ozdoby-girlandy.pdf' }
+        { n: 5, name: 'Ptáčci, ozdoby a girlandy', meta: '9 tvarů, i na visačku', file: 'narin-sablona-5-ptacci-ozdoby-girlandy.pdf' },
+        { n: 6, name: 'Dárky, svíčky a domečky', meta: '9 tvarů – dárek, svíčka, zvoneček', file: 'narin-sablona-6-darky-svicky-domecky.pdf', fresh: 1 },
+        { n: 7, name: 'Stromky, perníček a vločky', meta: '9 tvarů – perníček, vločka, větvička', file: 'narin-sablona-7-stromky-pernicek-vlocky.pdf', fresh: 1 }
     ];
     var ALL = 'narin-vanocni-sablony-A4.pdf';
     var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
@@ -871,7 +874,7 @@
         b.type = 'button'; b.className = 'nkt-sheet';
         b.setAttribute('aria-label', 'Stáhnout šablonu ' + s.name);
         b.innerHTML = '<div class="nkt-paper"><img src="' + BASE + 'nahled-' + s.n + '.webp" alt="" loading="lazy" decoding="async"><span class="nkt-dl">' + DL + '</span></div>' +
-            '<div class="nkt-name">' + s.name + '</div><div class="nkt-meta">' + s.meta + '</div>';
+            '<div class="nkt-name">' + s.name + (s.fresh ? ' <i class="nkt-new">NOVÉ</i>' : '') + '</div><div class="nkt-meta">' + s.meta + '</div>';
         b.addEventListener('click', function () { get(s.file, b); });
         grid.appendChild(b);
     });
