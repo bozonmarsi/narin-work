@@ -1,6 +1,6 @@
 <!--
   NARIN: kytice na hlavni strance. HTML blok T123 mezi bannery a katalogem.
-  Pruvodce vyberem: v okne se pod rozmazanim stridaji kytice s kyticemi (asi 70 procent kytice, stejna velikost).
+  Pruvodce vyberem: vidna je cast velkeho kola se sektory, v kazdem kytice, znacka vlevo; kolo se otaci, lehce rozmazane s kyticemi (asi 70 procent kytice, stejna velikost).
   V klidu buben sam cvaka pres vsechny kytice a kovky, ktere jsme kdy meli. Po kazde odpovedi se roztoci a zastavi
   na kytici, ktera nejlepe odpovida (jen ta, kterou lze koupit). Na konci ukaze kytici s popisem.
   Klik na kartu kytice v katalogu otevre zde okno s vyberem velikosti S M L (misto beznoho okna produktu).
@@ -23,20 +23,24 @@
 .nbs-bulbs{display:none}
 .nbs-bulb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7e1410;transition:background .12s,box-shadow .12s}
 .nbs-bulb.on{background:#fff4c9;box-shadow:0 0 6px 2px rgba(255,214,102,.95),0 0 14px 4px rgba(255,190,60,.45)}
-.nbs-win{position:relative;height:330px;border-radius:22px;overflow:hidden;background:#fff}
-@media (min-width:900px){.nbs-win{height:400px}}
+.nbs-win{position:relative;height:250px;border-radius:22px;overflow:hidden;background:#fff}
+@media (min-width:900px){.nbs-win{height:300px}}
 .nbs-strip{position:absolute;inset:0}
-.nbs-tile{position:absolute;left:12px;top:0;border-radius:16px;background-color:#fff;background-repeat:no-repeat;opacity:0;transition-property:opacity;transition-timing-function:ease-in-out;will-change:opacity}
-.nbs-tile.on{opacity:1}
-.nbs-strip{transition:filter 1.1s ease,transform 1.1s ease}
-.nbs.veil .nbs-strip{filter:blur(14px) saturate(1.1);transform:scale(1.08)}
-.nbs-hint{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 6px 20px -8px rgba(22,24,29,.3);display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .6s}
-.nbs-hint i{font-size:17px;color:var(--muted)}
+.nbs-strip{position:absolute;inset:0}
+.nbs-wheel{position:absolute;border-radius:50%;will-change:transform;background:repeating-conic-gradient(from -15deg,rgba(22,24,29,.1) 0 .35deg,transparent .35deg 30deg),repeating-conic-gradient(from -15deg,#fff 0 30deg,#fdf1f0 30deg 60deg);box-shadow:0 0 0 1px rgba(22,24,29,.08),inset 0 0 0 7px #fff,inset 0 0 0 8.5px rgba(232,50,46,.55),0 18px 40px -24px rgba(22,24,29,.4)}
+.nbs-hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,24,29,.08),0 6px 18px -8px rgba(22,24,29,.35)}
+.nbs-node{position:absolute;left:50%;top:50%;border-radius:50%;background-color:#fff;background-repeat:no-repeat;box-shadow:0 6px 18px -8px rgba(22,24,29,.35),0 0 0 3px #fff;transition:filter .9s ease,opacity .6s ease,box-shadow .6s;will-change:transform}
+.nbs.veil .nbs-node{filter:blur(2.5px)}
+.nbs.picked .nbs-node{opacity:.35}
+.nbs.picked .nbs-node.hi{opacity:1;box-shadow:0 14px 30px -12px rgba(22,24,29,.45),0 0 0 2px #fff;z-index:2}
+.nbs-win::after{content:'';position:absolute;left:6px;top:50%;z-index:3;width:0;height:0;margin-top:-9px;border:9px solid transparent;border-left:13px solid var(--red);border-right:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+.nbs-hint{position:absolute;right:12px;bottom:10px;z-index:4;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px -8px rgba(22,24,29,.3);display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .6s}
+.nbs-hint i{font-size:15px}
 .nbs.veil .nbs-hint{opacity:1}
 .nbs-glass{display:none}
 .nbs-pay{display:none}
-.nbs-tag{position:absolute;left:50%;bottom:12px;z-index:5;transform:translate(-50%,8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
-.nbs-tag.on{opacity:1;transform:translate(-50%,0)}
+.nbs-tag{position:absolute;right:12px;bottom:12px;z-index:5;transform:translateY(8px);opacity:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 28px);height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(22,24,29,.3);font-size:13.5px;font-weight:500;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease}
+.nbs-tag.on{opacity:1;transform:none}
 .nbs-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .nbs-tag em{font-style:normal;color:var(--muted);font-weight:500}
 .nbs-petals{position:absolute;inset:-20px;z-index:6;pointer-events:none;overflow:visible}
@@ -413,12 +417,12 @@
   var back = root.querySelector('.nbs-back'), reset = root.querySelector('.nbs-reset');
 
 
-  // ----- okno: dve vrstvy, stridaji se jen pruhlednosti -----
-  var seq = [], si = 0, tiles = [], cur = 0, cycT = null, visible = true, busy = false;
+  // ----- kolo: kytice po obvodu, otaci se cele kolo (jen transform, plynule) -----
+  var SLOTS = 12, nx = 0, lock = -1, seq = [], nodes = [], wheel = null, ang = 0, vel = 10, base = 10, raf = 0, last = 0, tw = null, visible = true, busy = false, S = 86, R = 330, topY = 90, hi = -1;
   function cropCss(src, w) {
     var c = FILL[String(src).replace(CDN, '')] || [-0.05, -0.02, 1.1, 0.8];
-    var bw = w / c[2], bh = bw / c[3];
-    return 'background-image:url(' + JSON.stringify(src) + ');background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c[0] * bw).toFixed(1) + 'px ' + (-c[1] * bh).toFixed(1) + 'px';
+    var bw = w / c[2], bh = bw / c[3], dy = (w - w / 1.1) / 2;
+    return 'background-image:url(' + JSON.stringify(src) + ');background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c[0] * bw).toFixed(1) + 'px ' + (-c[1] * bh + dy).toFixed(1) + 'px';
   }
   function buildSeq() {
     var srcs = Object.keys(FILL).map(function (k) { return CDN + k; });
@@ -426,52 +430,92 @@
     var a = srcs.slice(), r = 7;
     for (var i = a.length - 1; i > 0; i--) { r = (r * 16807) % 2147483647; var j = r % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
     seq = a;
-    a.forEach(function (s) { var im = new Image(); im.src = s; });
   }
-  function place(el, src) {
-    var tw = win.clientWidth - 24, th = Math.min(Math.round(tw / 1.1), win.clientHeight - 20);
-    el.style.cssText = cropCss(src, tw) + ';width:' + tw + 'px;height:' + th + 'px;top:' + Math.round((win.clientHeight - th) / 2) + 'px';
-    el.__src = src;
+  var RW = 250;
+  function geom() {
+    var desk = win.clientWidth > 460;
+    S = desk ? 96 : 80; RW = desk ? 300 : 250; R = Math.round(RW * 0.68);
+    wheel.style.width = wheel.style.height = (2 * RW) + 'px';
+    wheel.style.margin = (-RW) + 'px 0 0 ' + (-RW) + 'px';
+    wheel.style.left = (30 + RW) + 'px'; wheel.style.top = Math.round(win.clientHeight / 2) + 'px';
+    nodes.forEach(function (n) { n.style.width = n.style.height = S + 'px'; n.style.margin = (-S / 2) + 'px 0 0 ' + (-S / 2) + 'px'; n.style.cssText += ';' + cropCss(n.__src, S); });
   }
-  // plynula vymena obrazku: nova vrstva se rozsviti, stara zhasne
-  function show(src, ms) {
-    var nx = tiles[1 - cur], old = tiles[cur];
-    place(nx, src);
-    nx.style.transitionDuration = old.style.transitionDuration = (ms || 900) + 'ms';
-    nx.classList.add('on'); old.classList.remove('on');
-    cur = 1 - cur;
+  function build() {
+    wheel = document.createElement('div'); wheel.className = 'nbs-wheel'; strip.appendChild(wheel);
+    var hub = document.createElement('i'); hub.className = 'nbs-hub'; wheel.appendChild(hub);
+    for (var i = 0; i < SLOTS; i++) { var n = document.createElement('div'); n.className = 'nbs-node'; n.__src = seq[nx++ % seq.length]; n.__lap = null; wheel.appendChild(n); nodes.push(n); }
+    seq.forEach(function (s) { var im = new Image(); im.src = s; });
+    geom();
   }
-  function nextSrc(avoid) {
-    var s;
-    do { si = (si + 1) % seq.length; s = seq[si]; } while (s === avoid && seq.length > 1);
-    return s;
+  function paint() {
+    var N = nodes.length, step = 360 / N;
+    // znacka je vlevo: kolo je otocene o 90 stupnu
+    var W = ang - 90;
+    wheel.style.transform = 'rotate(' + W.toFixed(2) + 'deg)';
+    for (var i = 0; i < N; i++) {
+      var th = i * step;
+      var t = 'rotate(' + th + 'deg) translateY(' + (-R) + 'px) rotate(' + (-th - W).toFixed(2) + 'deg)';
+      if (i === hi) t += ' scale(1.75)';
+      // dole (mimo okno) ceka bunka na dalsi kytici: tak se kolem protoci vsechny kytice
+      var lap = Math.floor((th + ang + 180) / 360);
+      if (nodes[i].__lap !== null && lap !== nodes[i].__lap && i !== lock) setSrc(i, seq[nx++ % seq.length]);
+      nodes[i].__lap = lap;
+      nodes[i].style.transform = t;
+    }
   }
-  function cycle() { if (!busy && visible && !document.hidden && root.classList.contains('veil')) show(nextSrc(), 1100); }
-  function startCycle() { clearInterval(cycT); cycT = setInterval(cycle, 1700); }
-  // po odpovedi: par rychlejsich vymen, at je videt, ze se vybira
-  function shuffle(n, done) {
-    busy = true; var i = 0;
-    (function f() {
-      if (i++ >= n) { busy = false; if (done) done(); return; }
-      show(nextSrc(), 420); setTimeout(f, 380);
-    })();
+  function loop(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (tw) {
+      var u = Math.min(1, (now - tw.t0) / tw.d), k = 1 - Math.pow(1 - u, 3);
+      ang = tw.a0 + (tw.a1 - tw.a0) * k;
+      if (u >= 1) { var f = tw.done; tw = null; vel = 0; if (f) f(); }
+    } else {
+      vel += (base - vel) * Math.min(1, dt * 1.4);
+      ang += vel * dt;
+    }
+    if (visible && !document.hidden) paint();
+    raf = requestAnimationFrame(loop);
   }
+  function setSrc(i, src) { var n = nodes[i]; n.__src = src; n.style.backgroundImage = 'url(' + JSON.stringify(src) + ')'; n.style.cssText += ';' + cropCss(src, S); }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  // zastavit tak, aby kytice byla nahore: vezme se bunka, ktera je ted dole (neni videt), dostane kytici a dojede nahoru
+  function stopAt(src, d, turns, done) {
+    var st = 360 / SLOTS, best = 0, bd = 999;
+    for (var i = 0; i < SLOTS; i++) { var p = mod(i * st + ang, 360), dd = Math.abs(p - 180); if (dd < bd) { bd = dd; best = i; } }
+    lock = best; setSrc(best, src);
+    var want = -best * st, a = ang + turns * 360 + 40;
+    tw = { a0: ang, a1: want + Math.ceil((a - want) / 360) * 360, t0: performance.now(), d: d, done: done };
+  }
+  // po odpovedi: kolo se roztoci a zase zpomali
+  function shuffle(n, done) { vel = 260; setTimeout(function () { if (done) done(); }, 450); }
   function showTag(it) {
     if (!it) { tag.classList.remove('on'); return; }
     var s = sz(it, sizeFor(it));
     tag.innerHTML = '<b>' + esc(it.name) + '</b><em>' + kc(s.price) + '</em>';
     tag.classList.add('on');
   }
-  function veil(on) { root.classList.toggle('veil', on); if (on) tag.classList.remove('on'); }
-  // odhaleni vybrane kytice na konci
+  function focusNode(src) {
+    hi = src ? lock : -1; if (!src) lock = -1;
+    nodes.forEach(function (n, i) { n.classList.toggle('hi', i === hi); });
+    root.classList.toggle('picked', hi >= 0);
+  }
+  function veil(on) {
+    root.classList.toggle('veil', on);
+    if (on) { tag.classList.remove('on'); focusNode(null); base = 10; if (!tw) vel = Math.max(vel, 10); }
+  }
+  // odhaleni vybrane kytice na konci: kolo dobehne a kytice se zvetsi nahore
   function reveal(it, done) {
-    busy = true;
-    shuffle(4, function () {
-      busy = true;
-      show(imgOf(it), 700);
-      setTimeout(function () { veil(false); }, 250);
-      setTimeout(function () { busy = false; showTag(it); if (done) done(); }, 1300);
+    busy = true; base = 0;
+    var src = imgOf(it);
+    stopAt(src, 3400, 2, function () {
+      veil(false); focusNode(src);
+      setTimeout(function () { busy = false; showTag(it); if (done) done(); }, 650);
     });
+  }
+  function turnTo(it, done) {
+    busy = true; tag.classList.remove('on'); focusNode(null);
+    var src = imgOf(it);
+    stopAt(src, 1600, 0, function () { focusNode(src); setTimeout(function () { busy = false; showTag(it); if (done) done(); }, 500); });
   }
 
   function renderLamps() {
@@ -527,8 +571,7 @@
       if (a && !a.classList.contains('ok')) { add(it, sz(it, focusSize)); a.classList.add('ok'); a.innerHTML = '<i class="ti ti-check" style="font-size:19px"></i>V košíku'; setTimeout(renderDone, 1600); return; }
       if (e.target.closest('.nbs-spin')) {
         pickI = (pickI + 1) % picks.length; focus = picks[pickI]; focusSize = sizeFor(focus);
-        tag.classList.remove('on'); show(imgOf(focus), 700);
-        setTimeout(function () { showTag(focus); }, 500);
+        turnTo(focus);
         renderDone();
         return;
       }
@@ -565,10 +608,9 @@
     qs = Q.filter(function (q) { return optionsFor(q.k).length > 1; });
     root.classList.add('on');
     buildSeq();
-    for (var i = 0; i < 2; i++) { var t = document.createElement('div'); t.className = 'nbs-tile'; strip.appendChild(t); tiles.push(t); }
-    veil(true); place(tiles[0], seq[0]); tiles[0].classList.add('on');
-    startCycle();
-    window.addEventListener('resize', function () { tiles.forEach(function (t) { if (t.__src) place(t, t.__src); }); });
+    build(); veil(true); paint();
+    last = performance.now(); raf = requestAnimationFrame(loop);
+    window.addEventListener('resize', geom);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(win);
     renderStep();
   }
