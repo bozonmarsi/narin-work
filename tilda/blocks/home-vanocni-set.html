@@ -1,0 +1,153 @@
+<!-- NARIN home: Vanocni set (2 sizes) between the bouquet guide and the catalog. Hides itself from 2026-12-27. -->
+<style>
+.nzs{--g:#123d27;--gold:#f2c86f;--red:#b3262b;--cream:#f5efe2;font-family:'Rubik',sans-serif;position:relative;overflow:hidden;background-color:var(--g);background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.5) 0 1.5px,transparent 2.5px),radial-gradient(circle at 78% 12%,rgba(255,255,255,.4) 0 1.2px,transparent 2.2px),radial-gradient(circle at 42% 8%,rgba(242,200,111,.85) 0 1.6px,transparent 2.6px),radial-gradient(circle at 92% 46%,rgba(255,255,255,.35) 0 1.3px,transparent 2.3px),radial-gradient(circle at 6% 70%,rgba(242,200,111,.75) 0 1.4px,transparent 2.4px),radial-gradient(120% 80% at 100% 0%,rgba(201,40,46,.4),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(242,200,111,.16),transparent 60%);background-size:180px 160px,220px 190px,260px 210px,200px 230px,240px 200px,100% 100%,100% 100%;padding:56px 20px;color:var(--cream);box-sizing:border-box}
+.nzs *{box-sizing:border-box}
+.nzs-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.nzs-ph{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
+.nzs-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.nzs-ph img.off{opacity:0;transform:scale(1.03)}
+.nzs-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;transition:left .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),transform .2s}
+.nzs-dot::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--red)}
+.nzs-dot::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:nzsP 2.4s ease-out infinite}
+.nzs-dot.no::after{background:#8a8f98}
+.nzs-dot:hover,.nzs-dot.on{transform:scale(1.12)}
+@keyframes nzsP{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.nzs-tip{position:absolute;z-index:2;max-width:210px;background:#fff;color:#16181d;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.nzs-tip.on{opacity:1;transform:none}
+.nzs-tip b{display:block;font-weight:600;margin-bottom:2px}
+.nzs-eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.nzs-eb i{width:22px;height:1px;background:var(--gold)}
+.nzs h2{margin:12px 0 12px;font-size:40px;line-height:1.08;font-weight:600;letter-spacing:-.01em;color:#fff}
+.nzs h2 b{color:var(--gold);font-weight:600}
+.nzs-lead{margin:0 0 24px;font-size:16px;line-height:1.55;color:rgba(245,239,226,.82);max-width:46ch}
+.nzs-sz{display:inline-grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;position:relative;margin-bottom:22px}
+.nzs-sz span{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--cream);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.nzs-sz[data-i="1"] span{transform:translateX(100%)}
+.nzs-sz button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--cream);padding:10px 26px;cursor:pointer;border-radius:999px;transition:color .3s;white-space:nowrap}
+.nzs-sz button.on{color:var(--g)}
+.nzs-ls{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.nzs-ls li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.nzs-ls em{font-style:normal;min-width:52px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.nzs-ls li.x{color:rgba(245,239,226,.6)}
+.nzs-ls li.x em{color:rgba(245,239,226,.5)}
+.nzs-buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nzs-pr{font-size:30px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.nzs-pr small{font-size:16px;font-weight:400;color:rgba(245,239,226,.7);margin-left:4px}
+.nzs-btn{border:0;background:var(--red);color:#fff;font:inherit;font-size:16px;font-weight:500;padding:15px 30px;border-radius:999px;cursor:pointer;transition:transform .15s,background .2s}
+.nzs-btn:hover{background:#c52f34}
+.nzs-btn:active{transform:scale(.98)}
+.nzs-btn.ok{background:#2f7a4f}
+.nzs-more{color:rgba(245,239,226,.75);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.nzs{padding:40px 16px}.nzs-in{grid-template-columns:1fr;gap:26px}.nzs-tx{order:-1;text-align:center}.nzs h2{font-size:30px}.nzs-lead{margin:0 auto 4px;font-size:15px}.nzs-ph{border-radius:20px}.nzs-tx .nzs-sz,.nzs-tx .nzs-ls,.nzs-tx .nzs-buy{display:none}.nzs-m{display:block!important}.nzs-tip{max-width:170px;font-size:12px}}
+.nzs-m{display:none;text-align:center;margin-top:20px}
+.nzs-m .nzs-sz{margin:0 auto 18px}
+.nzs-m .nzs-ls{text-align:left}
+.nzs-m .nzs-buy{justify-content:center}
+.nzs-m .nzs-btn{flex:1 1 100%}
+</style>
+<section class="nzs" id="vanocni-set" aria-label="Vánoční set">
+  <div class="nzs-in">
+    <div class="nzs-ph">
+      <img alt="Vánoční set Malý v dárkové krabici NARIN" src="https://static.tildacdn.com/tila6466-6533-4761-a539-656438336432/zimni-set-maly.webp" loading="lazy">
+      <img class="off" alt="Vánoční set Velký v dárkové krabici NARIN" src="https://static.tildacdn.com/tila3632-6166-4431-a262-353736363465/zimni-set-velky.webp" loading="lazy">
+      <div class="nzs-tip"></div>
+    </div>
+    <div class="nzs-tx">
+      <span class="nzs-eb"><i></i>Vánoce 2026</span>
+      <h2>Vánoční set <b>do vázy</b></h2>
+      <p class="nzs-lead">Borovice, červený ilex a bavlna, převázané saténovou stuhou. Hotový dárek v krabici NARIN, doma stačí dát větve do vázy.</p>
+      <div class="nzs-ctl"></div>
+    </div>
+  </div>
+  <div class="nzs-m"></div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('vanocni-set');
+  if (!root) return;
+  if (new Date() >= new Date('2026-12-27T00:00:00+01:00')) { var r = root.closest('.r') || root; r.style.display = 'none'; return; }
+  var SETS = [
+    { key: 'Malý', name: 'Vánoční set Malý', uid: '394575786024', price: 499, img: 'https://static.tildacdn.com/tila6466-6533-4761-a539-656438336432/zimni-set-maly.webp',
+      n: { pine: '4–5', ilex: '1', cot: '1' },
+      dots: { pine: [46, 14], ilex: [30, 23], cot: [24, 37], rib: [46, 31], box: [68, 66], vase: [36, 79] } },
+    { key: 'Velký', name: 'Vánoční set Velký', uid: '264858879384', price: 899, img: 'https://static.tildacdn.com/tila3632-6166-4431-a262-353736363465/zimni-set-velky.webp',
+      n: { pine: '9–10', ilex: '2', cot: '1' },
+      dots: { pine: [52, 12], ilex: [34, 27], cot: [6, 24], rib: [53, 31], box: [69, 66], vase: [35, 80] } }
+  ];
+  var INFO = {
+    pine: ['Borovice vejmutovka', 'Pinus strobus, dlouhé měkké jehličí'],
+    ilex: ['Ilex', 'větve s červenými bobulemi'],
+    cot: ['Bavlna', 'větev s bílými tobolkami'],
+    rib: ['Saténová stuha', 'mašle je součástí setu'],
+    box: ['Dárková krabice NARIN', 'v ní set předáváme'],
+    vase: ['Váza není součástí setu', 'na fotografii je jen pro ilustraci']
+  };
+  var cur = 0, ph = root.querySelector('.nzs-ph'), imgs = ph.querySelectorAll('img'), tip = ph.querySelector('.nzs-tip'), dots = {};
+  Object.keys(INFO).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'nzs-dot' + (k === 'vase' ? ' no' : ''); b.setAttribute('aria-label', INFO[k][0]);
+    b.addEventListener('mouseenter', function () { show(k); });
+    b.addEventListener('mouseleave', hide);
+    b.addEventListener('click', function (e) { e.stopPropagation(); if (b.classList.contains('on')) hide(); else show(k); });
+    ph.insertBefore(b, tip); dots[k] = b;
+  });
+  ph.addEventListener('click', hide);
+  function show(k) {
+    hide();
+    var p = SETS[cur].dots[k]; dots[k].classList.add('on');
+    tip.innerHTML = '<b>' + INFO[k][0] + '</b>' + INFO[k][1];
+    var w = ph.clientWidth, x = p[0] / 100 * w, y = p[1] / 100 * ph.clientHeight;
+    tip.style.left = Math.max(8, Math.min(w - tip.offsetWidth - 8, x - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (y > ph.clientHeight * 0.6 ? y - tip.offsetHeight - 22 : y + 22) + 'px';
+    tip.classList.add('on');
+  }
+  function hide() { tip.classList.remove('on'); for (var k in dots) dots[k].classList.remove('on'); }
+  function place() { var d = SETS[cur].dots; for (var k in dots) { dots[k].style.left = d[k][0] + '%'; dots[k].style.top = d[k][1] + '%'; } }
+
+  function ctl() {
+    var w = document.createElement('div');
+    w.innerHTML = '<div class="nzs-sz" data-i="0"><span></span><button type="button" class="on">Menší</button><button type="button">Větší</button></div>' +
+      '<ul class="nzs-ls"></ul><div class="nzs-buy"><div class="nzs-pr"></div><button type="button" class="nzs-btn">Do košíku</button>' +
+      '<a class="nzs-more" href="#">Detail setu</a></div>';
+    var bs = w.querySelectorAll('.nzs-sz button');
+    bs[0].onclick = function () { set(0); }; bs[1].onclick = function () { set(1); };
+    w.querySelector('.nzs-btn').onclick = function () { add(this); };
+    return w;
+  }
+  var ctls = [ctl(), ctl()];
+  root.querySelector('.nzs-ctl').appendChild(ctls[0]);
+  root.querySelector('.nzs-m').appendChild(ctls[1]);
+
+  function set(i) {
+    cur = i; hide();
+    imgs[0].classList.toggle('off', i !== 0); imgs[1].classList.toggle('off', i !== 1);
+    place();
+    var s = SETS[i];
+    ctls.forEach(function (c) {
+      var sz = c.querySelector('.nzs-sz'); sz.setAttribute('data-i', i);
+      var bs = sz.querySelectorAll('button'); bs[0].classList.toggle('on', i === 0); bs[1].classList.toggle('on', i === 1);
+      c.querySelector('.nzs-ls').innerHTML =
+        '<li><em>' + s.n.pine + '×</em>větve borovice vejmutovky</li>' +
+        '<li><em>' + s.n.ilex + '×</em>' + (s.n.ilex === '1' ? 'větev' : 'větve') + ' ilexu s bobulemi</li>' +
+        '<li><em>' + s.n.cot + '×</em>větev bavlny</li>' +
+        '<li><em>+</em>saténové stuhy a dárková krabice NARIN</li>' +
+        '<li class="x"><em>–</em>váza není součástí setu</li>';
+      c.querySelector('.nzs-pr').innerHTML = s.price + '<small>Kč</small>';
+      c.querySelector('.nzs-more').href = 'https://vezminarin.cz/tproduct/' + s.uid;
+      var b = c.querySelector('.nzs-btn'); b.classList.remove('ok'); b.textContent = 'Do košíku';
+    });
+  }
+  function add(btn) {
+    var s = SETS[cur];
+    function go() {
+      try { window.tcart__addProduct({ name: s.name, price: s.price, amount: 1, quantity: 1, uid: s.uid, img: s.img, url: 'https://vezminarin.cz/tproduct/' + s.uid }); } catch (e) {}
+      btn.classList.add('ok'); btn.textContent = 'V košíku ✓';
+      setTimeout(function () { btn.classList.remove('ok'); btn.textContent = 'Do košíku'; }, 1800);
+    }
+    if (window.tcart__addProduct) return go();
+    var t = setInterval(function () { if (window.tcart__addProduct) { clearInterval(t); go(); } }, 300);
+    setTimeout(function () { clearInterval(t); }, 10000);
+  }
+  set(0);
+})();
+</script>
