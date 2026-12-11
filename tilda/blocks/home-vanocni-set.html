@@ -1,18 +1,30 @@
 <!-- NARIN home: Vanocni set (2 sizes) between the bouquet guide and the catalog. Compact strip. Hides itself from 2026-12-27. -->
 <style>
-.nzs{--g:#123d27;--gold:#f2c86f;--red:#b3262b;--cream:#f5efe2;font-family:'Rubik',sans-serif;position:relative;overflow:hidden;background:#123d27 radial-gradient(120% 90% at 100% 0%,rgba(201,40,46,.38),transparent 60%);padding:28px 20px;color:var(--cream);box-sizing:border-box}
+.nzs{--g:#123d27;--gold:#f2c86f;--red:#b3262b;--cream:#f5efe2;font-family:'Rubik',sans-serif;padding:26px 20px 30px;color:var(--cream);box-sizing:border-box}
+.nzs-box{position:relative;overflow:hidden;max-width:1040px;margin:0 auto;border-radius:26px;background:#123d27 radial-gradient(120% 90% at 100% 0%,rgba(201,40,46,.38),transparent 60%);padding:24px 22px;box-shadow:0 22px 50px -28px rgba(18,61,39,.65)}
 .nzs *{box-sizing:border-box}
-.nzs::before,.nzs::after{content:'';position:absolute;inset:-200px 0 0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1.4px,transparent 2.2px),radial-gradient(circle,rgba(242,200,111,.8) 0 1.2px,transparent 2px);background-size:140px 120px,190px 170px;background-position:20px 10px,90px 60px;animation:nzsS 18s linear infinite;opacity:.55}
-.nzs::after{background-size:230px 200px,170px 150px;background-position:60px 40px,10px 100px;animation-duration:27s;opacity:.35}
+.nzs-box::before,.nzs-box::after{content:'';position:absolute;inset:-200px 0 0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1.4px,transparent 2.2px),radial-gradient(circle,rgba(242,200,111,.8) 0 1.2px,transparent 2px);background-size:140px 120px,190px 170px;background-position:20px 10px,90px 60px;animation:nzsS 18s linear infinite;opacity:.55}
+.nzs-box::after{background-size:230px 200px,170px 150px;background-position:60px 40px,10px 100px;animation-duration:27s;opacity:.35}
 @keyframes nzsS{to{transform:translateY(200px)}}
-@media (prefers-reduced-motion:reduce){.nzs::before,.nzs::after{animation:none}}
-.nzs-in{position:relative;z-index:1;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:250px 1fr 1fr;gap:16px;align-items:center}
+@media (prefers-reduced-motion:reduce){.nzs-box::before,.nzs-box::after{animation:none}}
+.nzs-in{position:relative;z-index:1;display:grid;grid-template-columns:250px 30px 1fr 1fr;gap:16px;align-items:center}
+.nzs-rib{position:relative;align-self:stretch;margin:-24px 0;width:22px;justify-self:center;background:linear-gradient(90deg,#8f1d22,#c9353a 30%,#e0545a 48%,#b3262b 62%,#8f1d22);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.nzs-bow{position:absolute;left:50%;top:50%;width:76px;height:50px;transform:translate(-50%,-50%);z-index:2;animation:nzsB 5s ease-in-out infinite}
+.nzs-bow i{position:absolute;display:block}
+.nzs-bow .l,.nzs-bow .r{top:6px;width:34px;height:26px;border:7px solid #c9353a;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 3px 6px rgba(0,0,0,.25)}
+.nzs-bow .l{left:2px;transform:rotate(-18deg);border-right-color:#8f1d22}
+.nzs-bow .r{right:2px;transform:rotate(18deg);border-left-color:#8f1d22}
+.nzs-bow .k{left:50%;top:13px;width:16px;height:16px;margin-left:-8px;border-radius:5px;background:linear-gradient(135deg,#e0545a,#a32127);box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.nzs-bow .t1,.nzs-bow .t2{top:24px;width:10px;height:26px;background:linear-gradient(90deg,#a32127,#d6454b);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.nzs-bow .t1{left:28px;transform:rotate(14deg)}.nzs-bow .t2{right:28px;transform:rotate(-14deg)}
+@keyframes nzsB{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-50%) rotate(-4deg)}}
 .nzs-eb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
 .nzs h2{margin:6px 0 8px;font-size:24px;white-space:nowrap;line-height:1.1;font-weight:600;color:#fff}
 .nzs h2 b{color:var(--gold);font-weight:600}
 .nzs-note{margin:0;font-size:13px;line-height:1.45;color:rgba(245,239,226,.75)}
 .nzs-c{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;background:#fff;color:#16181d;border-radius:18px;padding:8px 14px 8px 8px;text-decoration:none;box-shadow:0 14px 34px -18px rgba(0,0,0,.6);transition:transform .25s}
 .nzs-c:hover{transform:translateY(-3px)}
+.nzs-nm,.nzs-im{cursor:pointer}
 .nzs-im{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;display:block}
 .nzs-im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .nzs-c:hover .nzs-im img{transform:scale(1.07)}
@@ -27,8 +39,10 @@
 .nzs-btn:active{transform:scale(.97)}
 .nzs-btn.ok{background:#2f7a4f}
 @media (max-width:860px){
-.nzs{padding:22px 12px}
+.nzs{padding:18px 10px 22px}
+.nzs-box{padding:20px 12px 14px;border-radius:22px}
 .nzs-in{grid-template-columns:1fr 1fr;gap:10px}
+.nzs-rib{grid-column:1/-1;width:auto;justify-self:stretch;height:16px;margin:2px -12px 6px;background:linear-gradient(180deg,#8f1d22,#c9353a 30%,#e0545a 48%,#b3262b 62%,#8f1d22)}
 .nzs-hd{grid-column:1/-1;text-align:center;margin-bottom:4px}
 .nzs h2{font-size:22px;margin:4px 0 4px}
 .nzs-note{font-size:12px}
@@ -42,13 +56,14 @@
 }
 </style>
 <section class="nzs" id="vanocni-set" aria-label="Vánoční set">
-  <div class="nzs-in">
+  <div class="nzs-box"><div class="nzs-in">
     <div class="nzs-hd">
       <div class="nzs-eb">Vánoce 2026</div>
       <h2>Vánoční set <b>do vázy</b></h2>
       <p class="nzs-note">Borovice, ilex a bavlna se stuhou v dárkové krabici NARIN. Váza není součástí setu.</p>
     </div>
-  </div>
+    <div class="nzs-rib" aria-hidden="true"><span class="nzs-bow"><i class="t1"></i><i class="t2"></i><i class="l"></i><i class="r"></i><i class="k"></i></span></div>
+  </div></div>
 </section>
 <script>
 (function () {
@@ -64,12 +79,20 @@
     var url = 'https://vezminarin.cz/tproduct/' + s.uid;
     var c = document.createElement('div');
     c.className = 'nzs-c';
-    c.innerHTML = '<a class="nzs-im" href="' + url + '"><img src="' + s.img + '" alt="' + s.name + ' v dárkové krabici NARIN" loading="lazy"><span class="nzs-sz">' + s.tag + '</span></a>' +
+    c.innerHTML = '<a class="nzs-im" href="' + url + '" data-uid="' + s.uid + '"><img src="' + s.img + '" alt="' + s.name + ' v dárkové krabici NARIN" loading="lazy"><span class="nzs-sz">' + s.tag + '</span></a>' +
       '<div class="nzs-tx"><p class="nzs-nm">' + s.name + '</p><p class="nzs-in2">' + s.inside + '</p>' +
       '<div class="nzs-row"><div class="nzs-pr">' + s.price + '<small>Kč</small></div><button type="button" class="nzs-btn">Do košíku</button></div></div>';
     c.querySelector('.nzs-btn').onclick = function () { add(s, this); };
+    c.querySelector('.nzs-im').onclick = function (e) { e.preventDefault(); openCard(s); };
+    c.querySelector('.nzs-nm').onclick = function () { openCard(s); };
     wrap.appendChild(c);
   });
+  function openCard(s) {
+    var url = 'https://vezminarin.cz/tproduct/' + s.uid;
+    try { if (window.narinProduct) window.narinProduct.open(s.uid); } catch (e) {}
+    var ov = document.querySelector('.nk-ov');
+    if (!ov || ov.style.display !== 'flex') location.href = url;
+  }
   function add(s, btn) {
     function go() {
       try { window.tcart__addProduct({ name: s.name, price: s.price, amount: 1, quantity: 1, uid: s.uid, img: s.img, url: 'https://vezminarin.cz/tproduct/' + s.uid }); } catch (e) {}
