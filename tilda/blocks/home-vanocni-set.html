@@ -1,13 +1,13 @@
 <!-- NARIN home: Vanocni set (2 sizes) between the bouquet guide and the catalog. Hides itself from 2026-12-27. -->
 <style>
-.nzs{--g:#123d27;--gold:#f2c86f;--red:#b3262b;--cream:#f5efe2;font-family:'Rubik',sans-serif;position:relative;overflow:hidden;background-color:var(--g);background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.5) 0 1.5px,transparent 2.5px),radial-gradient(circle at 78% 12%,rgba(255,255,255,.4) 0 1.2px,transparent 2.2px),radial-gradient(circle at 42% 8%,rgba(242,200,111,.85) 0 1.6px,transparent 2.6px),radial-gradient(circle at 92% 46%,rgba(255,255,255,.35) 0 1.3px,transparent 2.3px),radial-gradient(circle at 6% 70%,rgba(242,200,111,.75) 0 1.4px,transparent 2.4px),radial-gradient(120% 80% at 100% 0%,rgba(201,40,46,.4),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(242,200,111,.16),transparent 60%);background-size:180px 160px,220px 190px,260px 210px,200px 230px,240px 200px,100% 100%,100% 100%;padding:56px 20px;color:var(--cream);box-sizing:border-box}
+.nzs{--g:#123d27;--gold:#f2c86f;--red:#b3262b;--cream:#f5efe2;font-family:'Rubik',sans-serif;position:relative;overflow:hidden;background-color:var(--g);background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.5) 0 1.5px,transparent 2.5px),radial-gradient(circle at 78% 12%,rgba(255,255,255,.4) 0 1.2px,transparent 2.2px),radial-gradient(circle at 42% 8%,rgba(242,200,111,.85) 0 1.6px,transparent 2.6px),radial-gradient(circle at 92% 46%,rgba(255,255,255,.35) 0 1.3px,transparent 2.3px),radial-gradient(circle at 6% 70%,rgba(242,200,111,.75) 0 1.4px,transparent 2.4px),radial-gradient(120% 80% at 100% 0%,rgba(201,40,46,.4),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(242,200,111,.16),transparent 60%);background-size:180px 160px,220px 190px,260px 210px,200px 230px,240px 200px,100% 100%,100% 100%;padding:36px 20px;color:var(--cream);box-sizing:border-box}
 .nzs *{box-sizing:border-box}
-.nzs-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.nzs-ph{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
+.nzs-in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:center}
+.nzs-ph{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
 .nzs-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .nzs-ph img.off{opacity:0;transform:scale(1.03)}
-.nzs-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;transition:left .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),transform .2s}
-.nzs-dot::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--red)}
+.nzs-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;transition:left .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),transform .2s}
+.nzs-dot::after{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--red)}
 .nzs-dot::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:nzsP 2.4s ease-out infinite}
 .nzs-dot.no::after{background:#8a8f98}
 .nzs-dot:hover,.nzs-dot.on{transform:scale(1.12)}
@@ -17,33 +17,33 @@
 .nzs-tip b{display:block;font-weight:600;margin-bottom:2px}
 .nzs-eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
 .nzs-eb i{width:22px;height:1px;background:var(--gold)}
-.nzs h2{margin:12px 0 12px;font-size:40px;line-height:1.08;font-weight:600;letter-spacing:-.01em;color:#fff}
+.nzs h2{margin:8px 0 8px;font-size:30px;line-height:1.08;font-weight:600;letter-spacing:-.01em;color:#fff}
 .nzs h2 b{color:var(--gold);font-weight:600}
-.nzs-lead{margin:0 0 24px;font-size:16px;line-height:1.55;color:rgba(245,239,226,.82);max-width:46ch}
-.nzs-sz{display:inline-grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;position:relative;margin-bottom:22px}
+.nzs-lead{margin:0 0 16px;font-size:14px;line-height:1.55;color:rgba(245,239,226,.82);max-width:46ch}
+.nzs-sz{display:inline-grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;position:relative;margin-bottom:14px}
 .nzs-sz span{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--cream);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .nzs-sz[data-i="1"] span{transform:translateX(100%)}
-.nzs-sz button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--cream);padding:10px 26px;cursor:pointer;border-radius:999px;transition:color .3s;white-space:nowrap}
+.nzs-sz button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--cream);padding:7px 20px;cursor:pointer;border-radius:999px;transition:color .3s;white-space:nowrap}
 .nzs-sz button.on{color:var(--g)}
-.nzs-ls{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.nzs-ls li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.nzs-ls{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.nzs-ls li{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
 .nzs-ls em{font-style:normal;min-width:52px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
 .nzs-ls li.x{color:rgba(245,239,226,.6)}
 .nzs-ls li.x em{color:rgba(245,239,226,.5)}
 .nzs-buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.nzs-pr{font-size:30px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.nzs-pr{font-size:24px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .nzs-pr small{font-size:16px;font-weight:400;color:rgba(245,239,226,.7);margin-left:4px}
-.nzs-btn{border:0;background:var(--red);color:#fff;font:inherit;font-size:16px;font-weight:500;padding:15px 30px;border-radius:999px;cursor:pointer;transition:transform .15s,background .2s}
+.nzs-btn{border:0;background:var(--red);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:11px 24px;border-radius:999px;cursor:pointer;transition:transform .15s,background .2s}
 .nzs-btn:hover{background:#c52f34}
 .nzs-btn:active{transform:scale(.98)}
 .nzs-btn.ok{background:#2f7a4f}
 .nzs-more{color:rgba(245,239,226,.75);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:860px){.nzs{padding:40px 16px}.nzs-in{grid-template-columns:1fr;gap:26px}.nzs-tx{order:-1;text-align:center}.nzs h2{font-size:30px}.nzs-lead{margin:0 auto 4px;font-size:15px}.nzs-ph{border-radius:20px}.nzs-tx .nzs-sz,.nzs-tx .nzs-ls,.nzs-tx .nzs-buy{display:none}.nzs-m{display:block!important}.nzs-tip{max-width:170px;font-size:12px}}
-.nzs-m{display:none;text-align:center;margin-top:20px}
+@media (max-width:860px){.nzs{padding:28px 16px}.nzs-in{grid-template-columns:1fr;gap:16px}.nzs-ph{width:100%;max-width:280px;margin:0 auto}.nzs-tx{order:-1;text-align:center}.nzs h2{font-size:24px}.nzs-lead{margin:0 auto;font-size:13px}.nzs-ph{border-radius:20px}.nzs-tx .nzs-sz,.nzs-tx .nzs-ls,.nzs-tx .nzs-buy{display:none}.nzs-m{display:block!important}.nzs-tip{max-width:170px;font-size:12px}}
+.nzs-m{display:none;text-align:center;margin-top:14px}
 .nzs-m .nzs-sz{margin:0 auto 18px}
 .nzs-m .nzs-ls{text-align:left}
 .nzs-m .nzs-buy{justify-content:center}
-.nzs-m .nzs-btn{flex:1 1 100%}
+.nzs-m .nzs-btn{flex:0 1 auto}
 </style>
 <section class="nzs" id="vanocni-set" aria-label="Vánoční set">
   <div class="nzs-in">
